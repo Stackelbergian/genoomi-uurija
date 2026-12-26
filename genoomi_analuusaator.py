@@ -34,6 +34,17 @@ from collections import defaultdict
 from pathlib import Path
 from typing import Any, Optional
 
+from analuusaator_formaadid import (
+    TOPIC_LABELS,
+    detect_input_format,
+    fmt_num,
+    fmt_pct,
+    iter_dna_variants,
+    open_dna_stream,
+    parse_vcf_gt,
+    tr_pgs_label,
+    tr_topic,
+)
 from analuusaator_lisad import (
     compare_two_genomes,
     evaluate_pgx_cpic,
@@ -257,7 +268,7 @@ def fmt_pct_et(pct: Optional[float]) -> str:
 
 
 def detect_genome_build(vcf_path: Path, requested: str = "auto") -> str:
-    """Tuvastab VCF faili genoomiversiooni (GRCh37 vs GRCh38) päisest või ankur-SNP koordinaatidest."""
+    """Tuvastab DNA-faili genoomiversiooni (GRCh37 vs GRCh38) päisest või ankur-SNP koordinaatidest (VCF/23andMe/MyHeritage/Ancestry)."""
     req = (requested or "auto").strip().lower()
     if req in ("grch37", "hg19", "37"):
         return "GRCh37"
@@ -266,25 +277,33 @@ def detect_genome_build(vcf_path: Path, requested: str = "auto") -> str:
 
     votes_37 = votes_38 = 0
     seen_data = 0
-    with open_text(vcf_path) as fh:
+    with open_dna_stream(vcf_path) as (fh, _):
         for line in fh:
             if line.startswith("##"):
                 low = line.lower()
                 if "grch38" in low or "hg38" in low or "length=248956422" in low:
                     return "GRCh38"
-                if "grch37" in low or "hg19" in low or "length=249250621" in low:
+                if "grch37" in low or "hg19" in low or "length=249250621" in low or "build 37" in low:
                     return "GRCh37"
                 continue
-            if line.startswith("#"):
+            if line.startswith("#") or not line.strip():
                 continue
             seen_data += 1
-            cols = line.split("\t", 4)
-            if len(cols) >= 3 and cols[2] in BUILD_ANCHORS:
-                p37, p38 = BUILD_ANCHORS[cols[2]]
-                try:
-                    p = int(cols[1])
-                except ValueError:
-                    continue
+            rs = pos_s = ""
+            if "\t" in line:
+                cols = line.split("\t", 4)
+                if len(cols) >= 3:
+                    if cols[0].startswith("rs"):
+                        rs, pos_s = cols[0], cols[2]
+                    elif cols[2].startswith("rs"):
+                        rs, pos_s = cols[2], cols[1]
+            elif "," in line:
+                cols = [x.strip().strip('"') for x in line.split(",", 4)]
+                if len(cols) >= 3 and cols[0].startswith("rs"):
+                    rs, pos_s = cols[0], cols[2]
+            if rs in BUILD_ANCHORS and pos_s.isdigit():
+                p37, p38 = BUILD_ANCHORS[rs]
+                p = int(pos_s)
                 if p == p38:
                     votes_38 += 1
                 elif p == p37:
@@ -371,15 +390,26 @@ def align_panel_call(marker: dict, vcf_rec: dict) -> dict[str, Any]:
 
     strand_note = "ok"
     aligned_obs = list(obs_list)
-    if len(m_ref) == 1 and len(m_alt) == 1 and len(v_ref) == 1 and len(v_alt) == 1:
-        if {v_ref, v_alt} == {m_ref, m_alt}:
-            if v_ref == m_alt and v_alt == m_ref:
-                strand_note = "ref_alt_vahetus"
-        elif not is_palindromic(m_ref, m_alt) and {revcomp(v_ref), revcomp(v_alt)} == {m_ref, m_alt}:
-            aligned_obs = [revcomp(a) if a in BASES else a for a in obs_list]
-            strand_note = "ahela_poore"
-        else:
-            strand_note = "alleelide_erinevus"
+    if len(m_ref) == 1 and len(m_alt) == 1:
+        if len(v_ref) == 1 and len(v_alt) == 1:
+            if {v_ref, v_alt} == {m_ref, m_alt}:
+                if v_ref == m_alt and v_alt == m_ref:
+                    strand_note = "ref_alt_vahetus"
+            elif not is_palindromic(m_ref, m_alt) and {revcomp(v_ref), revcomp(v_alt)} == {m_ref, m_alt}:
+                aligned_obs = [revcomp(a) if a in BASES else a for a in obs_list]
+                strand_note = "ahela_poore"
+            else:
+                strand_note = "alleelide_erinevus"
+        elif not v_ref and obs_list:
+            # Tarbijatest (23andMe / MyHeritage / AncestryDNA — edasisuunaline GRCh37 ahel)
+            obs_set = {a for a in obs_list if a in BASES}
+            if obs_set and obs_set.issubset({m_ref, m_alt}):
+                strand_note = "ok"
+            elif obs_set and not is_palindromic(m_ref, m_alt) and obs_set.issubset({revcomp(m_ref), revcomp(m_alt)}):
+                aligned_obs = [revcomp(a) if a in BASES else a for a in obs_list]
+                strand_note = "ahela_poore"
+            elif obs_set:
+                strand_note = "alleelide_erinevus"
 
     alt_count = sum(1 for a in aligned_obs if a == m_alt)
     if len(aligned_obs) == 1 and marker["chrom"] in ("X", "Y", "MT"):
@@ -459,112 +489,101 @@ def scan_raw_vcf(
     y_by_rs: dict[str, dict] = {}
     mt_rows: list[dict] = []
 
-    with open_text(vcf_path) as fh:
-        for line in fh:
-            if line.startswith("#"):
-                if line.startswith("#CHROM"):
-                    cols = line.rstrip("\r\n").split("\t")
-                    if len(cols) >= 10 and cols[9].strip():
-                        sample_id = cols[9].strip()
-                continue
-            parts = line.rstrip("\r\n").split("\t")
-            if len(parts) < 10:
-                continue
+    input_format = "vcf"
+    for kind, payload in iter_dna_variants(vcf_path, REF_DIR):
+        if kind == "META":
+            input_format = payload["format"]
+            sample_id = payload["sample_id"]
+            continue
+        ch, pos, rsid, ref, alt_str, ginfo = payload
+        total_variants += 1
 
-            total_variants += 1
-            ch = norm_chrom(parts[0])
-            try:
-                pos = int(parts[1])
-            except ValueError:
-                continue
-            rsid, ref, alt_str = parts[2], parts[3].upper(), parts[4].upper()
-            ginfo = parse_gt_info(parts[8], parts[9], ref, alt_str)
+        if need_qc:
+            cc = chrom_counts[ch]
+            cc["n_snps"] += 1
+            if ginfo["is_miss"]:
+                cc["n_miss"] += 1
+                total_missing += 1
+            else:
+                cc["n_called"] += 1
+                total_called += 1
+                cc["n_het" if ginfo["is_het"] else "n_hom"] += 1
+            if ch in AUTO_CHROMS:
+                auto_snps[ch].append((pos, -1 if ginfo["is_miss"] else (1 if ginfo["is_het"] else 0)))
 
-            if need_qc:
-                cc = chrom_counts[ch]
-                cc["n_snps"] += 1
+        if panel_markers:
+            matched: set[int] = set()
+            if rsid in by_rsid:
+                matched.update(by_rsid[rsid])
+            if pos in by_pos.get(ch, {}):
+                matched.update(by_pos[ch][pos])
+            if matched and not ginfo["is_miss"]:
+                rec = {"chrom": ch, "pos": pos, "rsid": rsid, "ref": ref, "alt": alt_str, "gt": ginfo["gt"], "alleles": ginfo["alleles"], "max_gp": 1.0}
+                for idx in matched:
+                    raw_panel_hits[idx].append(rec)
+
+        if pgs_pos_map:
+            if rsid in pgs_rs_set:
+                raw_pgs_rs.add(rsid)
+            if pos in pgs_pos_map.get(ch, ()):
+                raw_pgs_pos.add((ch, pos))
+                if not ginfo["is_miss"] and (ginfo["alt_ds"] is not None or ginfo.get("is_consumer")):
+                    raw_pgs_hits[ch].setdefault(pos, []).append({
+                        "vcf_rsid": rsid, "ref": ref, "alt": alt_str, "gt": ginfo["gt"],
+                        "alleles": ginfo["alleles"], "alt_ds": ginfo["alt_ds"], "max_gp": 1.0,
+                        "is_consumer": bool(ginfo.get("is_consumer")),
+                    })
+
+        if need_rare:
+            if ch == "MT":
+                mt_summary["total"] += 1
                 if ginfo["is_miss"]:
-                    cc["n_miss"] += 1
-                    total_missing += 1
+                    mt_summary["missing"] += 1
+                elif ginfo["is_het"]:
+                    mt_summary["het_or_heteroplasmy"] += 1
+                    mt_summary["non_ref"] += 1
+                    mt_nonref.append({"pos": pos, "rsid": rsid, "ref": ref, "alt": alt_str, "gt": ginfo["gt"], "alleles": ginfo["alleles"]})
+                elif ginfo["is_nonref"]:
+                    mt_summary["non_ref"] += 1
+                    mt_nonref.append({"pos": pos, "rsid": rsid, "ref": ref, "alt": alt_str, "gt": ginfo["gt"], "alleles": ginfo["alleles"]})
                 else:
-                    cc["n_called"] += 1
-                    total_called += 1
-                    cc["n_het" if ginfo["is_het"] else "n_hom"] += 1
-                if ch in AUTO_CHROMS:
-                    auto_snps[ch].append((pos, -1 if ginfo["is_miss"] else (1 if ginfo["is_het"] else 0)))
-
-            if panel_markers:
-                matched: set[int] = set()
-                if rsid in by_rsid:
-                    matched.update(by_rsid[rsid])
-                if pos in by_pos.get(ch, {}):
-                    matched.update(by_pos[ch][pos])
-                if matched and not ginfo["is_miss"]:
-                    rec = {"chrom": ch, "pos": pos, "rsid": rsid, "ref": ref, "alt": alt_str, "gt": ginfo["gt"], "alleles": ginfo["alleles"], "max_gp": 1.0}
-                    for idx in matched:
-                        raw_panel_hits[idx].append(rec)
-
-            if pgs_pos_map:
-                if rsid in pgs_rs_set:
-                    raw_pgs_rs.add(rsid)
-                if pos in pgs_pos_map.get(ch, ()):
-                    raw_pgs_pos.add((ch, pos))
-                    if not ginfo["is_miss"] and ginfo["alt_ds"] is not None:
-                        raw_pgs_hits[ch].setdefault(pos, []).append({
-                            "vcf_rsid": rsid, "ref": ref, "alt": alt_str, "gt": ginfo["gt"],
-                            "alleles": ginfo["alleles"], "alt_ds": ginfo["alt_ds"], "max_gp": 1.0,
+                    mt_summary["hom_ref"] += 1
+                for mp in MT_PATHOGENIC_SITES:
+                    if abs(pos - mp) <= 2:
+                        mt_pathogenic[str(mp)].append({
+                            "pos": pos, "rsid": rsid, "ref": ref, "alt": alt_str,
+                            "gt": ginfo["gt"], "alleles": ginfo["alleles"], "is_nonref": ginfo["is_nonref"],
                         })
+            elif ch == "X":
+                if ginfo["is_nonref"] and rsid.startswith("rs"):
+                    chrx_all_nonref.append({"pos": pos, "rsid": rsid, "ref": ref, "alt": alt_str, "gt": ginfo["gt"], "alleles": ginfo["alleles"]})
+                for g, win in chrx_windows.items():
+                    if win["start"] <= pos <= win["end"]:
+                        win["typed_total"] += 1
+                        if ginfo["is_nonref"]:
+                            win["typed_nonref"] += 1
+                            win["nonref_variants"].append({"pos": pos, "rsid": rsid, "ref": ref, "alt": alt_str, "gt": ginfo["gt"], "alleles": ginfo["alleles"]})
+            elif ch in cg_by_chr:
+                for g, s, e in cg_by_chr[ch]:
+                    if s <= pos <= e:
+                        clin_genes[g]["typed_total"] += 1
+                        if ginfo["is_nonref"]:
+                            clin_genes[g]["typed_nonref"] += 1
+                            clin_genes[g]["nonref_variants"].append({"chrom": ch, "pos": pos, "rsid": rsid, "ref": ref, "alt": alt_str, "gt": ginfo["gt"], "alleles": ginfo["alleles"]})
 
-            if need_rare:
-                if ch == "MT":
-                    mt_summary["total"] += 1
-                    if ginfo["is_miss"]:
-                        mt_summary["missing"] += 1
-                    elif ginfo["is_het"]:
-                        mt_summary["het_or_heteroplasmy"] += 1
-                        mt_summary["non_ref"] += 1
-                        mt_nonref.append({"pos": pos, "rsid": rsid, "ref": ref, "alt": alt_str, "gt": ginfo["gt"], "alleles": ginfo["alleles"]})
-                    elif ginfo["is_nonref"]:
-                        mt_summary["non_ref"] += 1
-                        mt_nonref.append({"pos": pos, "rsid": rsid, "ref": ref, "alt": alt_str, "gt": ginfo["gt"], "alleles": ginfo["alleles"]})
-                    else:
-                        mt_summary["hom_ref"] += 1
-                    for mp in MT_PATHOGENIC_SITES:
-                        if abs(pos - mp) <= 2:
-                            mt_pathogenic[str(mp)].append({
-                                "pos": pos, "rsid": rsid, "ref": ref, "alt": alt_str,
-                                "gt": ginfo["gt"], "alleles": ginfo["alleles"], "is_nonref": ginfo["is_nonref"],
-                            })
-                elif ch == "X":
-                    if ginfo["is_nonref"] and rsid.startswith("rs"):
-                        chrx_all_nonref.append({"pos": pos, "rsid": rsid, "ref": ref, "alt": alt_str, "gt": ginfo["gt"], "alleles": ginfo["alleles"]})
-                    for g, win in chrx_windows.items():
-                        if win["start"] <= pos <= win["end"]:
-                            win["typed_total"] += 1
-                            if ginfo["is_nonref"]:
-                                win["typed_nonref"] += 1
-                                win["nonref_variants"].append({"pos": pos, "rsid": rsid, "ref": ref, "alt": alt_str, "gt": ginfo["gt"], "alleles": ginfo["alleles"]})
-                elif ch in cg_by_chr:
-                    for g, s, e in cg_by_chr[ch]:
-                        if s <= pos <= e:
-                            clin_genes[g]["typed_total"] += 1
-                            if ginfo["is_nonref"]:
-                                clin_genes[g]["typed_nonref"] += 1
-                                clin_genes[g]["nonref_variants"].append({"chrom": ch, "pos": pos, "rsid": rsid, "ref": ref, "alt": alt_str, "gt": ginfo["gt"], "alleles": ginfo["alleles"]})
+        if need_ancestry and not ginfo["is_miss"]:
+            fb = ginfo["alleles"].split("/")[0]
+            if ch == "Y":
+                yrec = {"pos": pos, "rsid": rsid, "vcf_ref": ref, "vcf_alt": alt_str, "gt": ginfo["gt"], "base": fb, "is_het": ginfo["is_het"]}
+                y_rows[pos] = yrec
+                if rsid.startswith("rs"):
+                    y_by_rs[rsid] = yrec
+            elif ch == "MT":
+                mt_rows.append({"pos": pos, "rsid": rsid, "vcf_ref": ref, "vcf_alt": alt_str, "gt": ginfo["gt"], "base": fb, "is_het": ginfo["is_het"]})
 
-            if need_ancestry and not ginfo["is_miss"]:
-                fb = ginfo["alleles"].split("/")[0]
-                if ch == "Y":
-                    yrec = {"pos": pos, "rsid": rsid, "vcf_ref": ref, "vcf_alt": alt_str, "gt": ginfo["gt"], "base": fb, "is_het": ginfo["is_het"]}
-                    y_rows[pos] = yrec
-                    if rsid.startswith("rs"):
-                        y_by_rs[rsid] = yrec
-                elif ch == "MT":
-                    mt_rows.append({"pos": pos, "rsid": rsid, "vcf_ref": ref, "vcf_alt": alt_str, "gt": ginfo["gt"], "base": fb, "is_het": ginfo["is_het"]})
-
-    print(f"  [OK] Toor-VCF skaneeritud ({total_variants:,} rida, {time.time() - t0:.2f} s, proov={sample_id}, versioon={build})")
+    print(f"  [OK] Sisendfail ({input_format}) skaneeritud ({total_variants:,} rida, {time.time() - t0:.2f} s, proov={sample_id}, versioon={build})")
     return {
-        "sample_id": sample_id, "build": build,
+        "sample_id": sample_id, "build": build, "input_format": input_format,
         "total_variants": total_variants, "total_called": total_called, "total_missing": total_missing,
         "chrom_counts": dict(chrom_counts), "auto_snps": auto_snps,
         "raw_panel_hits": raw_panel_hits, "raw_pgs_pos": raw_pgs_pos, "raw_pgs_rs": raw_pgs_rs, "raw_pgs_hits": raw_pgs_hits,
@@ -861,19 +880,31 @@ def evaluate_panels(
     }
 
 
-def render_panels_markdown(panel_res: dict[str, Any]) -> str:
+def render_panels_markdown(panel_res: dict[str, Any], lang: str = "et") -> str:
+    en = (lang == "en")
     s = panel_res["summary"]
     lines = [
-        f"# Geenipaneelide kokkuvõte ({panel_res['sample_id']}, {panel_res.get('build', 'GRCh37')})",
+        f"# {'Curated Gene Panels Summary' if en else 'Geenipaneelide kokkuvõte'} ({panel_res['sample_id']}, {panel_res.get('build', 'GRCh37')})",
         "",
-        f"Genereeritud: `{panel_res['generated_at']}` | Leitud: **{s['found_any']}/{s['total']}** "
-        f"(otse + imp: {s['raw_and_imp']}, ainult otse: {s['raw_only']}, ainult imp: {s['imp_only']}, puudu: {s['missing']})",
+        (
+            f"Generated: `{panel_res['generated_at']}` | Found: **{s['found_any']}/{s['total']}** "
+            f"(raw+imp: {s['raw_and_imp']}, raw only: {s['raw_only']}, imp only: {s['imp_only']}, missing: {s['missing']})"
+            if en else
+            f"Genereeritud: `{panel_res['generated_at']}` | Leitud: **{s['found_any']}/{s['total']}** "
+            f"(otse + imp: {s['raw_and_imp']}, ainult otse: {s['raw_only']}, ainult imp: {s['imp_only']}, puudu: {s['missing']})"
+        ),
         "",
     ]
     if panel_res.get("highlights"):
-        lines += ["## Kõige olulisemad kliinilised leiud", "", "| Olek | Geen | rsID | Genotüüp | Tõlgendus |", "|---|---|---|---|---|"]
+        lines += [
+            "## Key Clinical Highlights" if en else "## Kõige olulisemad kliinilised leiud",
+            "",
+            "| Status | Gene | rsID | Genotype | Description |" if en else "| Olek | Geen | rsID | Genotüüp | Tõlgendus |",
+            "|---|---|---|---|---|",
+        ]
         for h in panel_res["highlights"][:25]:
-            lines.append(f"| **{h['interp_status']}** | **{h['gene']}** | `{h['rsid']}` | **{h['alleles']}** | {h['interp_label']}: {h['interp_text']} |")
+            txt = h["desc"] if en else f"{h['interp_label']}: {h['interp_text']}"
+            lines.append(f"| **{h['interp_status']}** | **{h['gene']}** | `{h['rsid']}` | **{h['alleles']}** | {txt} |")
         lines.append("")
 
     grouped: dict[str, list[dict]] = defaultdict(list)
@@ -881,15 +912,15 @@ def render_panels_markdown(panel_res: dict[str, Any]) -> str:
         grouped[r["topic"]].append(r)
     for topic in sorted(grouped.keys()):
         rows = grouped[topic]
-        lines.append(f"## {TOPIC_LABELS_ET.get(topic, topic)} (`{topic}`, {len(rows)} markerit)")
+        lines.append(f"## {tr_topic(topic, lang)} (`{topic}`, {len(rows)} {'markers' if en else 'markerit'})")
         lines.append("")
-        lines.append("| rsID | Geen | Chr:Pos | Ref/Alt | Genotüüp | ALT | Allikas | GP | EST AF | Kirjeldus / tõlgendus |")
+        lines.append("| rsID | Gene | Chr:Pos | Ref/Alt | Genotype | ALT | Source | GP | EST AF | Description |" if en else "| rsID | Geen | Chr:Pos | Ref/Alt | Genotüüp | ALT | Allikas | GP | EST AF | Kirjeldus / tõlgendus |")
         lines.append("|---|---|---|---|---|---:|---|---:|---:|---|")
         for r in rows:
-            gp_s = fmt_et(r["max_gp"], 2) if r["max_gp"] is not None else "—"
-            af_s = fmt_et(r["af_est"] * 100.0, 1, "%") if r["af_est"] is not None else (fmt_et(r["af_nfe"] * 100.0, 1, "%*") if r["af_nfe"] is not None else "—")
+            gp_s = fmt_num(r["max_gp"], 2, "", lang) if r["max_gp"] is not None else "—"
+            af_s = fmt_num(r["af_est"] * 100.0, 1, "%", lang) if r["af_est"] is not None else (fmt_num(r["af_nfe"] * 100.0, 1, "%*", lang) if r["af_nfe"] is not None else "—")
             ac_s = str(r["alt_count"]) if r["alt_count"] is not None else "—"
-            desc = (r.get("interp_text") or r["desc"] or "").replace("|", "/").replace("\n", " ")[:95]
+            desc = (r["desc"] if en else (r.get("interp_text") or r["desc"] or "")).replace("|", "/").replace("\n", " ")[:95]
             lines.append(f"| `{r['rsid']}` | **{r['gene'] or '—'}** | {r['chrom']}:{r['pos']} | {r['ref']}/{r['alt']} | **{r['alleles']}** | {ac_s} | {r['source']} | {gp_s} | {af_s} | {desc} |")
         lines.append("")
     return "\n".join(lines)
@@ -1115,8 +1146,24 @@ def score_pgs_models(prepared_models: list[dict[str, Any]], raw_data: dict[str, 
             if not cands:
                 cands = raw_pgs_hits.get(ch, {}).get(pos, [])
             match = ea_is_alt = None
+            consumer_ea_ds: Optional[float] = None
             for c in cands:
                 ref, alt = c["ref"], c["alt"]
+                if c.get("is_consumer") and not ref:
+                    obs = [a.upper() for a in c["alleles"].split("/") if a in BASES]
+                    if len(obs) != 2:
+                        continue
+                    oset = set(obs)
+                    if oa in BASES and oset.issubset({ea, oa}):
+                        match, consumer_ea_ds = c, float(sum(1 for a in obs if a == ea))
+                        break
+                    elif oa in BASES and not is_palindromic(ea, oa) and oset.issubset({revcomp(ea), revcomp(oa)}):
+                        match, consumer_ea_ds = c, float(sum(1 for a in obs if a == revcomp(ea)))
+                        break
+                    elif oa not in BASES and len(ea) == 1:
+                        match, consumer_ea_ds = c, float(sum(1 for a in obs if a == ea))
+                        break
+                    continue
                 if len(ref) != 1 or len(alt) != 1 or c.get("alt_ds") is None:
                     continue
                 if oa in BASES and {ea, oa} == {ref, alt}:
@@ -1135,7 +1182,7 @@ def score_pgs_models(prepared_models: list[dict[str, Any]], raw_data: dict[str, 
                 missing.append({"rsid": v["rsid"], "chrom": ch, "pos": pos, "w": round(w, 6)})
                 continue
 
-            ea_ds = match["alt_ds"] if ea_is_alt else (2.0 - match["alt_ds"])
+            ea_ds = consumer_ea_ds if consumer_ea_ds is not None else (match["alt_ds"] if ea_is_alt else (2.0 - match["alt_ds"]))
             is_t = (ch, pos) in raw_pgs_pos or (bool(v["rsid"]) and v["rsid"] in raw_pgs_rs)
             n_typed += 1 if is_t else 0
             n_imp += 0 if is_t else 1
@@ -1152,7 +1199,8 @@ def score_pgs_models(prepared_models: list[dict[str, Any]], raw_data: dict[str, 
 
             if p_nfe is not None and 0.0 < p_nfe < 1.0:
                 scored_w2 += w ** 2
-            amb_pal = is_palindromic(match["ref"], match["alt"]) and (p_nfe is not None and 0.40 <= p_nfe <= 0.60)
+            pal_pair = (match["ref"], match["alt"]) if (match["ref"] and match["alt"]) else (ea, oa if oa in BASES else "")
+            amb_pal = bool(pal_pair[0] and pal_pair[1] and is_palindromic(pal_pair[0], pal_pair[1]) and (p_nfe is not None and 0.40 <= p_nfe <= 0.60))
             scored.append({
                 "rsid": v["rsid"] or match["vcf_rsid"], "chrom": ch, "pos": pos,
                 "ref": match["ref"], "alt": match["alt"], "ea": ea, "w": w,
@@ -1201,26 +1249,29 @@ def score_pgs_models(prepared_models: list[dict[str, Any]], raw_data: dict[str, 
     }
 
 
-def render_pgs_markdown(pgs_res: dict[str, Any]) -> str:
-    mode = "toor-VCF + Beagle 5.5 imputeering" if pgs_res["used_imputed"] else "ainult toor-VCF"
+def render_pgs_markdown(pgs_res: dict[str, Any], lang: str = "et") -> str:
+    en = (lang == "en")
+    mode = ("raw + Beagle 5.5 imputation" if pgs_res["used_imputed"] else "direct genotypes only") if en else ("toor-VCF + Beagle 5.5 imputeering" if pgs_res["used_imputed"] else "ainult sisendfail")
     lines = [
-        f"# Polügeensete skooride (PGS) kokkuvõte ({pgs_res['sample_id']}, {pgs_res.get('build', 'GRCh37')})",
+        f"# {'Polygenic Risk Scores (PGS) Summary' if en else 'Polügeensete skooride (PGS) kokkuvõte'} ({pgs_res['sample_id']}, {pgs_res.get('build', 'GRCh37')})",
         "",
-        f"Genereeritud: `{pgs_res['generated_at']}` | Režiim: **{mode}** | Mudeleid: **{len(pgs_res['models'])}**",
+        f"{'Generated' if en else 'Genereeritud'}: `{pgs_res['generated_at']}` | {'Mode' if en else 'Režiim'}: **{mode}** | {'Models' if en else 'Mudeleid'}: **{len(pgs_res['models'])}**",
         "",
-        "| Mudel | Tunnus | SNP-e | Kaalu katvus (w²) | EST protsentiil (Z) | NFE protsentiil (Z) | Ilma palindr. (EST) | Märkus / regiooni jaotus |",
+        "| Model | Trait | SNPs | Weight cov. (w²) | EST Percentile (Z) | NFE Percentile (Z) | No-palindr. (EST) | Notes / Region Split |" if en else "| Mudel | Tunnus | SNP-e | Kaalu katvus (w²) | EST protsentiil (Z) | NFE protsentiil (Z) | Ilma palindr. (EST) | Märkus / regiooni jaotus |",
         "|---|---|---:|---:|---:|---:|---:|---|",
     ]
     for r in pgs_res["models"]:
         est, nfe, np_est = r["stats_est"], r["stats_nfe"], r["stats_nopal_est"]
-        note = r.get("note_et", "")
+        note = "" if en else r.get("note_et", "")
         if r.get("region_split"):
             sp = r["region_split"]
-            ld_hint = " *(HLA/LD võimendus — hinda eeskätt muu genoomi skoori)*" if ("MHC" in sp["name"] or "HLA" in sp["name"]) else ""
-            note = f"{sp['name']}: {fmt_pct_et(sp['in_region_est']['pct'])} ({sp['in_region_count']} SNP) | Muu genoom: **{fmt_pct_et(sp['outside_region_est']['pct'])}** ({sp['outside_region_count']} SNP){ld_hint}"
+            is_hla = ("MHC" in sp["name"] or "HLA" in sp["name"])
+            ld_hint = (" *(HLA/LD inflation — interpret non-MHC primarily)*" if en else " *(HLA/LD võimendus — hinda eeskätt muu genoomi skoori)*") if is_hla else ""
+            out_lbl = "Rest of genome" if en else "Muu genoom"
+            note = f"{sp['name']}: {fmt_pct(sp['in_region_est']['pct'], lang)} ({sp['in_region_count']} SNP) | {out_lbl}: **{fmt_pct(sp['outside_region_est']['pct'], lang)}** ({sp['outside_region_count']} SNP){ld_hint}"
         lines.append(
-            f"| `{r['pgs_id']}` | **{r['label_et']}** | {est['n']}/{r['total_snps']} | {fmt_et(r['w2_coverage_pct'])}% | "
-            f"**{fmt_pct_et(est['pct'])}** ({est['z']:+.2f}) | {fmt_pct_et(nfe['pct'])} ({nfe['z']:+.2f}) | {fmt_pct_et(np_est['pct'])} | {note} |"
+            f"| `{r['pgs_id']}` | **{tr_pgs_label(r, lang)}** | {est['n']}/{r['total_snps']} | {fmt_num(r['w2_coverage_pct'], 1, '%', lang)} | "
+            f"**{fmt_pct(est['pct'], lang)}** ({est['z']:+.2f}) | {fmt_pct(nfe['pct'], lang)} ({nfe['z']:+.2f}) | {fmt_pct(np_est['pct'], lang)} | {note} |"
         )
     lines.append("")
     return "\n".join(lines)
@@ -1426,7 +1477,9 @@ def call_mtdna_phylotree(mt_rows: list[dict]) -> dict[str, Any]:
     tested = {
         r["pos"]: {**r, "rcrs_base": rcrs[r["pos"] - 1]}
         for r in mt_rows
-        if 1 <= r["pos"] <= len(rcrs) and r["base"].upper() in BASES and rcrs[r["pos"] - 1] in (r["vcf_ref"].upper(), r["vcf_alt"].upper())
+        if 1 <= r["pos"] <= len(rcrs)
+        and r["base"].upper() in BASES
+        and (not r["vcf_ref"] or rcrs[r["pos"] - 1] in (r["vcf_ref"].upper(), r["vcf_alt"].upper()))
     }
     obs_diffs = {p: f"{p}{r['base'].upper()}" for p, r in tested.items() if r["base"].upper() != r["rcrs_base"]}
     obs_set = set(obs_diffs.values())
@@ -1474,32 +1527,23 @@ def export_23andme_zip(vcf_path: Path, out_dir: Path, build: str, imp_dir: Optio
     by_chr: dict[str, list[tuple[int, str, str]]] = defaultdict(list)
     seen_pos: dict[str, set[int]] = defaultdict(set)
     seen_rs: set[str] = set()
-    with open_text(vcf_path) as fh:
-        for line in fh:
-            if line.startswith("#"):
+    for kind, payload in iter_dna_variants(vcf_path, REF_DIR):
+        if kind != "VAR":
+            continue
+        ch, pos, rsid, _, _, ginfo = payload
+        if ch not in AUTO_CHROMS and ch not in ("X", "Y", "MT"):
+            continue
+        rs = rsid if rsid and rsid != "." else f"i{ch}_{pos}"
+        if ginfo["is_miss"]:
+            gstr = "--"
+        else:
+            parts = ginfo["alleles"].split("/")
+            if any(a not in BASES for a in parts):
                 continue
-            cols = line.rstrip("\r\n").split("\t")
-            if len(cols) < 10:
-                continue
-            ch = norm_chrom(cols[0])
-            if ch not in AUTO_CHROMS and ch not in ("X", "Y", "MT"):
-                continue
-            try:
-                pos = int(cols[1])
-            except ValueError:
-                continue
-            rs = cols[2] if cols[2] and cols[2] != "." else f"i{ch}_{pos}"
-            ginfo = parse_gt_info(cols[8], cols[9], cols[3].upper(), cols[4].upper())
-            if ginfo["is_miss"]:
-                gstr = "--"
-            else:
-                parts = ginfo["alleles"].split("/")
-                if any(a not in BASES for a in parts):
-                    continue
-                gstr = "".join(sorted(parts)) if len(parts) == 2 else parts[0]
-            by_chr[ch].append((pos, rs, gstr))
-            seen_pos[ch].add(pos)
-            seen_rs.add(rs)
+            gstr = "".join(sorted(parts)) if len(parts) == 2 else parts[0]
+        by_chr[ch].append((pos, rs, gstr))
+        seen_pos[ch].add(pos)
+        seen_rs.add(rs)
 
     added_imp = 0
     if include_imputed and imp_dir is not None:
@@ -1556,22 +1600,24 @@ def export_23andme_zip(vcf_path: Path, out_dir: Path, build: str, imp_dir: Optio
 
 def build_parser() -> argparse.ArgumentParser:
     common = argparse.ArgumentParser(add_help=False)
-    common.add_argument("--vcf", type=str, default=argparse.SUPPRESS, help="Sisend toor-VCF fail (.vcf või .vcf.gz).")
+    common.add_argument("--vcf", "--input", "-i", dest="vcf", type=str, default=argparse.SUPPRESS, help="Sisend DNA-fail (.vcf, .vcf.gz, 23andMe/AncestryDNA .txt, MyHeritage .csv või .zip).")
     common.add_argument("--imputed-dir", type=str, default=argparse.SUPPRESS, help="Beagle imputeeritud kaust (imputed_chr1..22.vcf.gz).")
-    common.add_argument("--no-imputed", action="store_true", default=argparse.SUPPRESS, help="Kasuta ainult toor-VCF-i (nt WGS puhul).")
+    common.add_argument("--no-imputed", action="store_true", default=argparse.SUPPRESS, help="Kasuta ainult sisendfaili (ilma imputeeringuta).")
     common.add_argument("--build", choices=("auto", "grch37", "grch38"), default=argparse.SUPPRESS, help="Genoomi versioon (vaikimisi auto).")
-    common.add_argument("--labs", type=str, default=argparse.SUPPRESS, help="Laboritulemuste JSON fail (vaikimisi ./vereanaluusid.json).")
+    common.add_argument("--lang", choices=("et", "en"), default=argparse.SUPPRESS, help="Raporti ja liidese keel: et (eesti) või en (English).")
+    common.add_argument("--labs", type=str, default=argparse.SUPPRESS, help="Laboritulemuste JSON fail.")
     common.add_argument("--no-labs", action="store_true", default=argparse.SUPPRESS, help="Ära lisa laboritulemusi raportisse.")
     common.add_argument("--out-dir", type=str, default=argparse.SUPPRESS, help="Väljundkaust (vaikimisi ./tulemused).")
 
     p = argparse.ArgumentParser(
         prog="genoomi_analuusaator.py",
-        description="Ühtne kohalik genoomi analüsaator v3.0 (GRCh37 & GRCh38 · Põhja-/Ida-Euroopa & soome-ugri fookus): QC/ROH, 14 elundkonna paneelid, CPIC ravimikaart, 32 PGS mudelit, ClinVar/ACMG SF v3.2, päritolu, 2 genoomi võrdlus, laborid ja kohalik veebiliides.",
+        description="Ühtne kohalik genoomi analüsaator v3.0 (VCF, 23andMe, MyHeritage, AncestryDNA; GRCh37 & GRCh38; --lang et|en): QC/ROH, 14 elundkonda, CPIC ravimikaart, 32 PGS mudelit, ClinVar/ACMG SF v3.2, päritolu, 2 genoomi võrdlus, laborid ja kohalik veebiliides.",
     )
-    p.add_argument("--vcf", type=str, default=None, help="Sisend toor-VCF fail (.vcf või .vcf.gz).")
+    p.add_argument("--vcf", "--input", "-i", dest="vcf", type=str, default=None, help="Sisend DNA-fail (.vcf, .vcf.gz, 23andMe/AncestryDNA .txt, MyHeritage .csv või .zip).")
     p.add_argument("--imputed-dir", type=str, default=None, help="Valikuline Beagle imputeeritud kaust (imputed_chr1..22.vcf.gz).")
-    p.add_argument("--no-imputed", action="store_true", default=False, help="Kasuta ainult toor-VCF-i.")
+    p.add_argument("--no-imputed", action="store_true", default=False, help="Kasuta ainult sisendfaili.")
     p.add_argument("--build", choices=("auto", "grch37", "grch38"), default="auto", help="Genoomi versioon (auto / grch37 / grch38).")
+    p.add_argument("--lang", choices=("et", "en"), default="et", help="Raporti keel: et (vaikimisi) või en (English).")
     p.add_argument("--labs", type=str, default=None, help="Valikuline laboritulemuste JSON fail (vaata vereanaluusid.naide.json).")
     p.add_argument("--no-labs", action="store_true", default=False, help="Eira laboritulemuste faili.")
     p.add_argument("--out-dir", type=str, default=str(DEFAULT_OUT_DIR), help="Väljundkaust (vaikimisi ./tulemused).")
@@ -1600,8 +1646,8 @@ def build_parser() -> argparse.ArgumentParser:
     sub.add_parser("ancestry", parents=[common], help="Y-DNA (ISOGG) ja mtDNA (PhyloTree 17) haplogruppide määramine.")
 
     sp_cmp = sub.add_parser("compare", parents=[common], help="Võrdle 2 genoomi (KING sugulus, erinevused ja Mendeli pärandumine).")
-    sp_cmp.add_argument("--vcf1", type=str, required=True, help="1. genoomi VCF fail.")
-    sp_cmp.add_argument("--vcf2", type=str, required=True, help="2. genoomi VCF fail.")
+    sp_cmp.add_argument("--vcf1", "--input1", dest="vcf1", type=str, required=True, help="1. genoomi DNA-fail (VCF, 23andMe, MyHeritage või AncestryDNA).")
+    sp_cmp.add_argument("--vcf2", "--input2", dest="vcf2", type=str, required=True, help="2. genoomi DNA-fail (VCF, 23andMe, MyHeritage või AncestryDNA).")
 
     sp_exp = sub.add_parser("export", parents=[common], help="Loo võrguvaba täisraport (HTML) ja/või 23andMe v5 ZIP.")
     sp_exp.add_argument("--format", choices=("html", "23andme", "both"), default="html", help="Ekspordi vorming (vaikimisi html).")
@@ -1632,6 +1678,7 @@ def main(argv: Optional[list[str]] = None) -> int:
             pass
 
     args = build_parser().parse_args(argv)
+    lang = args.lang
     out_dir = Path(args.out_dir)
     if args.no_labs:
         labs_path = None
@@ -1642,9 +1689,10 @@ def main(argv: Optional[list[str]] = None) -> int:
 
     if args.cmd == "panels" and args.list_topics:
         pm, _ = load_panels()
-        print(f"Kokku {pm['total_unique_markers']} unikaalset markerit {len(pm['topics'])} tasakaalustatud elundkonnas (GRCh37 + GRCh38):\n")
+        hdr = f"Total {pm['total_unique_markers']} unique markers across {len(pm['topics'])} balanced organ systems (GRCh37 + GRCh38):\n" if lang == "en" else f"Kokku {pm['total_unique_markers']} unikaalset markerit {len(pm['topics'])} tasakaalustatud elundkonnas (GRCh37 + GRCh38):\n"
+        print(hdr)
         for t, cnt in pm["topics"].items():
-            print(f"  {t:30s} {cnt:4d}  ({TOPIC_LABELS_ET.get(t, t)})")
+            print(f"  {t:30s} {cnt:4d}  ({tr_topic(t, lang)})")
         return 0
 
     if args.cmd == "ui":
@@ -1655,7 +1703,7 @@ def main(argv: Optional[list[str]] = None) -> int:
             default_imp=Path(args.imputed_dir) if args.imputed_dir else auto_discover_imputed(),
             default_out=out_dir,
             default_labs=labs_path,
-            port=args.port, open_browser=not args.no_browser,
+            port=args.port, open_browser=not args.no_browser, default_lang=lang,
         )
         return 0
 
@@ -1667,9 +1715,9 @@ def main(argv: Optional[list[str]] = None) -> int:
                 return 1
         out_dir.mkdir(parents=True, exist_ok=True)
         build = detect_genome_build(v1, args.build)
-        print(f"=== Genoomide võrdlus ({build}) ===")
+        print(f"=== {'Genome Comparison' if lang == 'en' else 'Genoomide võrdlus'} ({build}) ===")
         _, all_markers = load_panels()
-        res = compare_two_genomes(v1, v2, all_markers, build, open_text, norm_chrom, parse_gt_info, align_panel_call, out_dir)
+        res = compare_two_genomes(v1, v2, all_markers, build, open_text, norm_chrom, parse_gt_info, align_panel_call, out_dir, ref_dir=REF_DIR, lang=lang)
         k = res["kinship"]
         print(f"  [SUGULUS] {k['relationship_et']} (KING phi={k['king_kinship_phi']:+.4f}, IBS0={k['ibs0_pct']}%, ühiseid={k['shared_autosomal_snps']:,})")
         print(f"  [PANEELID] Erinevaid markereid: {res['panel_diff_count']}/{res['panel_compared_count']} | Retsessiivseid kandluspaare: {len(res['recessive_pair_alerts'])}")
@@ -1678,28 +1726,29 @@ def main(argv: Optional[list[str]] = None) -> int:
 
     if args.cmd == "export" and args.format == "html":
         out_dir.mkdir(parents=True, exist_ok=True)
-        rp = export_full_html_report(out_dir, TOPIC_LABELS_ET, labs_path=labs_path)
+        rp = export_full_html_report(out_dir, TOPIC_LABELS[lang], labs_path=labs_path, lang=lang)
         print(f"  [OK] HTML raport loodud -> {rp}")
         return 0
 
     vcf_path = Path(args.vcf) if args.vcf else auto_discover_vcf()
     if not vcf_path or not vcf_path.exists():
-        print("[VIGA] Sisend VCF-faili ei leitud. Anna fail lipuga --vcf tee/genoom.vcf.gz", file=sys.stderr)
+        print("[VIGA] Sisend DNA-faili ei leitud. Anna fail lipuga --input / --vcf tee/genoom.vcf.gz (või 23andMe/MyHeritage/AncestryDNA fail).", file=sys.stderr)
         return 1
 
     out_dir.mkdir(parents=True, exist_ok=True)
+    in_fmt = detect_input_format(vcf_path)
     build = detect_genome_build(vcf_path, args.build)
     imp_dir = resolve_imputed_dir(args.imputed_dir, args.no_imputed, build)
     t0 = time.time()
 
-    print(f"=== Genoomi analüsaator v3.0 | käsk: {args.cmd} | versioon: {build} ===")
-    print(f"  Sisend VCF    : {vcf_path}")
-    print(f"  Imputeering   : {imp_dir if imp_dir else 'ei kasutata (ainult toor-VCF)'}")
+    print(f"=== Genoomi-uurija v3.0 | käsk: {args.cmd} | vorming: {in_fmt} | versioon: {build} | keel: {lang} ===")
+    print(f"  Sisendfail    : {vcf_path}")
+    print(f"  Imputeering   : {imp_dir if imp_dir else 'ei kasutata (ainult sisendfail)'}")
     print(f"  Väljundkaust  : {out_dir}")
 
     if args.cmd == "export":
         if args.format in ("html", "both"):
-            rp = export_full_html_report(out_dir, TOPIC_LABELS_ET, labs_path=labs_path)
+            rp = export_full_html_report(out_dir, TOPIC_LABELS[lang], labs_path=labs_path, lang=lang)
             print(f"  [OK] HTML raport loodud -> {rp}")
         if args.format in ("23andme", "both"):
             export_23andme_zip(vcf_path, out_dir, build=build, imp_dir=imp_dir, include_imputed=args.include_imputed)
@@ -1709,16 +1758,13 @@ def main(argv: Optional[list[str]] = None) -> int:
         if args.update_clinvar:
             update_clinvar_index(build, REF_DIR, norm_chrom)
         sid = vcf_path.stem
-        with open_text(vcf_path) as fh:
-            for line in fh:
-                if line.startswith("#CHROM"):
-                    c = line.rstrip("\r\n").split("\t")
-                    if len(c) >= 10 and c[9].strip():
-                        sid = c[9].strip()
-                    break
+        for kind, payload in iter_dna_variants(vcf_path, REF_DIR):
+            if kind == "META":
+                sid = payload["sample_id"]
+            break
         cv_res = run_clinvar_screen(vcf_path, build, REF_DIR, open_text, norm_chrom, parse_gt_info, sid, imp_dir=imp_dir, include_imputed=args.include_imputed)
         write_json(out_dir / "clinvar_soel.json", cv_res)
-        (out_dir / "clinvar_soel.md").write_text(render_clinvar_markdown(cv_res), encoding="utf-8")
+        (out_dir / "clinvar_soel.md").write_text(render_clinvar_markdown(cv_res, lang=lang), encoding="utf-8")
         if cv_res.get("status") == "ok":
             print(f"  [CLINVAR] ACMG SF v3.2: {cv_res['acmg_sf_v32_count']} | Muud P/LP: {cv_res['pathogenic_other_count']} | Riskifaktorid: {cv_res.get('risk_factor_count', 0)} | Ravimivastus: {cv_res['drug_response_count']} | Kaitse: {cv_res['protective_count']} ({cv_res['elapsed_s']} s)")
         else:
@@ -1785,30 +1831,30 @@ def main(argv: Optional[list[str]] = None) -> int:
         pan_res = evaluate_panels(panel_markers, raw_data["raw_panel_hits"], imp_data, raw_data["sample_id"], build)
         if args.cmd != "pgx":
             write_json(out_dir / "paneelid_tulemused.json", pan_res)
-            (out_dir / "paneelid_kokkuvote.md").write_text(render_panels_markdown(pan_res), encoding="utf-8")
+            (out_dir / "paneelid_kokkuvote.md").write_text(render_panels_markdown(pan_res, lang=lang), encoding="utf-8")
             s = pan_res["summary"]
             print(f"  [PANEELID] Leitud {s['found_any']}/{s['total']} (RAW+IMP={s['raw_and_imp']}, RAW={s['raw_only']}, IMP={s['imp_only']}, PUUDU={s['missing']}) | Tippleide: {len(pan_res['highlights'])}")
 
     if need_pgx and pan_res is not None:
         pgx_res = evaluate_pgx_cpic(pan_res["markers"], raw_data["mt_pathogenic"], raw_data["sample_id"])
         write_json(out_dir / "pgx_tulemused.json", pgx_res)
-        (out_dir / "pgx_ravimikaart.md").write_text(render_pgx_markdown(pgx_res), encoding="utf-8")
-        wp = export_pgx_wallet_html(pgx_res, out_dir / "pgx_ravimikaart.html")
+        (out_dir / "pgx_ravimikaart.md").write_text(render_pgx_markdown(pgx_res, lang=lang), encoding="utf-8")
+        wp = export_pgx_wallet_html(pgx_res, out_dir / "pgx_ravimikaart.html", lang=lang)
         print(f"  [PGX] Hinnatud {len(pgx_res['genes'])} ravimigeeni: {pgx_res['red_count']} PUNAST, {pgx_res['yellow_count']} KOLLAST, {pgx_res['green_count']} ROHELIST -> {wp}")
 
     if need_pgs:
         pgs_res = score_pgs_models(prepared_pgs, raw_data, imp_data)
         write_json(out_dir / "pgs_tulemused.json", pgs_res)
-        (out_dir / "pgs_kokkuvote.md").write_text(render_pgs_markdown(pgs_res), encoding="utf-8")
+        (out_dir / "pgs_kokkuvote.md").write_text(render_pgs_markdown(pgs_res, lang=lang), encoding="utf-8")
         print("  [PGS] Tulemused (gnomAD EST):")
         for m in pgs_res["models"]:
             extra = f" | väljaspool {m['region_split']['name']}: {m['region_split']['outside_region_est']['pct']:.1f}%" if m.get("region_split") else ""
-            print(f"    {m['pgs_id']} {m['label_et']:34s} -> {m['stats_est']['pct']:5.1f}% (Z={m['stats_est']['z']:+.2f}, n={m['stats_est']['n']}/{m['total_snps']}, w2={m['w2_coverage_pct']}%){extra}")
+            print(f"    {m['pgs_id']} {tr_pgs_label(m, lang):34s} -> {m['stats_est']['pct']:5.1f}% (Z={m['stats_est']['z']:+.2f}, n={m['stats_est']['n']}/{m['total_snps']}, w2={m['w2_coverage_pct']}%){extra}")
 
     if need_clinvar:
         cv_res = run_clinvar_screen(vcf_path, build, REF_DIR, open_text, norm_chrom, parse_gt_info, raw_data["sample_id"], imp_dir=imp_dir, include_imputed=bool(getattr(args, "clinvar_imputed", False)))
         write_json(out_dir / "clinvar_soel.json", cv_res)
-        (out_dir / "clinvar_soel.md").write_text(render_clinvar_markdown(cv_res), encoding="utf-8")
+        (out_dir / "clinvar_soel.md").write_text(render_clinvar_markdown(cv_res, lang=lang), encoding="utf-8")
         if cv_res.get("status") == "ok":
             print(f"  [CLINVAR] ACMG SF v3.2: {cv_res['acmg_sf_v32_count']} | Muud P/LP: {cv_res['pathogenic_other_count']} | Riskifaktorid: {cv_res.get('risk_factor_count', 0)} | Ravimivastus: {cv_res['drug_response_count']} | Kaitse: {cv_res['protective_count']} ({cv_res['elapsed_s']} s)")
 
@@ -1824,7 +1870,7 @@ def main(argv: Optional[list[str]] = None) -> int:
         print(f"  [PÄRITOLU] Y-DNA (ISOGG): {anc_res['ydna'].get('haplogroup')} | mtDNA (PhyloTree 17): {anc_res['mtdna'].get('haplogroup')} (skoor={anc_res['mtdna'].get('score')})")
 
     if args.cmd == "all":
-        rp = export_full_html_report(out_dir, TOPIC_LABELS_ET, labs_path=labs_path)
+        rp = export_full_html_report(out_dir, TOPIC_LABELS[lang], labs_path=labs_path, lang=lang)
         print(f"  [RAPORT] Võrguvaba täisraport -> {rp}")
 
     print(f"=== VALMIS ({time.time() - t0:.1f} s) ===")

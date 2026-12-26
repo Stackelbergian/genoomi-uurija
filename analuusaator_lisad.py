@@ -26,6 +26,25 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from typing import Any, Callable, Optional
 
+from analuusaator_formaadid import (
+    ALERT_EN,
+    LAB_NAMES_EN,
+    PGX_DRUGS_EN,
+    REL_EN,
+    SEX_EN,
+    STATUS_EN,
+    ZYG_EN,
+    fmt_num,
+    fmt_pct,
+    iter_dna_variants,
+    tr_pgs_group,
+    tr_pgs_label,
+    tr_pgx_diplotype,
+    tr_pgx_markers,
+    tr_pgx_phenotype,
+    tr_topic,
+)
+
 BASES = {"A", "C", "G", "T"}
 COMP_TABLE = str.maketrans("ACGT", "TGCA")
 
@@ -371,42 +390,76 @@ def evaluate_pgx_cpic(
     }
 
 
-def render_pgx_markdown(pgx_res: dict[str, Any]) -> str:
+def render_pgx_markdown(pgx_res: dict[str, Any], lang: str = "et") -> str:
+    en = (lang == "en")
     lines = [
-        f"# Farmakogeneetiline ravimikaart (CPIC) — {pgx_res['sample_id']}",
+        f"# {'Pharmacogenomic Medication Card (CPIC)' if en else 'Farmakogeneetiline ravimikaart (CPIC)'} — {pgx_res['sample_id']}",
         "",
-        f"Genereeritud: `{pgx_res['generated_at']}` | Punaseid hoiatusi: **{pgx_res['red_count']}** | Kollaseid: **{pgx_res['yellow_count']}** | Normis: **{pgx_res['green_count']}**",
+        (
+            f"Generated: `{pgx_res['generated_at']}` | Red alerts: **{pgx_res['red_count']}** | Yellow: **{pgx_res['yellow_count']}** | Normal: **{pgx_res['green_count']}**"
+            if en else
+            f"Genereeritud: `{pgx_res['generated_at']}` | Punaseid hoiatusi: **{pgx_res['red_count']}** | Kollaseid: **{pgx_res['yellow_count']}** | Normis: **{pgx_res['green_count']}**"
+        ),
         "",
-        "> **Tähtis:** Tegu on uurimusliku geenikiibi/imputeeringu põhise kokkuvõttega (ei asenda kliinilist laboritesti). Näita arstile või apteekrile enne uue retseptiravimi alustamist.",
+        (
+            "> **Important:** Research-grade summary from personal genotyping/imputation data (not a clinical diagnostic test). Share with a physician or pharmacist before changing prescriptions."
+            if en else
+            "> **Tähtis:** Tegu on uurimusliku geenikiibi/imputeeringu põhise kokkuvõttega (ei asenda kliinilist laboritesti). Näita arstile või apteekrile enne uue retseptiravimi alustamist."
+        ),
         "",
-        "| Tase | Geen | Diplotüüp / fenotüüp | Mõjutatud ravimid | Praktiline juhis (ET) |",
+        "| Level | Gene | Diplotype / Phenotype | Affected Drugs | CPIC Guidance (EN) |" if en else "| Tase | Geen | Diplotüüp / fenotüüp | Mõjutatud ravimid | Praktiline juhis (ET) |",
         "|---|---|---|---|---|",
     ]
     for g in pgx_res["genes"]:
-        lines.append(
-            f"| **{g['alert']}** | **{g['gene']}** | {g['diplotype']} — {g['phenotype']} | {g['drugs']} | {g['advice_et']} |"
-        )
+        alert = ALERT_EN.get(g["alert"], g["alert"]) if en else g["alert"]
+        drugs = PGX_DRUGS_EN.get(g["gene"], g["drugs"]) if en else g["drugs"]
+        dip = tr_pgx_diplotype(g["diplotype"], lang)
+        phen = tr_pgx_phenotype(g["phenotype"], lang)
+        adv = g["advice_en"] if en else g["advice_et"]
+        lines.append(f"| **{alert}** | **{g['gene']}** | {dip} — {phen} | {drugs} | {adv} |")
     lines.append("")
     return "\n".join(lines)
 
 
-def export_pgx_wallet_html(pgx_res: dict[str, Any], out_path: Path) -> Path:
+def export_pgx_wallet_html(pgx_res: dict[str, Any], out_path: Path, lang: str = "et") -> Path:
     """Genereerib prinditava 1-lehelise kakskeelse (ET/EN) CPIC ravimikaardi HTML-ina."""
+    en = (lang == "en")
     rows = []
     for g in pgx_res["genes"]:
         cls = "red" if g["alert"] == "PUNANE" else ("yel" if g["alert"] == "KOLLANE" else "grn")
+        alert = ALERT_EN.get(g["alert"], g["alert"]) if en else g["alert"]
+        drugs = PGX_DRUGS_EN.get(g["gene"], g["drugs"]) if en else g["drugs"]
+        dip = tr_pgx_diplotype(g["diplotype"], lang)
+        phen = tr_pgx_phenotype(g["phenotype"], lang)
+        mk = tr_pgx_markers(g["markers"], lang)
+        main_adv = g["advice_en"] if en else g["advice_et"]
+        sub_adv = g["advice_et"] if en else g["advice_en"]
         rows.append(
             f'<tr class="row-{cls}">'
-            f'<td><span class="pill pill-{cls}">{html.escape(g["alert"])}</span></td>'
-            f'<td><b>{html.escape(g["gene"])}</b><div class="sub">{html.escape(g["diplotype"])}</div></td>'
-            f'<td><b>{html.escape(g["phenotype"])}</b><div class="sub">{html.escape(g["markers"])}</div></td>'
-            f'<td>{html.escape(g["drugs"])}</td>'
-            f'<td><div>{html.escape(g["advice_et"])}</div><div class="en">{html.escape(g["advice_en"])}</div></td>'
+            f'<td><span class="pill pill-{cls}">{html.escape(alert)}</span></td>'
+            f'<td><b>{html.escape(g["gene"])}</b><div class="sub">{html.escape(dip)}</div></td>'
+            f'<td><b>{html.escape(phen)}</b><div class="sub">{html.escape(mk)}</div></td>'
+            f'<td>{html.escape(drugs)}</td>'
+            f'<td><div>{html.escape(main_adv)}</div><div class="en">{html.escape(sub_adv)}</div></td>'
             f'</tr>'
         )
+    title_t = f"CPIC Medication Card · {pgx_res['sample_id']}" if en else f"CPIC Ravimikaart · {pgx_res['sample_id']}"
+    h1_t = f"Pharmacogenomic Wallet Card (CPIC) · {pgx_res['sample_id']}" if en else f"Farmakogeneetiline ravimikaart (CPIC) · {pgx_res['sample_id']}"
+    meta_t = (
+        f"Generated {pgx_res['generated_at'][:10]} · Red: {pgx_res['red_count']} · Yellow: {pgx_res['yellow_count']} · Normal: {pgx_res['green_count']}"
+        if en else
+        f"Pharmacogenomic Wallet Card · Genereeritud {pgx_res['generated_at'][:10]} · Punaseid: {pgx_res['red_count']} · Kollaseid: {pgx_res['yellow_count']} · Normis: {pgx_res['green_count']}"
+    )
+    btn_t = "Print / Save PDF" if en else "Prindi / Salvesta PDF"
+    th_row = "<th>Level</th><th>Gene</th><th>Phenotype</th><th>Drugs</th><th>CPIC Guidance (EN / ET)</th>" if en else "<th>Tase</th><th>Geen</th><th>Fenotüüp</th><th>Ravimid</th><th>CPIC soovitus (ET / EN)</th>"
+    foot_t = (
+        "Note: Derived from personal genotyping/imputation data (GRCh37/38). Confirm high-risk prescribing decisions (e.g., oncology, clopidogrel, warfarin, CYP2D6 CNV) with a clinical laboratory test."
+        if en else
+        "Märkus: põhineb isiklikul DNA-kiibil ja kohalikul imputeeringul (GRCh37/38). Kõrge riskiga ravimite puhul (nt onkoloogia, klopidogreel, varfariin, CYP2D6 CNV) kinnitada vajadusel kliinilise laboritestiga."
+    )
     doc = f"""<!doctype html>
-<html lang="et"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CPIC Ravimikaart · {html.escape(pgx_res['sample_id'])}</title>
+<html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{html.escape(title_t)}</title>
 <style>
 :root{{--bg:#ffffff;--fg:#0f172a;--muted:#475569;--bdr:#cbd5e1;--red:#dc2626;--rbg:#fef2f2;--yel:#b45309;--ybg:#fffbeb;--grn:#15803d;--gbg:#f0fdf4;}}
 body{{margin:0;padding:18px;background:var(--bg);color:var(--fg);font:12.5px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}}
@@ -426,13 +479,13 @@ th{{background:#f1f5f9;font-weight:700}}
 @media print{{.no-print{{display:none}} body{{padding:0}} @page{{margin:10mm}}}}
 </style></head><body><div class="wrap">
 <div class="hdr">
-  <div><h1>Farmakogeneetiline ravimikaart (CPIC) · {html.escape(pgx_res['sample_id'])}</h1>
-  <div class="meta">Pharmacogenomic Wallet Card · Genereeritud {html.escape(pgx_res['generated_at'][:10])} · Punaseid: {pgx_res['red_count']} · Kollaseid: {pgx_res['yellow_count']} · Normis: {pgx_res['green_count']}</div></div>
-  <button class="btn no-print" onclick="window.print()">Prindi / Salvesta PDF</button>
+  <div><h1>{html.escape(h1_t)}</h1>
+  <div class="meta">{html.escape(meta_t)}</div></div>
+  <button class="btn no-print" onclick="window.print()">{btn_t}</button>
 </div>
-<table><thead><tr><th>Tase</th><th>Geen</th><th>Fenotüüp</th><th>Ravimid</th><th>CPIC soovitus (ET / EN)</th></tr></thead>
+<table><thead><tr>{th_row}</tr></thead>
 <tbody>{"".join(rows)}</tbody></table>
-<div class="foot">Märkus: põhineb isiklikul DNA-kiibil ja kohalikul imputeeringul (GRCh37/38). Kõrge riskiga ravimite puhul (nt onkoloogia, klopidogreel, varfariin, CYP2D6 CNV) kinnitada vajadusel kliinilise laboritestiga.</div>
+<div class="foot">{html.escape(foot_t)}</div>
 </div></body></html>"""
     out_path.write_text(doc, encoding="utf-8")
     return out_path
@@ -548,25 +601,33 @@ def run_clinvar_screen(
             return
         for cv_ref, cv_alt, rsid, var_id, gene, clnsig, revstat, cond, is_acmg in cands:
             overlaps += 1
-            # Range alleelikontroll (kaitseb 64k+ REF/ALT vahetuse ja 1-bp deletsiooni ankrute eest!)
-            is_snp_u = len(ref_u) == 1 and len(alt_u) == 1 and ref_u in BASES and alt_u in BASES
             is_snp_c = len(cv_ref) == 1 and len(cv_alt) == 1 and cv_ref in BASES and cv_alt in BASES
-            if is_snp_u and is_snp_c:
-                if {ref_u, alt_u} != {cv_ref, cv_alt}:
+            if not ref_u:
+                # Tarbijatest (23andMe / MyHeritage / AncestryDNA — edasisuunaline GRCh37 ahel, puudub REF/ALT veerg):
+                # Lubame ainult ühe-aluspaari SNP sobivuse ja nõuame, et kõik vaadeldud alleelid kuuluvad {cv_ref, cv_alt} hulka!
+                if not is_snp_c or not all(a in BASES for a in obs) or not set(obs).issubset({cv_ref, cv_alt}):
                     continue
                 alt_copies = sum(1 for a in obs if a == cv_alt)
                 if alt_copies == 0:
-                    if ref_u == cv_alt and ginfo["is_nonref"]:
-                        swaps_avoided += 1
                     continue
             else:
-                # Indel või multialleelne: nõua täpset VCF REF ja ALT sobivust (välistab 1-bp deletsiooni ankru valepositiivsed!)
-                alt_list_u = alt_u.split(",")
-                if ref_u != cv_ref or cv_alt not in alt_list_u:
-                    continue
-                alt_copies = sum(1 for a in obs if a == cv_alt and cv_alt != cv_ref)
-                if alt_copies == 0:
-                    continue
+                # VCF: range alleelikontroll (kaitseb 64k+ REF/ALT vahetuse ja 1-bp deletsiooni ankrute eest!)
+                is_snp_u = len(ref_u) == 1 and len(alt_u) == 1 and ref_u in BASES and alt_u in BASES
+                if is_snp_u and is_snp_c:
+                    if {ref_u, alt_u} != {cv_ref, cv_alt}:
+                        continue
+                    alt_copies = sum(1 for a in obs if a == cv_alt)
+                    if alt_copies == 0:
+                        if ref_u == cv_alt and ginfo["is_nonref"]:
+                            swaps_avoided += 1
+                        continue
+                else:
+                    alt_list_u = alt_u.split(",")
+                    if ref_u != cv_ref or cv_alt not in alt_list_u:
+                        continue
+                    alt_copies = sum(1 for a in obs if a == cv_alt and cv_alt != cv_ref)
+                    if alt_copies == 0:
+                        continue
 
             uk = (ch, pos, cv_ref, cv_alt, var_id)
             if uk in seen_keys:
@@ -593,26 +654,14 @@ def run_clinvar_screen(
             elif "risk_factor" in cl or "association" in cl:
                 risk_hits.append(rec)
 
-    # 2. Skaneeri toor-VCF
-    with open_text_fn(vcf_path) as fh:
-        for line in fh:
-            if line.startswith("#"):
-                continue
-            t1 = line.find("\t")
-            t2 = line.find("\t", t1 + 1)
-            ch = norm_chrom_fn(line[:t1])
-            pos_s = line[t1 + 1:t2]
-            if not pos_s.isdigit():
-                continue
-            pos = int(pos_s)
-            if pos not in cv_pos_by_chr.get(ch, ()):
-                continue
-            cols = line.rstrip("\r\n").split("\t")
-            if len(cols) < 10:
-                continue
-            ref_u, alt_u = cols[3].upper(), cols[4].upper()
-            ginfo = parse_gt_fn(cols[8], cols[9], ref_u, alt_u)
-            check_record(ch, pos, cols[2], ref_u, alt_u, ginfo, "RAW")
+    # 2. Skaneeri sisendfail (VCF, 23andMe, AncestryDNA, MyHeritage, .zip/.gz)
+    for kind, payload in iter_dna_variants(vcf_path, ref_dir):
+        if kind != "VAR":
+            continue
+        ch, pos, vid, ref_u, alt_u, ginfo = payload
+        if pos not in cv_pos_by_chr.get(ch, ()):
+            continue
+        check_record(ch, pos, vid, ref_u, alt_u, ginfo, "RAW")
 
     # 3. Valikuline imputeeritud autosoome skaneeriv laiendus (GP >= 0.90)
     if include_imputed and imp_dir is not None and b_norm == "GRCh37":
@@ -663,39 +712,58 @@ def run_clinvar_screen(
     }
 
 
-def render_clinvar_markdown(cv_res: dict[str, Any]) -> str:
+def render_clinvar_markdown(cv_res: dict[str, Any], lang: str = "et") -> str:
+    en = (lang == "en")
     if cv_res.get("status") != "ok":
-        return f"# ClinVar sõel\n\nViga: {cv_res.get('error', 'indeks puudub')}\n"
+        return f"# {'ClinVar Screen' if en else 'ClinVar sõel'}\n\n{'Error' if en else 'Viga'}: {cv_res.get('error', 'index missing')}\n"
     lines = [
-        f"# Võrguvaba ClinVar täisgenoomi ja ACMG SF v3.2 sõel ({cv_res['sample_id']})",
+        f"# {'Offline Whole-Genome ClinVar & ACMG SF v3.2 Screen' if en else 'Võrguvaba ClinVar täisgenoomi ja ACMG SF v3.2 sõel'} ({cv_res['sample_id']})",
         "",
-        f"Versioon: `{cv_res['build']}` | Indeksis variante: **{cv_res['index_variants']:,}** | "
-        f"ACMG SF v3.2: **{cv_res['acmg_sf_v32_count']}** | Muud P/LP: **{cv_res['pathogenic_other_count']}** | "
-        f"Riskifaktorid/assotsiatsioonid: **{cv_res.get('risk_factor_count', 0)}** | "
-        f"Ravimivastus: **{cv_res['drug_response_count']}** | Kaitsevariandid: **{cv_res['protective_count']}** "
-        f"(REF/ALT vahetuse valepositiivseid välditud: {cv_res['ref_alt_swaps_avoided']})",
+        (
+            f"Build: `{cv_res['build']}` | Indexed variants: **{cv_res['index_variants']:,}** | "
+            f"ACMG SF v3.2: **{cv_res['acmg_sf_v32_count']}** | Other P/LP: **{cv_res['pathogenic_other_count']}** | "
+            f"Risk factors/assoc: **{cv_res.get('risk_factor_count', 0)}** | "
+            f"Drug response: **{cv_res['drug_response_count']}** | Protective: **{cv_res['protective_count']}** "
+            f"(REF/ALT swaps avoided: {cv_res['ref_alt_swaps_avoided']})"
+            if en else
+            f"Versioon: `{cv_res['build']}` | Indeksis variante: **{cv_res['index_variants']:,}** | "
+            f"ACMG SF v3.2: **{cv_res['acmg_sf_v32_count']}** | Muud P/LP: **{cv_res['pathogenic_other_count']}** | "
+            f"Riskifaktorid/assotsiatsioonid: **{cv_res.get('risk_factor_count', 0)}** | "
+            f"Ravimivastus: **{cv_res['drug_response_count']}** | Kaitsevariandid: **{cv_res['protective_count']}** "
+            f"(REF/ALT vahetuse valepositiivseid välditud: {cv_res['ref_alt_swaps_avoided']})"
+        ),
         "",
     ]
-    for title, key in (
-        ("ACMG SF v3.2 kliiniliselt olulised leiud (kõrgeim prioriteet)", "acmg_sf_v32_pathogenic"),
-        ("Muud patogeensed / tõenäoliselt patogeensed leiud (sh retsessiivne kandlus)", "pathogenic_or_likely"),
-        ("Kliinilised riskifaktorid ja assotsiatsioonid (risk_factor / association)", "risk_factors"),
-        ("ClinVar ravimivastuse (drug_response) variandid", "drug_response"),
-        ("ClinVar kaitsevariandid (protective)", "protective"),
-    ):
+    sections = (
+        (
+            ("ACMG SF v3.2 Actionable Findings (Highest Priority)", "acmg_sf_v32_pathogenic"),
+            ("Other Pathogenic / Likely Pathogenic Findings (incl. recessive carriers)", "pathogenic_or_likely"),
+            ("Clinical Risk Factors & Associations", "risk_factors"),
+            ("ClinVar Drug Response Variants", "drug_response"),
+            ("ClinVar Protective Variants", "protective"),
+        ) if en else (
+            ("ACMG SF v3.2 kliiniliselt olulised leiud (kõrgeim prioriteet)", "acmg_sf_v32_pathogenic"),
+            ("Muud patogeensed / tõenäoliselt patogeensed leiud (sh retsessiivne kandlus)", "pathogenic_or_likely"),
+            ("Kliinilised riskifaktorid ja assotsiatsioonid (risk_factor / association)", "risk_factors"),
+            ("ClinVar ravimivastuse (drug_response) variandid", "drug_response"),
+            ("ClinVar kaitsevariandid (protective)", "protective"),
+        )
+    )
+    for title, key in sections:
         items = cv_res.get(key, [])
         lines.append(f"## {title} ({len(items)})")
         lines.append("")
         if not items:
-            lines.append("_Leide ei tuvastatud._")
+            lines.append("_No findings detected._" if en else "_Leide ei tuvastatud._")
             lines.append("")
             continue
-        lines.append("| Geen | rsID | Chr:Pos | Genotüüp | Olek | ClinVar klass | Seisund | Allikas |")
+        lines.append("| Gene | rsID | Chr:Pos | Genotype | Zygosity | ClinVar | Condition | Source |" if en else "| Geen | rsID | Chr:Pos | Genotüüp | Olek | ClinVar klass | Seisund | Allikas |")
         lines.append("|---|---|---|---|---|---|---|---|")
         for r in items[:80]:
+            zyg = ZYG_EN.get(r["zygosity"], r["zygosity"]) if en else r["zygosity"]
             lines.append(
                 f"| **{r['gene']}** | `{r['rsid']}` | {r['chrom']}:{r['pos']} | **{r['alleles']}** (ALT={r['cv_alt']}) | "
-                f"{r['zygosity']} | {r['clnsig']} | {r['condition']} | {r['source']} |"
+                f"{zyg} | {r['clnsig']} | {r['condition']} | {r['source']} |"
             )
         lines.append("")
     return "\n".join(lines)
@@ -733,8 +801,10 @@ def compare_two_genomes(
     parse_gt_fn: Callable,
     align_panel_fn: Callable,
     out_dir: Path,
+    ref_dir: Optional[Path] = None,
+    lang: str = "et",
 ) -> dict[str, Any]:
-    """Võrdleb kahte genoomi: KING sugulusaste, 562 markeri erinevused ja Mendeli pärandumine."""
+    """Võrdleb kahte genoomi (toetab ka ristvõrdlust nt VCF vs 23andMe/MyHeritage/AncestryDNA)."""
     auto_set = {str(i) for i in range(1, 23)}
     pos_key = "pos38" if build == "GRCh38" else "pos37"
     p_by_rs = {m["rsid"]: idx for idx, m in enumerate(panel_markers)}
@@ -743,48 +813,36 @@ def compare_two_genomes(
         pv = m.get(pos_key) or m.get("pos37")
         if pv:
             p_by_pos[(norm_chrom_fn(m["chrom"]), int(pv))] = idx
+    rdir = ref_dir or (out_dir.parent / "viited")
 
-    def load_vcf_compact(vp: Path) -> tuple[str, dict[tuple[str, int], tuple[str, str]], dict[int, dict]]:
+    def load_compact(vp: Path) -> tuple[str, dict[tuple[str, int], tuple[str, str]], dict[int, dict]]:
         sid = vp.stem
         auto_gts: dict[tuple[str, int], tuple[str, str]] = {}
         panel_hits: dict[int, dict] = {}
-        with open_text_fn(vp) as fh:
-            for line in fh:
-                if line.startswith("#"):
-                    if line.startswith("#CHROM"):
-                        cols = line.rstrip("\r\n").split("\t")
-                        if len(cols) >= 10 and cols[9].strip():
-                            sid = cols[9].strip()
-                    continue
-                cols = line.rstrip("\r\n").split("\t")
-                if len(cols) < 10:
-                    continue
-                ch = norm_chrom_fn(cols[0])
-                try:
-                    pos = int(cols[1])
-                except ValueError:
-                    continue
-                ref, alt = cols[3].upper(), cols[4].upper()
-                ginfo = parse_gt_fn(cols[8], cols[9], ref, alt)
-                if ginfo["is_miss"]:
-                    continue
-                pair = _normalize_gt_pair(ginfo["alleles"])
-                if ch in auto_set and pair is not None:
-                    auto_gts[(ch, pos)] = pair
-                idx = p_by_rs.get(cols[2])
-                if idx is None:
-                    idx = p_by_pos.get((ch, pos))
-                if idx is not None and idx not in panel_hits:
-                    panel_hits[idx] = {
-                        "chrom": ch, "pos": pos, "rsid": cols[2], "ref": ref, "alt": alt,
-                        "gt": ginfo["gt"], "alleles": ginfo["alleles"], "max_gp": 1.0,
-                    }
+        for kind, payload in iter_dna_variants(vp, rdir):
+            if kind == "META":
+                sid = payload["sample_id"]
+                continue
+            ch, pos, rsid, ref, alt, ginfo = payload
+            if ginfo["is_miss"]:
+                continue
+            pair = _normalize_gt_pair(ginfo["alleles"])
+            if ch in auto_set and pair is not None:
+                auto_gts[(ch, pos)] = pair
+            idx = p_by_rs.get(rsid)
+            if idx is None:
+                idx = p_by_pos.get((ch, pos))
+            if idx is not None and idx not in panel_hits:
+                panel_hits[idx] = {
+                    "chrom": ch, "pos": pos, "rsid": rsid, "ref": ref, "alt": alt,
+                    "gt": ginfo["gt"], "alleles": ginfo["alleles"], "max_gp": 1.0,
+                }
         return sid, auto_gts, panel_hits
 
-    print("  Loen 1. genoomi...")
-    s1, gt1, ph1 = load_vcf_compact(vcf1)
-    print("  Loen 2. genoomi...")
-    s2, gt2, ph2 = load_vcf_compact(vcf2)
+    print("  Loading genome 1..." if lang == "en" else "  Loen 1. genoomi...")
+    s1, gt1, ph1 = load_compact(vcf1)
+    print("  Loading genome 2..." if lang == "en" else "  Loen 2. genoomi...")
+    s2, gt2, ph2 = load_compact(vcf2)
     if s1 == s2:
         s1, s2 = f"{s1}_1", f"{s2}_2"
 
@@ -894,32 +952,47 @@ def compare_two_genomes(
     }
 
     (out_dir / "vordlus_tulemused.json").write_text(json.dumps(res, indent=2, ensure_ascii=False), encoding="utf-8")
-    _write_compare_md_and_html(res, out_dir)
+    _write_compare_md_and_html(res, out_dir, lang=lang)
     return res
 
 
-def _write_compare_md_and_html(res: dict[str, Any], out_dir: Path) -> None:
+def _write_compare_md_and_html(res: dict[str, Any], out_dir: Path, lang: str = "et") -> None:
+    en = (lang == "en")
     k = res["kinship"]
     s1, s2 = res["sample1"], res["sample2"]
+    rel_lbl = REL_EN.get(k["relationship_et"], k["relationship_et"]) if en else k["relationship_et"]
     md = [
-        f"# Kahe genoomi võrdlus: {s1} vs {s2}",
+        f"# {'Two-Genome Comparison' if en else 'Kahe genoomi võrdlus'}: {s1} vs {s2}",
         "",
-        f"- **Tuvastatud sugulus:** **{k['relationship_et']}** (`KING φ = {k['king_kinship_phi']:+.4f}`, `IBS0 = {k['ibs0_pct']}%`, ühiseid SNP-e `{k['shared_autosomal_snps']:,}`)",
-        f"- **Võrreldud paneelimarkereid:** {res['panel_compared_count']} (erinevaid: **{res['panel_diff_count']}**)",
-        f"- **Ühiseid retsessiivse kandluse hoiatusi (kui partnerid):** {len(res['recessive_pair_alerts'])}",
+        (
+            f"- **Estimated kinship:** **{rel_lbl}** (`KING φ = {k['king_kinship_phi']:+.4f}`, `IBS0 = {k['ibs0_pct']}%`, shared SNPs `{k['shared_autosomal_snps']:,}`)"
+            if en else
+            f"- **Tuvastatud sugulus:** **{rel_lbl}** (`KING φ = {k['king_kinship_phi']:+.4f}`, `IBS0 = {k['ibs0_pct']}%`, ühiseid SNP-e `{k['shared_autosomal_snps']:,}`)"
+        ),
+        (
+            f"- **Panel markers compared:** {res['panel_compared_count']} (differences: **{res['panel_diff_count']}**)"
+            if en else
+            f"- **Võrreldud paneelimarkereid:** {res['panel_compared_count']} (erinevaid: **{res['panel_diff_count']}**)"
+        ),
+        (
+            f"- **Shared recessive carrier pair alerts:** {len(res['recessive_pair_alerts'])}"
+            if en else
+            f"- **Ühiseid retsessiivse kandluse hoiatusi (kui partnerid):** {len(res['recessive_pair_alerts'])}"
+        ),
         "",
-        "## Peamised erinevused kliinilistes markerites",
+        "## Key Clinical Marker Differences" if en else "## Peamised erinevused kliinilistes markerites",
         "",
-        f"| Geen | rsID | {s1} | {s2} | Selgitus |",
+        f"| {'Gene' if en else 'Geen'} | rsID | {s1} | {s2} | {'Description' if en else 'Selgitus'} |",
         "|---|---|---|---|---|",
     ]
     for r in res["top_differences"][:45]:
-        md.append(f"| **{r['gene']}** | `{r['rsid']}` | **{r['sample1_alleles']}** | **{r['sample2_alleles']}** | {r['label_et'][:85]} |")
+        desc = r["desc"] if en else r["label_et"]
+        md.append(f"| **{r['gene']}** | `{r['rsid']}` | **{r['sample1_alleles']}** | **{r['sample2_alleles']}** | {desc[:85]} |")
     md += [
         "",
-        "## Pärandumise tõenäosused (Mendeli simulaator)",
+        "## Mendelian Offspring Inheritance Probabilities" if en else "## Pärandumise tõenäosused (Mendeli simulaator)",
         "",
-        f"| Geen | Marker | {s1} | {s2} | 0 koopiat | 1 koopia | 2 koopiat |",
+        f"| {'Gene' if en else 'Geen'} | {'Marker' if en else 'Marker'} | {s1} | {s2} | {'0 copies' if en else '0 koopiat'} | {'1 copy' if en else '1 koopia'} | {'2 copies' if en else '2 koopiat'} |",
         "|---|---|---|---|---:|---:|---:|",
     ]
     for o in res["offspring_probabilities"][:40]:
@@ -932,7 +1005,7 @@ def _write_compare_md_and_html(res: dict[str, Any], out_dir: Path) -> None:
     diff_rows = "".join(
         f"<tr><td><b>{html.escape(r['gene'])}</b></td><td><code>{html.escape(r['rsid'])}</code></td>"
         f"<td><b>{html.escape(r['sample1_alleles'])}</b></td><td><b>{html.escape(r['sample2_alleles'])}</b></td>"
-        f"<td>{html.escape(r['label_et'])}</td></tr>"
+        f"<td>{html.escape(r['desc'] if en else r['label_et'])}</td></tr>"
         for r in res["top_differences"][:80]
     )
     off_rows = "".join(
@@ -941,7 +1014,7 @@ def _write_compare_md_and_html(res: dict[str, Any], out_dir: Path) -> None:
         f"<td>{o['0_koopiat_pct']:.0f}%</td><td>{o['1_koopia_pct']:.0f}%</td><td><b>{o['2_koopiat_pct']:.0f}%</b></td></tr>"
         for o in res["offspring_probabilities"][:50]
     )
-    doc = f"""<!doctype html><html lang="et"><head><meta charset="utf-8"><title>Genoomide võrdlus: {html.escape(s1)} vs {html.escape(s2)}</title>
+    doc = f"""<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><title>{'Genome Comparison' if en else 'Genoomide võrdlus'}: {html.escape(s1)} vs {html.escape(s2)}</title>
 <style>
 :root{{--bg:#f8fafc;--card:#fff;--fg:#0f172a;--muted:#475569;--bdr:#cbd5e1;--pri:#2563eb;--tag:#e2e8f0;}}
 @media(prefers-color-scheme:dark){{:root{{--bg:#0b1120;--card:#1e293b;--fg:#f1f5f9;--muted:#94a3b8;--bdr:#334155;--pri:#3b82f6;--tag:#334155;}}}}
@@ -952,16 +1025,16 @@ body{{margin:0;padding:24px;background:var(--bg);color:var(--fg);font:14px/1.5 s
 table{{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--bdr);font-size:13px;margin-bottom:20px}}
 th,td{{padding:7px 9px;border-bottom:1px solid var(--bdr);text-align:left}} th{{background:var(--tag)}}
 </style></head><body><div class="wrap">
-<h1>Kahe genoomi võrdlus: {html.escape(s1)} vs {html.escape(s2)}</h1>
+<h1>{'Two-Genome Comparison' if en else 'Kahe genoomi võrdlus'}: {html.escape(s1)} vs {html.escape(s2)}</h1>
 <div class="cards">
-  <div class="card"><div class="k">Sugulusaste (KING)</div><div class="v">{html.escape(k['relationship_et'])}</div><div class="k">φ = {k['king_kinship_phi']:+.4f} · IBS0 = {k['ibs0_pct']}% · ühiseid {k['shared_autosomal_snps']:,}</div></div>
-  <div class="card"><div class="k">Paneelimarkerite erinevused</div><div class="v">{res['panel_diff_count']} / {res['panel_compared_count']}</div><div class="k">Erinevaid genotüüpe võrreldud markerites</div></div>
-  <div class="card"><div class="k">Ühised kandlushoiatused</div><div class="v">{len(res['recessive_pair_alerts'])}</div><div class="k">Retsessiivse 25% homosügootsuse riskiga paare</div></div>
+  <div class="card"><div class="k">{'Kinship (KING)' if en else 'Sugulusaste (KING)'}</div><div class="v">{html.escape(rel_lbl)}</div><div class="k">φ = {k['king_kinship_phi']:+.4f} · IBS0 = {k['ibs0_pct']}% · {'shared' if en else 'ühiseid'} {k['shared_autosomal_snps']:,}</div></div>
+  <div class="card"><div class="k">{'Panel Marker Differences' if en else 'Paneelimarkerite erinevused'}</div><div class="v">{res['panel_diff_count']} / {res['panel_compared_count']}</div><div class="k">{'Different genotypes among compared markers' if en else 'Erinevaid genotüüpe võrreldud markerites'}</div></div>
+  <div class="card"><div class="k">{'Shared Carrier Alerts' if en else 'Ühised kandlushoiatused'}</div><div class="v">{len(res['recessive_pair_alerts'])}</div><div class="k">{'Recessive 25% homozygosity pairs' if en else 'Retsessiivse 25% homosügootsuse riskiga paare'}</div></div>
 </div>
-<h2>Peamised erinevused ({s1} vs {s2})</h2>
-<table><thead><tr><th>Geen</th><th>rsID</th><th>{html.escape(s1)}</th><th>{html.escape(s2)}</th><th>Selgitus</th></tr></thead><tbody>{diff_rows}</tbody></table>
-<h2>Pärandumise simulaator (Mendeli tõenäosused)</h2>
-<table><thead><tr><th>Geen</th><th>Tunnus (efektialleel)</th><th>{html.escape(s1)}</th><th>{html.escape(s2)}</th><th>0 koopiat</th><th>1 koopia</th><th>2 koopiat</th></tr></thead><tbody>{off_rows}</tbody></table>
+<h2>{'Key Differences' if en else 'Peamised erinevused'} ({html.escape(s1)} vs {html.escape(s2)})</h2>
+<table><thead><tr><th>{'Gene' if en else 'Geen'}</th><th>rsID</th><th>{html.escape(s1)}</th><th>{html.escape(s2)}</th><th>{'Description' if en else 'Selgitus'}</th></tr></thead><tbody>{diff_rows}</tbody></table>
+<h2>{'Offspring Inheritance Simulator (Mendelian)' if en else 'Pärandumise simulaator (Mendeli tõenäosused)'}</h2>
+<table><thead><tr><th>{'Gene' if en else 'Geen'}</th><th>{'Trait (effect allele)' if en else 'Tunnus (efektialleel)'}</th><th>{html.escape(s1)}</th><th>{html.escape(s2)}</th><th>{'0 copies' if en else '0 koopiat'}</th><th>{'1 copy' if en else '1 koopia'}</th><th>{'2 copies' if en else '2 koopiat'}</th></tr></thead><tbody>{off_rows}</tbody></table>
 </div></body></html>"""
     (out_dir / "vordlus_raport.html").write_text(doc, encoding="utf-8")
 
@@ -1027,7 +1100,8 @@ def _svg_sparkline(points: list[tuple[str, float]], rmin: Optional[float], rmax:
 # ---------------------------------------------------------------------------
 
 
-def export_full_html_report(out_dir: Path, topic_labels: dict[str, str], labs_path: Optional[Path] = None) -> Path:
+def export_full_html_report(out_dir: Path, topic_labels: dict[str, str], labs_path: Optional[Path] = None, lang: str = "et") -> Path:
+    en = (lang == "en")
     def load_if(name: str):
         p = out_dir / name
         return json.loads(p.read_text(encoding="utf-8")) if p.exists() else None
@@ -1043,38 +1117,43 @@ def export_full_html_report(out_dir: Path, topic_labels: dict[str, str], labs_pa
 
     sample_id = (qc or panels or pgs or pgx or cv or rare or anc or {}).get("sample_id", "PROOV")
     build_lbl = (qc or panels or pgs or cv or {}).get("build", "GRCh37")
-    gen_time = dt.datetime.now().strftime("%d.%m.%Y %H:%M")
+    gen_time = dt.datetime.now().strftime("%Y-%m-%d %H:%M" if en else "%d.%m.%Y %H:%M")
 
     # Kokkuvõtte kaardid
     cards = []
     if qc:
-        f_s = _fmt_et(qc["roh_strict_0het"]["f_roh_1_5mb_pct"], 2, "%")
-        f_t = _fmt_et(qc["roh_tolerant_1het_per_100"]["f_roh_1_5mb_pct"], 2, "%")
-        sp = ", ".join(f"chr{c}" for c in qc["sparse_chromosomes"]) or "puuduvad"
+        f_s = fmt_num(qc["roh_strict_0het"]["f_roh_1_5mb_pct"], 2, "%", lang)
+        f_t = fmt_num(qc["roh_tolerant_1het_per_100"]["f_roh_1_5mb_pct"], 2, "%", lang)
+        sp_list = qc["sparse_chromosomes"]
+        if len(sp_list) > 6:
+            sp = f"{len(sp_list)} chroms" if en else f"{len(sp_list)} kromosoomi"
+        else:
+            sp = ", ".join(f"chr{c}" for c in sp_list) or ("none" if en else "puuduvad")
+        sex_s = SEX_EN.get(qc["inferred_sex"], qc["inferred_sex"]) if en else qc["inferred_sex"]
         cards.append(
-            f'<div class="card"><div class="k">Genoom &amp; QC ({html.escape(build_lbl)})</div>'
-            f'<div class="v">{qc["total_variants"]:,} varianti</div>'
-            f'<div class="s">Sugu: {html.escape(qc["inferred_sex"])} · F_ROH: {f_s} (tol. {f_t}) · Hõre: {html.escape(sp)}</div></div>'
+            f'<div class="card"><div class="k">{"Genome &amp; QC" if en else "Genoom &amp; QC"} ({html.escape(build_lbl)})</div>'
+            f'<div class="v">{qc["total_variants"]:,} {"variants" if en else "varianti"}</div>'
+            f'<div class="s">{"Sex" if en else "Sugu"}: {html.escape(sex_s)} · F_ROH: {f_s} (tol. {f_t}) · {"Sparse" if en else "Hõre"}: {html.escape(sp)}</div></div>'
         )
     if pgx:
         cards.append(
-            f'<div class="card"><div class="k">CPIC Ravimikaart</div>'
-            f'<div class="v">{pgx["red_count"]} punast · {pgx["yellow_count"]} kollast</div>'
-            f'<div class="s">Hinnatud {len(pgx["genes"])} ravimigeeni · <a href="./pgx_ravimikaart.html">Ava prinditav kaart →</a></div></div>'
+            f'<div class="card"><div class="k">{"CPIC Medication Card" if en else "CPIC Ravimikaart"}</div>'
+            f'<div class="v">{pgx["red_count"]} {"red" if en else "punast"} · {pgx["yellow_count"]} {"yellow" if en else "kollast"}</div>'
+            f'<div class="s">{len(pgx["genes"])} {"PGx genes evaluated" if en else "ravimigeeni hinnatud"} · <a href="./pgx_ravimikaart.html">{"Open printable card →" if en else "Ava prinditav kaart →"}</a></div></div>'
         )
     if cv and cv.get("status") == "ok":
         cards.append(
             f'<div class="card"><div class="k">ClinVar &amp; ACMG SF v3.2</div>'
-            f'<div class="v">{cv["acmg_sf_v32_count"]} ACMG · {cv["pathogenic_other_count"]} muud P/LP</div>'
-            f'<div class="s">Skaneeritud {cv["index_variants"]:,} variandi vastu ({cv["elapsed_s"]} s, offline)</div></div>'
+            f'<div class="v">{cv["acmg_sf_v32_count"]} ACMG · {cv["pathogenic_other_count"]} {"other P/LP" if en else "muud P/LP"}</div>'
+            f'<div class="s">{"Screened against" if en else "Skaneeritud"} {cv["index_variants"]:,} {"variants" if en else "variandi vastu"} ({cv["elapsed_s"]} s, offline)</div></div>'
         )
     if anc:
         yh = (anc.get("ydna") or {}).get("haplogroup") or "—"
         mh = (anc.get("mtdna") or {}).get("haplogroup") or "—"
         cards.append(
-            f'<div class="card"><div class="k">Päritolu (ISOGG / PhyloTree 17)</div>'
+            f'<div class="card"><div class="k">{"Ancestry" if en else "Päritolu"} (ISOGG / PhyloTree 17)</div>'
             f'<div class="v">Y: {html.escape(str(yh))} · mtDNA: {html.escape(str(mh))}</div>'
-            f'<div class="s">mtDNA skoor: {_fmt_et((anc.get("mtdna") or {}).get("score"), 3)} · Y-DNA: {(anc.get("ydna") or {}).get("path_derived_total", 0)} SNP</div></div>'
+            f'<div class="s">{"mtDNA score" if en else "mtDNA skoor"}: {fmt_num((anc.get("mtdna") or {}).get("score"), 3, "", lang)} · Y-DNA: {(anc.get("ydna") or {}).get("path_derived_total", 0)} SNP</div></div>'
         )
 
     # Kliinilised tippleiud (Highlights)
@@ -1083,16 +1162,19 @@ def export_full_html_report(out_dir: Path, topic_labels: dict[str, str], labs_pa
         hrows = []
         for h in panels["highlights"][:24]:
             st = h.get("interp_status", "info")
+            st_lbl = STATUS_EN.get(st, st) if en else st
             bcls = "b-red" if st == "kõrge" else ("b-yel" if st == "tähelepanu" else ("b-grn" if st == "soodne" else "b-neu"))
+            hl_title = h["desc"] if en else h["interp_label"]
+            hl_sub = f"{h['interp_label']} — {h['interp_text']}" if not en else f"Zygosity: {ZYG_EN.get(h['zygosity'], h['zygosity'])} (ref/alt: {h['ref']}/{h['alt']})"
             hrows.append(
-                f'<tr><td><span class="badge {bcls}">{html.escape(st)}</span></td>'
+                f'<tr><td><span class="badge {bcls}">{html.escape(st_lbl)}</span></td>'
                 f'<td><b>{html.escape(h["gene"])}</b> <code>{html.escape(h["rsid"])}</code></td>'
                 f'<td><b>{html.escape(h["alleles"])}</b></td>'
-                f'<td><b>{html.escape(h["interp_label"])}</b><div class="s">{html.escape(h["interp_text"])}</div></td></tr>'
+                f'<td><b>{html.escape(hl_title)}</b><div class="s">{html.escape(hl_sub)}</div></td></tr>'
             )
         hl_html = (
-            '<section><h2>Kõige olulisemad kliinilised leiud (automaatne tõlgendus)</h2>'
-            '<table><thead><tr><th>Olek</th><th>Geen / rsID</th><th>Genotüüp</th><th>Tõlgendus</th></tr></thead>'
+            f'<section><h2>{"Key Clinical Highlights (Automated Interpretation)" if en else "Kõige olulisemad kliinilised leiud (automaatne tõlgendus)"}</h2>'
+            f'<table><thead><tr><th>{"Status" if en else "Olek"}</th><th>{"Gene / rsID" if en else "Geen / rsID"}</th><th>{"Genotype" if en else "Genotüüp"}</th><th>{"Interpretation" if en else "Tõlgendus"}</th></tr></thead>'
             f'<tbody>{"".join(hrows)}</tbody></table></section>'
         )
 
@@ -1102,14 +1184,19 @@ def export_full_html_report(out_dir: Path, topic_labels: dict[str, str], labs_pa
         prows = []
         for g in pgx["genes"]:
             bcls = "b-red" if g["alert"] == "PUNANE" else ("b-yel" if g["alert"] == "KOLLANE" else "b-grn")
+            al = ALERT_EN.get(g["alert"], g["alert"]) if en else g["alert"]
+            dr = PGX_DRUGS_EN.get(g["gene"], g["drugs"]) if en else g["drugs"]
+            dip = tr_pgx_diplotype(g["diplotype"], lang)
+            phen = tr_pgx_phenotype(g["phenotype"], lang)
+            adv = g["advice_en"] if en else g["advice_et"]
             prows.append(
-                f'<tr><td><span class="badge {bcls}">{html.escape(g["alert"])}</span></td>'
-                f'<td><b>{html.escape(g["gene"])}</b><div class="s">{html.escape(g["diplotype"])}</div></td>'
-                f'<td>{html.escape(g["phenotype"])}</td><td>{html.escape(g["drugs"])}</td><td>{html.escape(g["advice_et"])}</td></tr>'
+                f'<tr><td><span class="badge {bcls}">{html.escape(al)}</span></td>'
+                f'<td><b>{html.escape(g["gene"])}</b><div class="s">{html.escape(dip)}</div></td>'
+                f'<td>{html.escape(phen)}</td><td>{html.escape(dr)}</td><td>{html.escape(adv)}</td></tr>'
             )
         pgx_html = (
-            '<section><h2>Ravimid (CPIC farmakogeneetika) · <a href="./pgx_ravimikaart.html">Prinditav 1-lk ravimikaart →</a></h2>'
-            '<table><thead><tr><th>Tase</th><th>Geen</th><th>Fenotüüp</th><th>Ravimid</th><th>Soovitus</th></tr></thead>'
+            f'<section><h2>{"Pharmacogenetics (CPIC)" if en else "Ravimid (CPIC farmakogeneetika)"} · <a href="./pgx_ravimikaart.html">{"Printable 1-page wallet card →" if en else "Prinditav 1-lk ravimikaart →"}</a></h2>'
+            f'<table><thead><tr><th>{"Level" if en else "Tase"}</th><th>{"Gene" if en else "Geen"}</th><th>{"Phenotype" if en else "Fenotüüp"}</th><th>{"Drugs" if en else "Ravimid"}</th><th>{"Guidance" if en else "Soovitus"}</th></tr></thead>'
             f'<tbody>{"".join(prows)}</tbody></table></section>'
         )
 
@@ -1119,6 +1206,7 @@ def export_full_html_report(out_dir: Path, topic_labels: dict[str, str], labs_pa
         lrows = []
         for t in labs["tests"]:
             st = t["status"]
+            st_lbl = STATUS_EN.get(st, st) if en else st
             bcls = "b-red" if st == "kõrgenenud" else ("b-yel" if st == "madal" else "b-grn")
             ref_s = ""
             if t.get("ref_min") is not None and t.get("ref_max") is not None:
@@ -1129,15 +1217,16 @@ def export_full_html_report(out_dir: Path, topic_labels: dict[str, str], labs_pa
                 ref_s = f"≥ {t['ref_min']}"
             spark = _svg_sparkline(t["history"], t.get("ref_min"), t.get("ref_max"))
             genes_s = ", ".join(t.get("genes", []))
+            tname = LAB_NAMES_EN.get(t["code"], t["name"]) if en else t["name"]
             lrows.append(
-                f'<tr><td><span class="badge {bcls}">{html.escape(st)}</span></td>'
-                f'<td><b>{html.escape(t["name"])}</b></td>'
-                f'<td><b>{_fmt_et(t["value"], 2 if t["value"] < 10 else 1)}</b> {html.escape(t["unit"])} {spark}</td>'
+                f'<tr><td><span class="badge {bcls}">{html.escape(st_lbl)}</span></td>'
+                f'<td><b>{html.escape(tname)}</b></td>'
+                f'<td><b>{fmt_num(t["value"], 2 if t["value"] < 10 else 1, "", lang)}</b> {html.escape(t["unit"])} {spark}</td>'
                 f'<td>{html.escape(ref_s)}</td><td><code>{html.escape(genes_s)}</code></td></tr>'
             )
         labs_html = (
-            f'<section><h2>Laborianalüüsid ja geeniseosed (viimane: {html.escape(labs["latest_date"])}, mõõtmisi: {len(labs["dates"])})</h2>'
-            '<table><thead><tr><th>Olek</th><th>Näitaja</th><th>Tulemus</th><th>Norm</th><th>Seotud geenid</th></tr></thead>'
+            f'<section id="labs"><h2>{"Laboratory Results &amp; Gene Links" if en else "Laborianalüüsid ja geeniseosed"} ({"latest" if en else "viimane"}: {html.escape(labs["latest_date"])}, {"dates" if en else "mõõtmisi"}: {len(labs["dates"])})</h2>'
+            f'<table><thead><tr><th>{"Status" if en else "Olek"}</th><th>{"Marker" if en else "Näitaja"}</th><th>{"Value" if en else "Tulemus"}</th><th>{"Ref" if en else "Norm"}</th><th>{"Linked Genes" if en else "Seotud geenid"}</th></tr></thead>'
             f'<tbody>{"".join(lrows)}</tbody></table></section>'
         )
 
@@ -1147,7 +1236,8 @@ def export_full_html_report(out_dir: Path, topic_labels: dict[str, str], labs_pa
         rows_h = []
         last_grp = None
         for m in pgs["models"]:
-            grp = m.get("group", "Muu")
+            grp_raw = m.get("group", "Muu")
+            grp = tr_pgs_group(grp_raw, lang)
             if grp != last_grp:
                 rows_h.append(f'<tr class="grp-row"><td colspan="5"><b>{html.escape(grp)}</b></td></tr>')
                 last_grp = grp
@@ -1165,23 +1255,26 @@ def export_full_html_report(out_dir: Path, topic_labels: dict[str, str], labs_pa
             sp_line = ""
             ld_badge = ""
             if sp:
+                out_lbl = "Rest of genome" if en else "Muu genoom"
                 sp_line = (
-                    f'<div class="s">{html.escape(sp["name"])}: <b>{_fmt_pct_et(sp["in_region_est"]["pct"])}</b> ({sp["in_region_count"]} SNP) · '
-                    f'Muu genoom: <b>{_fmt_pct_et(sp["outside_region_est"]["pct"])}</b> ({sp["outside_region_count"]} SNP)</div>'
+                    f'<div class="s">{html.escape(sp["name"])}: <b>{fmt_pct(sp["in_region_est"]["pct"], lang)}</b> ({sp["in_region_count"]} SNP) · '
+                    f'{out_lbl}: <b>{fmt_pct(sp["outside_region_est"]["pct"], lang)}</b> ({sp["outside_region_count"]} SNP)</div>'
                 )
                 if is_mhc_ld and abs(est["z"]) >= 2.0:
-                    ld_badge = ' <span class="badge b-neu" title="Tiheda HLA/MHC aheldusploki (LD) mõju — hinda eeskätt muu genoomi skoori">HLA/LD</span>'
+                    tip = "Dense HLA/MHC linkage block (LD) inflation — interpret non-MHC score primarily" if en else "Tiheda HLA/MHC aheldusploki (LD) mõju — hinda eeskätt muu genoomi skoori"
+                    ld_badge = f' <span class="badge b-neu" title="{tip}">HLA/LD</span>'
+            mlbl = tr_pgs_label(m, lang)
             rows_h.append(
                 f'<tr><td><code>{html.escape(m["pgs_id"])}</code></td>'
-                f'<td><b>{html.escape(m["label_et"])}</b>{ld_badge}{sp_line}</td>'
-                f'<td>{est["n"]}/{m["total_snps"]} <span class="muted">({_fmt_et(m["w2_coverage_pct"])}%)</span></td>'
+                f'<td><b>{html.escape(mlbl)}</b>{ld_badge}{sp_line}</td>'
+                f'<td>{est["n"]}/{m["total_snps"]} <span class="muted">({fmt_num(m["w2_coverage_pct"], 1, "%", lang)})</span></td>'
                 f'<td style="min-width:175px"><div class="bar-wrap"><div class="bar" style="width:{min(max(display_pct,2),100)}%;background:{bar_col}"></div></div>'
-                f'<b>{_fmt_pct_et(pct)}</b> <span class="muted">(Z={est["z"]:+.2f})</span></td>'
-                f'<td>{_fmt_pct_et(nfe["pct"])} <span class="muted">({nfe["z"]:+.2f})</span></td></tr>'
+                f'<b>{fmt_pct(pct, lang)}</b> <span class="muted">(Z={est["z"]:+.2f})</span></td>'
+                f'<td>{fmt_pct(nfe["pct"], lang)} <span class="muted">({nfe["z"]:+.2f})</span></td></tr>'
             )
         pgs_html = (
-            f'<section><h2>Polügeensed skoorid ({len(pgs["models"])} PGS Catalogi mudelit · Põhja-/Ida-Euroopa gnomAD EST &amp; NFE)</h2>'
-            '<table><thead><tr><th>Mudel</th><th>Tunnus</th><th>SNP-e (w²)</th><th>EST protsentiil (Z)</th><th>NFE protsentiil</th></tr></thead>'
+            f'<section id="pgs"><h2>{"Polygenic Risk Scores" if en else "Polügeensed skoorid"} ({len(pgs["models"])} {"PGS Catalog models · Northern/Eastern European gnomAD EST &amp; NFE" if en else "PGS Catalogi mudelit · Põhja-/Ida-Euroopa gnomAD EST &amp; NFE"})</h2>'
+            f'<table><thead><tr><th>{"Model" if en else "Mudel"}</th><th>{"Trait" if en else "Tunnus"}</th><th>{"SNPs (w²)" if en else "SNP-e (w²)"}</th><th>{"EST Percentile (Z)" if en else "EST protsentiil (Z)"}</th><th>{"NFE Percentile" if en else "NFE protsentiil"}</th></tr></thead>'
             f'<tbody>{"".join(rows_h)}</tbody></table></section>'
         )
 
@@ -1191,42 +1284,48 @@ def export_full_html_report(out_dir: Path, topic_labels: dict[str, str], labs_pa
         all_cv = (
             [(r, "ACMG SF", "b-red") for r in cv["acmg_sf_v32_pathogenic"]]
             + [(r, "P/LP", "b-yel") for r in cv["pathogenic_or_likely"][:25]]
-            + [(r, "Risk/Assots.", "b-neu") for r in cv.get("risk_factors", [])[:25]]
+            + [(r, "Risk/Assoc" if en else "Risk/Assots.", "b-neu") for r in cv.get("risk_factors", [])[:25]]
         )
         if all_cv:
             crows = "".join(
                 f'<tr><td><span class="badge {bcls}">{lbl}</span></td>'
                 f'<td><b>{html.escape(r["gene"])}</b> <code>{html.escape(r["rsid"])}</code></td>'
-                f'<td><b>{html.escape(r["alleles"])}</b> ({html.escape(r["zygosity"])})</td>'
+                f'<td><b>{html.escape(r["alleles"])}</b> ({html.escape(ZYG_EN.get(r["zygosity"], r["zygosity"]) if en else r["zygosity"])})</td>'
                 f'<td>{html.escape(r["clnsig"])}</td><td>{html.escape(r["condition"])}</td></tr>'
                 for r, lbl, bcls in all_cv
             )
-            cv_body = f'<table><thead><tr><th>Kategooria</th><th>Geen / rsID</th><th>Genotüüp</th><th>ClinVar</th><th>Seisund</th></tr></thead><tbody>{crows}</tbody></table>'
+            cv_body = f'<table><thead><tr><th>{"Category" if en else "Kategooria"}</th><th>{"Gene / rsID" if en else "Geen / rsID"}</th><th>{"Genotype" if en else "Genotüüp"}</th><th>ClinVar</th><th>{"Condition" if en else "Seisund"}</th></tr></thead><tbody>{crows}</tbody></table>'
         else:
-            cv_body = '<p class="muted">Patogeenseid / ACMG SF v3.2 leide toor-VCF-is ei tuvastatud.</p>'
+            cv_body = f'<p class="muted">{"No pathogenic / ACMG SF v3.2 variants detected." if en else "Patogeenseid / ACMG SF v3.2 leide ei tuvastatud."}</p>'
         cv_html = (
-            f'<section><h2>ClinVar täisgenoomi sõel ({cv["acmg_sf_v32_count"]} ACMG SF v3.2 · '
-            f'{cv["pathogenic_other_count"]} muud P/LP · {cv.get("risk_factor_count", 0)} riskifaktorit · '
-            f'{cv["drug_response_count"]} ravimivastust)</h2>{cv_body}</section>'
+            f'<section><h2>{"Whole-Genome ClinVar Screen" if en else "ClinVar täisgenoomi sõel"} ({cv["acmg_sf_v32_count"]} ACMG SF v3.2 · '
+            f'{cv["pathogenic_other_count"]} {"other P/LP" if en else "muud P/LP"} · {cv.get("risk_factor_count", 0)} {"risk factors" if en else "riskifaktorit"} · '
+            f'{cv["drug_response_count"]} {"drug response" if en else "ravimivastust"})</h2>{cv_body}</section>'
         )
 
     # Interaktiivne paneelide tabel
     panels_html = ""
     if panels and panels.get("markers"):
-        opts = [f'<option value="">Kõik teemad ({len(panels["markers"])})</option>']
+        opts = [f'<option value="">{"All organ systems" if en else "Kõik elundkonnad"} ({len(panels["markers"])})</option>']
         for t, cnt in sorted(panels["topics"].items()):
-            opts.append(f'<option value="{html.escape(t)}">{html.escape(topic_labels.get(t, t))} ({cnt})</option>')
-        pjson = json.dumps(panels["markers"], ensure_ascii=False).replace("</", "<\\/")
+            opts.append(f'<option value="{html.escape(t)}">{html.escape(tr_topic(t, lang))} ({cnt})</option>')
+        localized_markers = [{**m, "topic_disp": tr_topic(m["topic"], lang)} for m in panels["markers"]]
+        pjson = json.dumps(localized_markers, ensure_ascii=False).replace("</", "<\\/")
+        dec_sep = "." if en else ","
+        shown_pre = "Showing " if en else "Kuvatakse "
+        shown_post = " markers" if en else " markerit"
+        ph = "Search by rsID, gene, organ system, or note (e.g. APOE, CYP2C19, MTHFR, LCT, BRCA1)..." if en else "Otsi rsID, geeni, elundkonna või tõlgenduse järgi (nt APOE, CYP2C19, MTHFR, LCT, BRCA1)..."
+        use_interp_js = "false" if en else "true"
         panels_html = f"""
 <section>
-  <h2>Kõik geenipaneelid ({panels["summary"]["found_any"]}/{panels["summary"]["total"]} leitud)</h2>
+  <h2>{"All Curated Gene Panels" if en else "Kõik geenipaneelid"} ({panels["summary"]["found_any"]}/{panels["summary"]["total"]} {"found" if en else "leitud"})</h2>
   <div class="controls">
-    <input id="q" type="search" placeholder="Otsi rsID, geeni, elundkonna või tõlgenduse järgi (nt APOE, CYP2C19, MTHFR, LCT, BRCA1)...">
+    <input id="q" type="search" placeholder="{ph}">
     <select id="topicSel">{"".join(opts)}</select>
     <span id="shownCnt" class="muted"></span>
   </div>
   <div class="tbl-wrap"><table>
-    <thead><tr><th>Teema</th><th>Geen</th><th>rsID</th><th>Ref/Alt</th><th>Genotüüp</th><th>ALT</th><th>Allikas</th><th>EST AF</th><th>Kirjeldus / tõlgendus</th></tr></thead>
+    <thead><tr><th>{"Organ System" if en else "Elundkond"}</th><th>{"Gene" if en else "Geen"}</th><th>rsID</th><th>Ref/Alt</th><th>{"Genotype" if en else "Genotüüp"}</th><th>ALT</th><th>{"Source" if en else "Allikas"}</th><th>EST AF</th><th>{"Description / Interpretation" if en else "Kirjeldus / tõlgendus"}</th></tr></thead>
     <tbody id="panelBody"></tbody>
   </table></div>
 </section>
@@ -1236,19 +1335,28 @@ const qEl=document.getElementById('q'),tEl=document.getElementById('topicSel'),b
 function esc(s){{return String(s??'').replace(/[&<>"']/g,c=>({{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}}[c]));}}
 function render(){{
   const q=qEl.value.trim().toLowerCase(),t=tEl.value;
-  const rows=MARKERS.filter(m=>(!t||m.topic===t||(m.topics||[]).includes(t))&&(!q||(m.rsid+' '+m.gene+' '+m.desc+' '+(m.interp_text||'')+' '+m.topic_et).toLowerCase().includes(q)));
-  cEl.textContent='Kuvatakse '+rows.length+' / '+MARKERS.length+' markerit';
+  const rows=MARKERS.filter(m=>(!t||m.topic===t||(m.topics||[]).includes(t))&&(!q||(m.rsid+' '+m.gene+' '+m.desc+' '+(m.interp_text||'')+' '+m.topic_disp).toLowerCase().includes(q)));
+  cEl.textContent='{shown_pre}'+rows.length+' / '+MARKERS.length+'{shown_post}';
   bEl.innerHTML=rows.slice(0,650).map(m=>{{
-    const af=m.af_est!=null?(m.af_est*100).toFixed(1).replace('.',',')+'%':(m.af_nfe!=null?(m.af_nfe*100).toFixed(1).replace('.',',')+'%*':'—');
-    const txt=m.interp_text?('<b>'+esc(m.interp_text)+'</b>'):esc(m.desc);
-    return `<tr><td>${{esc(m.topic_et)}}</td><td><b>${{esc(m.gene||'—')}}</b></td><td><code>${{esc(m.rsid)}}</code></td><td>${{esc(m.ref)}}/${{esc(m.alt)}}</td><td><b>${{esc(m.alleles)}}</b></td><td>${{m.alt_count??'—'}}</td><td><span class="tag">${{esc(m.source)}}</span></td><td>${{af}}</td><td>${{txt}}</td></tr>`;
+    const af=m.af_est!=null?(m.af_est*100).toFixed(1).replace('.','{dec_sep}')+'%':(m.af_nfe!=null?(m.af_nfe*100).toFixed(1).replace('.','{dec_sep}')+'%*':'—');
+    const txt=({use_interp_js} && m.interp_text)?('<b>'+esc(m.interp_text)+'</b>'):esc(m.desc);
+    return `<tr><td>${{esc(m.topic_disp)}}</td><td><b>${{esc(m.gene||'—')}}</b></td><td><code>${{esc(m.rsid)}}</code></td><td>${{esc(m.ref)}}/${{esc(m.alt)}}</td><td><b>${{esc(m.alleles)}}</b></td><td>${{m.alt_count??'—'}}</td><td><span class="tag">${{esc(m.source)}}</span></td><td>${{af}}</td><td>${{txt}}</td></tr>`;
   }}).join('');
 }}
 qEl.addEventListener('input',render);tEl.addEventListener('change',render);render();
 </script>"""
 
-    doc = f"""<!doctype html><html lang="et"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Genoomi analüüsi raport ({html.escape(sample_id)})</title>
+    page_title = f"Personal Genome Analysis Report ({sample_id})" if en else f"Genoomi analüüsi raport ({sample_id})"
+    h1_txt = f"Local Personal Genome Report · {sample_id}" if en else f"Kohalik genoomi analüüsi raport · {sample_id}"
+    sub_txt = (
+        f"Generated locally (<code>genoomi_analuusaator.py v3</code>, {gen_time}) · {html.escape(build_lbl)} · Northern/Eastern European &amp; Finno-Ugric calibration · Not a medical diagnosis."
+        if en else
+        f"Genereeritud kohalikult (<code>genoomi_analuusaator.py v3</code>, {gen_time}) · {html.escape(build_lbl)} · Põhja-/Ida-Euroopa &amp; soome-ugri fookus · Ei ole meditsiiniline diagnoos."
+    )
+    foot_txt = "Runs 100% locally offline — no DNA data leaves your computer." if en else "Töötab 100% kohalikult ilma internetiühenduseta."
+
+    doc = f"""<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{html.escape(page_title)}</title>
 <style>
 :root{{--bg:#f8fafc;--card:#fff;--fg:#0f172a;--muted:#475569;--bdr:#cbd5e1;--pri:#2563eb;--ok:#16a34a;--warn:#d97706;--err:#dc2626;--tag:#e2e8f0;}}
 @media(prefers-color-scheme:dark){{:root{{--bg:#0b1120;--card:#1e293b;--fg:#f1f5f9;--muted:#94a3b8;--bdr:#334155;--pri:#3b82f6;--ok:#22c55e;--warn:#f59e0b;--err:#ef4444;--tag:#334155;}}}}
@@ -1271,11 +1379,11 @@ input,select{{padding:8px 10px;border:1px solid var(--bdr);border-radius:8px;bac
 input{{flex:1;min-width:260px}} .tag{{display:inline-block;padding:2px 6px;border-radius:6px;background:var(--tag);font-size:11px;font-weight:600}}
 .tbl-wrap{{overflow-x:auto}} footer{{margin-top:32px;font-size:12px;color:var(--muted)}}
 </style></head><body><div class="wrap">
-  <h1>Kohalik genoomi analüüsi raport · {html.escape(sample_id)}</h1>
-  <div class="muted">Genereeritud kohalikult (<code>genoomi_analuusaator.py v3</code>, {gen_time}) · {html.escape(build_lbl)} · Põhja-/Ida-Euroopa &amp; soome-ugri fookus · Ei ole meditsiiniline diagnoos.</div>
+  <h1>{html.escape(h1_txt)}</h1>
+  <div class="muted">{sub_txt}</div>
   <div class="cards">{"".join(cards)}</div>
   {hl_html}{pgx_html}{labs_html}{pgs_html}{cv_html}{panels_html}
-  <footer>Töötab 100% kohalikult ilma internetiühenduseta.</footer>
+  <footer>{foot_txt}</footer>
 </div></body></html>"""
     out_path = out_dir / "raport.html"
     out_path.write_text(doc, encoding="utf-8")
@@ -1295,9 +1403,11 @@ def run_local_ui_server(
     default_labs: Optional[Path],
     port: int = 8765,
     open_browser: bool = True,
+    default_lang: str = "et",
 ) -> None:
     """Käivitab kohaliku 127.0.0.1 veebiliidese, mis juhib genoomi_analuusaator.py alamkäske."""
-    state: dict[str, Any] = {"running": False, "last_cmd": "", "exit_code": None, "log": "Valmis. Vali tegevus vasakult või ülal.\n"}
+    en = (default_lang == "en")
+    state: dict[str, Any] = {"running": False, "last_cmd": "", "exit_code": None, "log": ("Ready. Choose an action on the left.\n" if en else "Valmis. Vali tegevus vasakult või ülal.\n")}
     lock = threading.Lock()
 
     def run_job(args_list: list[str]) -> None:
@@ -1326,8 +1436,8 @@ def run_local_ui_server(
             with lock:
                 state["running"] = False
 
-    index_html = f"""<!doctype html><html lang="et"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Genoomi Analüsaator · Kohalik Veebiliides</title>
+    index_html = f"""<!doctype html><html lang="{default_lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{"Genome Analyzer · Local Web UI" if en else "Genoomi-uurija · Kohalik Veebiliides"}</title>
 <style>
 :root{{--bg:#f8fafc;--card:#fff;--fg:#0f172a;--muted:#475569;--bdr:#cbd5e1;--pri:#2563eb;--ok:#16a34a;--err:#dc2626;--code:#0f172a;--codefg:#e2e8f0;}}
 @media(prefers-color-scheme:dark){{:root{{--bg:#0b1120;--card:#1e293b;--fg:#f1f5f9;--muted:#94a3b8;--bdr:#334155;--pri:#3b82f6;--ok:#22c55e;--err:#ef4444;--code:#020617;--codefg:#e2e8f0;}}}}
@@ -1350,47 +1460,49 @@ iframe{{flex:1;min-height:520px;border:1px solid var(--bdr);border-radius:9px;ba
 </style></head><body>
 <div class="layout">
   <div class="side">
-    <h1>Genoomi Analüsaator v3</h1>
-    <div style="font-size:12px;color:var(--muted)">100% kohalik (127.0.0.1) · andmed ei lahku arvutist</div>
-    <h2>Failid ja seaded</h2>
-    <label>Toor-VCF fail (.vcf / .vcf.gz)</label>
-    <input id="vcf" value="{html.escape(str(default_vcf) if default_vcf else '')}" placeholder="C:\\tee\\genoom.vcf.gz">
-    <label>Imputeeritud kaust (tühi = ainult toor-VCF)</label>
-    <input id="imp" value="{html.escape(str(default_imp) if default_imp else '')}" placeholder="Valikuline imputed_beagle kaust">
-    <label>Genoomi versioon</label>
-    <select id="build"><option value="auto">Automaatne (auto)</option><option value="grch37">GRCh37 / hg19</option><option value="grch38">GRCh38 / hg38</option></select>
-    <label>Laborianalüüside JSON (valikuline)</label>
+    <h1>{"Genome Analyzer v3" if en else "Genoomi-uurija v3"}</h1>
+    <div style="font-size:12px;color:var(--muted)">{"100% local (127.0.0.1) · data never leaves your PC" if en else "100% kohalik (127.0.0.1) · andmed ei lahku arvutist"}</div>
+    <h2>{"Files &amp; Settings" if en else "Failid ja seaded"}</h2>
+    <label>{"DNA file (VCF, 23andMe, MyHeritage, AncestryDNA, .zip)" if en else "DNA fail (VCF, 23andMe, MyHeritage, AncestryDNA, .zip)"}</label>
+    <input id="vcf" value="{html.escape(str(default_vcf) if default_vcf else '')}" placeholder="C:\\path\\genome.vcf.gz / 23andme.txt / myheritage.csv">
+    <label>{"Imputed directory (optional)" if en else "Imputeeritud kaust (valikuline)"}</label>
+    <input id="imp" value="{html.escape(str(default_imp) if default_imp else '')}" placeholder="imputed_beagle">
+    <label>{"Genome build" if en else "Genoomi versioon"}</label>
+    <select id="build"><option value="auto">Auto</option><option value="grch37">GRCh37 / hg19</option><option value="grch38">GRCh38 / hg38</option></select>
+    <label>{"Report language / Keel" if en else "Raporti keel / Language"}</label>
+    <select id="lang"><option value="et" {"" if en else "selected"}>Eesti (ET)</option><option value="en" {"selected" if en else ""}>English (EN)</option></select>
+    <label>{"Lab results JSON (optional)" if en else "Laborianalüüside JSON (valikuline)"}</label>
     <input id="labs" value="{html.escape(str(default_labs) if default_labs else '')}" placeholder="vereanaluusid.naide.json">
-    <label>Valikuline PGS ID filter (nt PGS012581,PGS002274,PGS000004)</label>
-    <input id="pgs_ids" placeholder="Tühi = kõik 32 mudelit">
-    <label>Elundkond või geen (paneelidele)</label>
-    <input id="filter" placeholder="nt farmakogeneetika või APOE">
-    <h2>Käivita analüüs</h2>
+    <label>{"Optional PGS IDs (e.g. PGS012581,PGS002274)" if en else "Valikuline PGS ID filter (nt PGS012581,PGS002274)"}</label>
+    <input id="pgs_ids" placeholder="{"Blank = all 32 models" if en else "Tühi = kõik 32 mudelit"}">
+    <label>{"Organ system or gene (for panels)" if en else "Elundkond või geen (paneelidele)"}</label>
+    <input id="filter" placeholder="{"e.g. APOE or CYP2C19" if en else "nt farmakogeneetika või APOE"}">
+    <h2>{"Run Analysis" if en else "Käivita analüüs"}</h2>
     <div class="btns">
-      <button class="pri" onclick="runCmd('all')">▶ Käivita KÕIK (offline)</button>
+      <button class="pri" onclick="runCmd('all')">▶ {"Run ALL (offline)" if en else "Käivita KÕIK (offline)"}</button>
       <button onclick="runCmd('qc')">QC &amp; ROH</button>
-      <button onclick="runCmd('panels')">14 Elundkonda</button>
-      <button onclick="runCmd('pgs')">32 PGS skoori</button>
-      <button onclick="runCmd('pgx')">CPIC Ravimikaart</button>
-      <button onclick="runCmd('clinvar')">ClinVar sõel</button>
+      <button onclick="runCmd('panels')">{"14 Systems" if en else "14 Elundkonda"}</button>
+      <button onclick="runCmd('pgs')">{"32 PGS Scores" if en else "32 PGS skoori"}</button>
+      <button onclick="runCmd('pgx')">{"CPIC Card" if en else "CPIC Ravimikaart"}</button>
+      <button onclick="runCmd('clinvar')">{"ClinVar Screen" if en else "ClinVar sõel"}</button>
       <button onclick="runCmd('ancestry')">Y-DNA / mtDNA</button>
       <button onclick="runCmd('export_23')">23andMe ZIP</button>
-      <button onclick="runCmd('update_cv')">Uuenda ClinVar</button>
+      <button onclick="runCmd('update_cv')">{"Update ClinVar" if en else "Uuenda ClinVar"}</button>
     </div>
-    <h2>Võrdle 2 genoomi (pere / partner)</h2>
-    <label>2. genoomi VCF fail</label>
-    <input id="vcf2" placeholder="C:\\tee\\teise_inimese.vcf.gz">
-    <div class="btns"><button class="pri" onclick="runCmd('compare')">Võrdle 1. ja 2. genoomi</button></div>
+    <h2>{"Compare 2 Genomes" if en else "Võrdle 2 genoomi (pere / partner)"}</h2>
+    <label>{"2nd genome file (VCF / 23andMe / MyHeritage / Ancestry)" if en else "2. genoomi fail (VCF / 23andMe / MyHeritage / Ancestry)"}</label>
+    <input id="vcf2" placeholder="C:\\path\\second_genome.txt">
+    <div class="btns"><button class="pri" onclick="runCmd('compare')">{"Compare Genome 1 &amp; 2" if en else "Võrdle 1. ja 2. genoomi"}</button></div>
   </div>
   <div class="main">
     <div class="tabs">
-      <span id="st" class="status">Valmis</span>
-      <button onclick="loadFrame('/out/raport.html')">Täisraport</button>
-      <button onclick="loadFrame('/out/pgx_ravimikaart.html')">CPIC Ravimikaart</button>
-      <button onclick="loadFrame('/out/vordlus_raport.html')">Võrdlusraport</button>
-      <a href="/out/raport.html" target="_blank">Ava uuel vahelehel ↗</a>
+      <span id="st" class="status">{"Ready" if en else "Valmis"}</span>
+      <button onclick="loadFrame('/out/raport.html')">{"Full Report" if en else "Täisraport"}</button>
+      <button onclick="loadFrame('/out/pgx_ravimikaart.html')">{"CPIC Card" if en else "CPIC Ravimikaart"}</button>
+      <button onclick="loadFrame('/out/vordlus_raport.html')">{"Comparison" if en else "Võrdlusraport"}</button>
+      <a href="/out/raport.html" target="_blank">{"Open in new tab ↗" if en else "Ava uuel vahelehel ↗"}</a>
     </div>
-    <pre id="log">Laadin...</pre>
+    <pre id="log">{"Loading..." if en else "Laadin..."}</pre>
     <iframe id="view" src="/out/raport.html"></iframe>
   </div>
 </div>
@@ -1399,7 +1511,8 @@ let wasRunning=false;
 function loadFrame(url){{document.getElementById('view').src=url+'?t='+Date.now();}}
 async function runCmd(action){{
   const body={{action,vcf:document.getElementById('vcf').value,imp:document.getElementById('imp').value,
-    build:document.getElementById('build').value,labs:document.getElementById('labs').value,
+    build:document.getElementById('build').value,lang:document.getElementById('lang').value,
+    labs:document.getElementById('labs').value,
     pgs_ids:document.getElementById('pgs_ids').value,filter:document.getElementById('filter').value,
     vcf2:document.getElementById('vcf2').value}};
   const r=await fetch('/api/run',{{method:'POST',headers:{{'Content-Type':'application/json'}},body:JSON.stringify(body)}});
@@ -1468,8 +1581,9 @@ setInterval(poll, 1200); poll();
             vcf = data.get("vcf") or str(default_vcf)
             imp = (data.get("imp") or "").strip()
             bld = data.get("build") or "auto"
+            lang_arg = data.get("lang") or default_lang
             labs = (data.get("labs") or "").strip()
-            base = ["--vcf", vcf, "--build", bld, "--out-dir", str(default_out)]
+            base = ["--vcf", vcf, "--build", bld, "--lang", lang_arg, "--out-dir", str(default_out)]
             if imp:
                 base += ["--imputed-dir", imp]
             else:
@@ -1509,7 +1623,7 @@ setInterval(poll, 1200); poll();
                 if not vcf2:
                     self._send(400, b'{"ok":false,"error":"Sisesta 2. genoomi VCF failitee"}', "application/json")
                     return
-                cmd = ["compare", "--vcf1", vcf, "--vcf2", vcf2, "--build", bld, "--out-dir", str(default_out)]
+                cmd = ["compare", "--vcf1", vcf, "--vcf2", vcf2, "--build", bld, "--lang", lang_arg, "--out-dir", str(default_out)]
             else:
                 self._send(400, b'{"ok":false,"error":"Tundmatu tegevus"}', "application/json")
                 return

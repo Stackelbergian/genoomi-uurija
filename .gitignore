@@ -8,7 +8,14 @@ tulemused_*/
 *.bam
 *.cram
 *.zip
+*.csv
+*23andme*
+*AncestryDNA*
+*MyHeritage*
+*FTDNA*
+*_raw_dna*
 vereanaluusid.json
+labs.json
 minu_*.json
 __pycache__/
 *.pyc
