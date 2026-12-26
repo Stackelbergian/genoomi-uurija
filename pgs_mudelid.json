@@ -1,0 +1,385 @@
+{
+  "schema_version": 3,
+  "genome_builds": [
+    "GRCh37",
+    "GRCh38"
+  ],
+  "models": [
+    {
+      "pgs_id": "PGS012581",
+      "key": "cad",
+      "label_et": "Südame isheemiatõbi (CAD)",
+      "author": "Zheng J (2024)",
+      "polarity": "risk",
+      "invert_sign": false,
+      "group": "Süda ja veresoonkond",
+      "note_et": "169 üle-genoomset koronaartõve tipplookust (J Intern Med 2024)."
+    },
+    {
+      "pgs_id": "PGS020005",
+      "key": "afib",
+      "label_et": "Kodade virvendusarütmia (AFib)",
+      "author": "Lennon NJ (2024)",
+      "polarity": "risk",
+      "invert_sign": false,
+      "group": "Süda ja veresoonkond",
+      "note_et": "166 SNP-i kodade virvendusarütmia mudel (Nat Med 2024)."
+    },
+    {
+      "pgs_id": "PGS000665",
+      "key": "ischemic_stroke",
+      "label_et": "Isheemiline insult",
+      "author": "Marston NA (2020)",
+      "polarity": "risk",
+      "invert_sign": false,
+      "group": "Süda ja veresoonkond",
+      "note_et": "32 sõltumatut insuldi tippmarkerit (Circulation 2020)."
+    },
+    {
+      "pgs_id": "PGS003456",
+      "key": "vte",
+      "label_et": "Veenitromboembolism (VTE)",
+      "author": "Folsom AR (2023)",
+      "polarity": "risk",
+      "invert_sign": false,
+      "group": "Süda ja veresoonkond",
+      "note_et": "273 SNP-i venoosse tromboosi riskimudel."
+    },
+    {
+      "pgs_id": "PGS005321",
+      "key": "sbp",
+      "label_et": "Süstoolne vererõhk (SBP)",
+      "author": "Türkmen D (2025)",
+      "polarity": "risk",
+      "invert_sign": false,
+      "group": "Süda ja veresoonkond",
+      "note_et": "240 SNP-i süstoolse vererõhu mudel."
+    },
+    {
+      "pgs_id": "PGS005317",
+      "key": "dbp",
+      "label_et": "Diastoolne vererõhk (DBP)",
+      "author": "Türkmen D (2025)",
+      "polarity": "risk",
+      "invert_sign": false,
+      "group": "Süda ja veresoonkond",
+      "note_et": "297 SNP-i diastoolse vererõhu mudel."
+    },
+    {
+      "pgs_id": "PGS000313",
+      "key": "lpa",
+      "label_et": "Lipoproteiin(a) / Lp(a)",
+      "author": "Xie T (2020)",
+      "polarity": "risk",
+      "invert_sign": false,
+      "group": "Süda ja veresoonkond",
+      "note_et": "49 tingimuslikku SNP-i LPA regioonis; kinnita korra elus vereprooviga."
+    },
+    {
+      "pgs_id": "PGS002274",
+      "key": "ldl",
+      "label_et": "LDL-kolesterool",
+      "author": "Groenland EH (2022)",
+      "polarity": "risk",
+      "invert_sign": false,
+      "group": "Ainevahetus ja toitumine",
+      "note_et": "279 SNP-i polügeenne LDL-kolesterooli mudel."
+    },
+    {
+      "pgs_id": "PGS012516",
+      "key": "hdl",
+      "label_et": "HDL-kolesterool",
+      "author": "Huang YJ (2026)",
+      "polarity": "good",
+      "invert_sign": false,
+      "group": "Ainevahetus ja toitumine",
+      "note_et": "Kõrgem protsentiil tähendab geneetiliselt kõrgemat HDL taset."
+    },
+    {
+      "pgs_id": "PGS000312",
+      "key": "triglycerides",
+      "label_et": "Triglütseriidid (TG)",
+      "author": "Xie T (2020)",
+      "polarity": "risk",
+      "invert_sign": false,
+      "group": "Ainevahetus ja toitumine",
+      "note_et": "190 SNP-i triglütseriidide taseme mudel."
+    },
+    {
+      "pgs_id": "PGS003729",
+      "key": "t2d",
+      "label_et": "2. tüüpi diabeet (T2D)",
+      "author": "Wedekind LE (2023)",
+      "polarity": "risk",
+      "invert_sign": false,
+      "group": "Ainevahetus ja toitumine",
+      "note_et": "293 tippgeeni 2. tüüpi diabeedi mudel (Diabetologia 2023)."
+    },
+    {
+      "pgs_id": "PGS004610",
+      "key": "bmi",
+      "label_et": "Kehamassiindeks (KMI / BMI)",
+      "author": "Hawkes G (2023)",
+      "polarity": "neutral",
+      "invert_sign": false,
+      "group": "Ainevahetus ja toitumine",
+      "note_et": "306 SNP-i kehamassiindeksi polügeenne mudel."
+    },
+    {
+      "pgs_id": "PGS012571",
+      "key": "omega3",
+      "label_et": "Oomega-3 rasvhapped",
+      "author": "Xu H (2026)",
+      "polarity": "good",
+      "invert_sign": false,
+      "group": "Ainevahetus ja toitumine",
+      "region_split": {
+        "name": "FADS1/2/3 klaster",
+        "chrom": "11",
+        "start": 61300000,
+        "end": 61800000,
+        "start38": 61530000,
+        "end38": 62040000
+      },
+      "note_et": "Kõrgem protsentiil tähendab geneetiliselt kõrgemat oomega-3 taset."
+    },
+    {
+      "pgs_id": "PGS019960",
+      "key": "vitamin_d",
+      "label_et": "D-vitamiin (25-OH-D)",
+      "author": "Chen X (2024)",
+      "polarity": "good",
+      "invert_sign": false,
+      "group": "Ainevahetus ja toitumine",
+      "note_et": "Kõrgem protsentiil tähendab geneetiliselt kõrgemat D-vitamiini taset."
+    },
+    {
+      "pgs_id": "PGS004252",
+      "key": "asthma",
+      "label_et": "Astma",
+      "author": "Zhu Y (2024)",
+      "polarity": "risk",
+      "invert_sign": false,
+      "group": "Immuunsus ja liigesed",
+      "note_et": "212 üle-genoomset astma riskilookust."
+    },
+    {
+      "pgs_id": "PGS004133",
+      "key": "rheumatoid_arthritis",
+      "label_et": "Reumatoidartriit",
+      "author": "Monti R (2024)",
+      "polarity": "risk",
+      "invert_sign": false,
+      "group": "Immuunsus ja liigesed",
+      "region_split": {
+        "name": "MHC (HLA-DRB1 ala)",
+        "chrom": "6",
+        "start": 25000000,
+        "end": 34000000,
+        "start38": 25000000,
+        "end38": 34000000
+      },
+      "note_et": "155 SNP-i reumatoidartriidi mudel (AJHG 2024)."
+    },
+    {
+      "pgs_id": "PGS005307",
+      "key": "psoriasis",
+      "label_et": "Psoriaas",
+      "author": "Saklatvala JR (2025)",
+      "polarity": "risk",
+      "invert_sign": false,
+      "group": "Immuunsus ja liigesed",
+      "region_split": {
+        "name": "MHC (HLA-C*06 ala)",
+        "chrom": "6",
+        "start": 25000000,
+        "end": 34000000,
+        "start38": 25000000,
+        "end38": 34000000
+      },
+      "note_et": "64 üle-genoomset psoriaasi lookust (Genome Med 2025)."
+    },
+    {
+      "pgs_id": "PGS001876",
+      "key": "ankylosing_spondylitis",
+      "label_et": "Anküloseeriv spondüliit",
+      "author": "Privé F (2022)",
+      "polarity": "risk",
+      "invert_sign": false,
+      "group": "Immuunsus ja liigesed",
+      "region_split": {
+        "name": "MHC (HLA-B*27 ala)",
+        "chrom": "6",
+        "start": 25000000,
+        "end": 34000000,
+        "start38": 25000000,
+        "end38": 34000000
+      },
+      "note_et": "MHC-regioonis on tugev aheldus (LD); hinda mitte-MHC osa eraldi."
+    },
+    {
+      "pgs_id": "PGS000316",
+      "key": "celiac",
+      "label_et": "Tsöliaakia",
+      "author": "Sharp SA (2020)",
+      "polarity": "risk",
+      "invert_sign": false,
+      "group": "Immuunsus ja liigesed",
+      "region_split": {
+        "name": "MHC (HLA-DQ2/DQ8 ala)",
+        "chrom": "6",
+        "start": 25000000,
+        "end": 34000000,
+        "start38": 25000000,
+        "end38": 34000000
+      },
+      "note_et": "53 SNP-i tsöliaakia mudel (hinda HLA ja mitte-HLA eraldi)."
+    },
+    {
+      "pgs_id": "PGS004114",
+      "key": "gout",
+      "label_et": "Podagra ja kusihape",
+      "author": "Monti R (2024)",
+      "polarity": "risk",
+      "invert_sign": false,
+      "group": "Immuunsus ja liigesed",
+      "note_et": "248 SNP-i podagra riskimudel (AJHG 2024)."
+    },
+    {
+      "pgs_id": "PGS000004",
+      "key": "breast_cancer",
+      "label_et": "Rinnavähk",
+      "author": "Mavaddat N (2018)",
+      "polarity": "risk",
+      "invert_sign": false,
+      "group": "Onkoloogia (sõeluuring)",
+      "note_et": "Klassikaline 313 SNP-i rinnavähi polügeenne mudel."
+    },
+    {
+      "pgs_id": "PGS003460",
+      "key": "prostate_cancer",
+      "label_et": "Eesnäärmevähk",
+      "author": "Chen F (2023)",
+      "polarity": "risk",
+      "invert_sign": false,
+      "group": "Onkoloogia (sõeluuring)",
+      "note_et": "278 SNP-i eesnäärmevähi riskimudel (Eur Urol 2023)."
+    },
+    {
+      "pgs_id": "PGS012583",
+      "key": "colorectal_cancer",
+      "label_et": "Jämesoolevähk",
+      "author": "Tian Y (2024)",
+      "polarity": "risk",
+      "invert_sign": false,
+      "group": "Onkoloogia (sõeluuring)",
+      "note_et": "141 SNP-i jämesoolevähi riskimudel (Br J Cancer 2024)."
+    },
+    {
+      "pgs_id": "PGS004247",
+      "key": "melanoma",
+      "label_et": "Melanoom (nahavähk)",
+      "author": "Kim ES (2023)",
+      "polarity": "risk",
+      "invert_sign": false,
+      "group": "Onkoloogia (sõeluuring)",
+      "note_et": "65 SNP-i naha melanoomi polügeenne riskimudel."
+    },
+    {
+      "pgs_id": "PGS004116",
+      "key": "alzheimers",
+      "label_et": "Alzheimeri tõbi",
+      "author": "Monti R (2024)",
+      "polarity": "risk",
+      "invert_sign": false,
+      "group": "Neuroloogia ja uni",
+      "region_split": {
+        "name": "APOE regioon (chr19)",
+        "chrom": "19",
+        "start": 44500000,
+        "end": 46500000,
+        "start38": 44000000,
+        "end38": 46000000
+      },
+      "note_et": "58 üle-genoomset Alzheimeri riskilookust (AJHG 2024); hinda mitte-APOE osa eraldi."
+    },
+    {
+      "pgs_id": "PGS004924",
+      "key": "parkinsons",
+      "label_et": "Parkinsoni tõbi",
+      "author": "Cao Z (2024)",
+      "polarity": "risk",
+      "invert_sign": false,
+      "group": "Neuroloogia ja uni",
+      "note_et": "90 SNP-i Parkinsoni tõve riskimudel."
+    },
+    {
+      "pgs_id": "PGS003859",
+      "key": "insomnia",
+      "label_et": "Unetus",
+      "author": "Gibson MJ",
+      "polarity": "risk",
+      "invert_sign": false,
+      "group": "Neuroloogia ja uni",
+      "note_et": "129 sõltumatut unetuse tippgeeni."
+    },
+    {
+      "pgs_id": "PGS000336",
+      "key": "chronotype",
+      "label_et": "Ööpäevarütm (hommikusus)",
+      "author": "Maukonen M (2020)",
+      "polarity": "neutral",
+      "invert_sign": true,
+      "group": "Neuroloogia ja uni",
+      "note_et": "Soome kronotüübi mudel (kõrgem protsentiil = hommikususe suunas)."
+    },
+    {
+      "pgs_id": "PGS001322",
+      "key": "glaucoma",
+      "label_et": "Glaukoom",
+      "author": "Tanigawa Y (2022)",
+      "polarity": "risk",
+      "invert_sign": false,
+      "group": "Silmad, seedetrakt ja luustik",
+      "note_et": "655 SNP-i glaukoomi polügeenne mudel."
+    },
+    {
+      "pgs_id": "PGS001834",
+      "key": "amd",
+      "label_et": "Maakula degeneratsioon (AMD)",
+      "author": "Privé F (2022)",
+      "polarity": "risk",
+      "invert_sign": false,
+      "group": "Silmad, seedetrakt ja luustik",
+      "note_et": "157 SNP-i ealise maakula degeneratsiooni mudel (AJHG 2022)."
+    },
+    {
+      "pgs_id": "PGS001256",
+      "key": "gallstones",
+      "label_et": "Sapikivid",
+      "author": "Tanigawa Y (2022)",
+      "polarity": "risk",
+      "invert_sign": false,
+      "group": "Silmad, seedetrakt ja luustik",
+      "region_split": {
+        "name": "ABCG5/8 piirkond",
+        "chrom": "2",
+        "start": 43900000,
+        "end": 44250000,
+        "start38": 43670000,
+        "end38": 44030000
+      },
+      "note_et": "UK Biobank sparse snpnet sapikivide riskimudel."
+    },
+    {
+      "pgs_id": "PGS001883",
+      "key": "osteoporosis",
+      "label_et": "Osteoporoos (luuhõrenemine)",
+      "author": "Privé F (2022)",
+      "polarity": "risk",
+      "invert_sign": false,
+      "group": "Silmad, seedetrakt ja luustik",
+      "note_et": "365 SNP-i osteoporoosi ja luutiheduse mudel."
+    }
+  ]
+}

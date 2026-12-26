@@ -1,0 +1,16 @@
+# Isiklikud DNA-failid, laborid ja genereeritud raportid — ÄRA KUNAGI COMMITI!
+tulemused/
+tulemused_*/
+*.vcf
+*.vcf.gz
+*.bcf
+*.cdoc
+*.bam
+*.cram
+*.zip
+vereanaluusid.json
+minu_*.json
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

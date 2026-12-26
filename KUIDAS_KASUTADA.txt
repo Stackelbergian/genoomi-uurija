@@ -1,0 +1,55 @@
+GENOOMI ANALÜSAATOR v3.0 — KASUTUSJUHEND (GRCh37 & GRCh38)
+===========================================================
+
+Ühtne, välissõltuvusteta Python 3.9+ genoomianalüüsi tööriist (ainult standardteek)
+Põhja- ja Ida-Euroopa / soome-ugri (gnomAD EST, FIN, NFE) populatsioonikaliibrimisega.
+Kõik andmed töödeldakse 100% kohalikult — sinu DNA ei lahku kunagi arvutist.
+
+KAUSTA SISU
+-----------
+- genoomi_analuusaator.py  : Peamine käivitatav skript (kõik 11 alamkäsku)
+- analuusaator_lisad.py    : CPIC ravimikaart, ClinVar sõel, võrdlus, laborid ja kohalik veebiliides
+- paneelid.json            : ~590 kureeritud markerit 14 tasakaalustatud elundkonnas (GRCh37 + GRCh38)
+- pgs_mudelid.json         : 32 tasakaalustatud PGS Catalogi mudelit üle kõigi suuremate elundkondade
+- vereanaluusid.naide.json : Väljamõeldud näidisfail laboritulemuste liidestamiseks
+- .gitignore               : Välistab tulemused/, *.vcf*, *.cdoc ja isikliku vereanaluusid.json faili
+- pgs_cache/               : 32 PGS mudeli kaalud + gnomAD EST/FIN/NFE sagedused (100% offline)
+- viited/                  : ISOGG Y-DNA puu, PhyloTree 17 mtDNA puu + rCRS, ClinVar GRCh37 & GRCh38 indeksid
+
+KIIRE KÄIVITUS (PowerShell / terminal)
+--------------------------------------
+1) KÄSUREAVABA KOHALIK VEEBILIIDES (brauseris 127.0.0.1):
+   python .\genoomi_analuusaator.py ui
+
+2) KÕIK ANALÜÜSID ÜHE KÄSUGA (100% võrguvaba):
+   python .\genoomi_analuusaator.py all --vcf "tee\genoom.vcf.gz" --offline
+
+   Loob kausta `tulemused/`:
+   - raport.html                (täisraport: kliinilised leiud, CPIC, laborid, 32 PGS, ClinVar, 14 elundkonna otsing)
+   - pgx_ravimikaart.html       (prinditav 1-leheline kakskeelne ET/EN CPIC ravimikaart)
+   - clinvar_soel.md            (kogu genoomi ClinVar: ACMG SF v3.2 + P/LP + riskifaktorid + ravimivastus + kaitse)
+   - pgs_kokkuvote.md           (32 PGS mudeli koondtabel gnomAD EST ja NFE protsentiilidega)
+   - paneelid_kokkuvote.md      (14 elundkonna kureeritud markerid koos tõlgendustega)
+   - qc_ja_roh.json, paritolu_kokkuvote.json, haruldased_ja_mt_chrx.json
+
+3) VALIKULISED ALAMKÄSUD:
+   python .\genoomi_analuusaator.py panels --list-topics
+   python .\genoomi_analuusaator.py panels --vcf "genoom.vcf.gz" --topic farmakogeneetika,suda_ja_veresoonkond
+   python .\genoomi_analuusaator.py panels --vcf "genoom.vcf.gz" --gene APOE
+   python .\genoomi_analuusaator.py pgx --vcf "genoom.vcf.gz"
+   python .\genoomi_analuusaator.py pgs --vcf "genoom.vcf.gz" --ids PGS012581,PGS002274,PGS000004
+   python .\genoomi_analuusaator.py clinvar --vcf "genoom.vcf.gz"
+   python .\genoomi_analuusaator.py clinvar --vcf "genoom.vcf.gz" --update-clinvar
+
+4) KAHE GENOOMI VÕRDLUS (KING sugulusaste, erinevused ja Mendeli pärandumine):
+   python .\genoomi_analuusaator.py compare --vcf1 "genoom1.vcf.gz" --vcf2 "genoom2.vcf.gz"
+
+5) LABORIANALÜÜSIDE LIIDESTAMINE:
+   Kopeeri `vereanaluusid.naide.json` nimega `vereanaluusid.json` (see fail on .gitignore-is),
+   asenda väärtused enda omadega ja käivita `all` (või anna lipp `--labs minu_laborid.json`).
+
+6) 23ANDME v5 ZIP EKSPORT:
+   python .\genoomi_analuusaator.py export --vcf "genoom.vcf.gz" --format 23andme
+
+Märkus: Tulemused on informatiivsed ega asenda arstlikku diagnoosi ega kliinilist geenitesti.
+Enne avalikku jagamist veendu, et kaust `tulemused/` ja isiklikud `.vcf` / `vereanaluusid.json` failid ei ole lisatud.

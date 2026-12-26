@@ -1,0 +1,257 @@
+{
+  "schema_version": 1,
+  "sample_id": "NAIDE_01",
+  "note_et": "See on väljamõeldud näidisfail! Kopeeri fail nimega 'vereanaluusid.json' (mis on .gitignore-is) ja sisesta sinna oma tegelikud laboriväärtused.",
+  "entries": [
+    {
+      "date": "2025-03-15",
+      "lab": "Labor (näide)",
+      "tests": [
+        {
+          "code": "CHOL",
+          "name": "Üldkolesterool",
+          "value": 4.8,
+          "unit": "mmol/L",
+          "ref_max": 5.0,
+          "genes": [
+            "LDLR",
+            "APOB",
+            "APOE",
+            "PCSK9"
+          ]
+        },
+        {
+          "code": "LDL",
+          "name": "LDL-kolesterool",
+          "value": 2.7,
+          "unit": "mmol/L",
+          "ref_max": 3.0,
+          "genes": [
+            "LDLR",
+            "PCSK9",
+            "APOE",
+            "SLCO1B1"
+          ]
+        },
+        {
+          "code": "TG",
+          "name": "Triglütseriidid",
+          "value": 1.2,
+          "unit": "mmol/L",
+          "ref_max": 1.7,
+          "genes": [
+            "LPL",
+            "APOA5",
+            "PNPLA3"
+          ]
+        },
+        {
+          "code": "HDL",
+          "name": "HDL-kolesterool",
+          "value": 1.5,
+          "unit": "mmol/L",
+          "ref_min": 1.0,
+          "genes": [
+            "CETP",
+            "LIPC"
+          ]
+        },
+        {
+          "code": "HBA1C",
+          "name": "Glükohemoglobiin (HbA1c)",
+          "value": 5.2,
+          "unit": "%",
+          "ref_max": 5.7,
+          "genes": [
+            "TCF7L2",
+            "SLC30A8",
+            "MTNR1B"
+          ]
+        },
+        {
+          "code": "CRP",
+          "name": "C-reaktiivne valk (CRP)",
+          "value": 1.1,
+          "unit": "mg/L",
+          "ref_max": 5.0,
+          "genes": [
+            "IL23R",
+            "ERAP1"
+          ]
+        },
+        {
+          "code": "ALAT",
+          "name": "ALAT (maksaensüüm)",
+          "value": 24,
+          "unit": "U/L",
+          "ref_max": 41,
+          "genes": [
+            "PNPLA3",
+            "TM6SF2"
+          ]
+        },
+        {
+          "code": "TSH",
+          "name": "TSH (kilpnääre)",
+          "value": 1.9,
+          "unit": "mIU/L",
+          "ref_min": 0.27,
+          "ref_max": 4.2,
+          "genes": [
+            "FOXE1",
+            "TSHR"
+          ]
+        },
+        {
+          "code": "B12",
+          "name": "Vitamiin B12",
+          "value": 340,
+          "unit": "pmol/L",
+          "ref_min": 145,
+          "ref_max": 569,
+          "genes": [
+            "FUT2",
+            "MTHFR"
+          ]
+        },
+        {
+          "code": "VITD",
+          "name": "Vitamiin D (25-OH-D)",
+          "value": 72,
+          "unit": "nmol/L",
+          "ref_min": 75,
+          "genes": [
+            "GC",
+            "DHCR7",
+            "VDR"
+          ]
+        }
+      ]
+    },
+    {
+      "date": "2026-03-15",
+      "lab": "Labor (näide)",
+      "tests": [
+        {
+          "code": "CHOL",
+          "name": "Üldkolesterool",
+          "value": 4.6,
+          "unit": "mmol/L",
+          "ref_max": 5.0,
+          "genes": [
+            "LDLR",
+            "APOB",
+            "APOE",
+            "PCSK9"
+          ]
+        },
+        {
+          "code": "LDL",
+          "name": "LDL-kolesterool",
+          "value": 2.5,
+          "unit": "mmol/L",
+          "ref_max": 3.0,
+          "genes": [
+            "LDLR",
+            "PCSK9",
+            "APOE",
+            "SLCO1B1"
+          ]
+        },
+        {
+          "code": "TG",
+          "name": "Triglütseriidid",
+          "value": 1.05,
+          "unit": "mmol/L",
+          "ref_max": 1.7,
+          "genes": [
+            "LPL",
+            "APOA5",
+            "PNPLA3"
+          ]
+        },
+        {
+          "code": "HDL",
+          "name": "HDL-kolesterool",
+          "value": 1.55,
+          "unit": "mmol/L",
+          "ref_min": 1.0,
+          "genes": [
+            "CETP",
+            "LIPC"
+          ]
+        },
+        {
+          "code": "HBA1C",
+          "name": "Glükohemoglobiin (HbA1c)",
+          "value": 5.1,
+          "unit": "%",
+          "ref_max": 5.7,
+          "genes": [
+            "TCF7L2",
+            "SLC30A8",
+            "MTNR1B"
+          ]
+        },
+        {
+          "code": "CRP",
+          "name": "C-reaktiivne valk (CRP)",
+          "value": 0.8,
+          "unit": "mg/L",
+          "ref_max": 5.0,
+          "genes": [
+            "IL23R",
+            "ERAP1"
+          ]
+        },
+        {
+          "code": "ALAT",
+          "name": "ALAT (maksaensüüm)",
+          "value": 21,
+          "unit": "U/L",
+          "ref_max": 41,
+          "genes": [
+            "PNPLA3",
+            "TM6SF2"
+          ]
+        },
+        {
+          "code": "TSH",
+          "name": "TSH (kilpnääre)",
+          "value": 1.85,
+          "unit": "mIU/L",
+          "ref_min": 0.27,
+          "ref_max": 4.2,
+          "genes": [
+            "FOXE1",
+            "TSHR"
+          ]
+        },
+        {
+          "code": "B12",
+          "name": "Vitamiin B12",
+          "value": 365,
+          "unit": "pmol/L",
+          "ref_min": 145,
+          "ref_max": 569,
+          "genes": [
+            "FUT2",
+            "MTHFR"
+          ]
+        },
+        {
+          "code": "VITD",
+          "name": "Vitamiin D (25-OH-D)",
+          "value": 86,
+          "unit": "nmol/L",
+          "ref_min": 75,
+          "genes": [
+            "GC",
+            "DHCR7",
+            "VDR"
+          ]
+        }
+      ]
+    }
+  ]
+}
