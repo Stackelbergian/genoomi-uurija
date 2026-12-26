@@ -5,14 +5,15 @@
     "GRCh38"
   ],
   "focus_population": "Põhja- ja Ida-Euroopa / soome-ugri (gnomAD EST, FIN, NFE)",
-  "total_unique_markers": 590,
-  "pos38_resolved_count": 588,
-  "clinical_interp_count": 59,
+  "total_unique_markers": 636,
+  "pos38_resolved_count": 634,
+  "clinical_interp_count": 74,
   "topics": {
     "ainevahetus_ja_toitumine": 73,
-    "endokrinoloogia_ja_hormoonid": 14,
+    "endokrinoloogia_ja_hormoonid": 17,
     "farmakogeneetika": 21,
     "immuunsus_ja_poletik": 120,
+    "naiste_reproduktiivtervis": 43,
     "narvisusteem_ja_uni": 84,
     "neerud_ja_uroloogia": 9,
     "onkoloogia_ja_vahiennetus": 13,
@@ -420,7 +421,8 @@
       "desc": "F2 G20210A (protrombiin)",
       "topic": "ainevahetus_ja_toitumine",
       "topics": [
-        "ainevahetus_ja_toitumine"
+        "ainevahetus_ja_toitumine",
+        "naiste_reproduktiivtervis"
       ],
       "af_nfe": 0.01245,
       "af_fin": null,
@@ -430,8 +432,8 @@
         "polarity": "risk",
         "priority": 1,
         "label_et": "F2 protrombiin G20210A (tromboos)",
-        "hom_et": "Protrombiini mutatsioon homosügoot (kõrge tromboosirisk)",
-        "het_et": "Protrombiini G20210A kandja (2–3× kõrgem tromboosirisk)",
+        "hom_et": "Protrombiini G20210A homosügoot — VÄLDI kombineeritud östrogeenpille / suukaudset HAR-i (kõrge tromboosirisk)!",
+        "het_et": "Protrombiini G20210A kandja (2–3× VTE risk; ettevaatust kombineeritud östrogeenpillide / HAR korral!)",
         "ref_et": "Protrombiini G20210A mutatsioon puudub"
       }
     },
@@ -446,7 +448,8 @@
       "desc": "F5 Leiden (trombofiilia)",
       "topic": "ainevahetus_ja_toitumine",
       "topics": [
-        "ainevahetus_ja_toitumine"
+        "ainevahetus_ja_toitumine",
+        "naiste_reproduktiivtervis"
       ],
       "af_nfe": 0.97491,
       "af_fin": null,
@@ -456,8 +459,8 @@
         "polarity": "risk",
         "priority": 1,
         "label_et": "F5 Leiden (veenitromboosi risk)",
-        "hom_et": "Faktor V Leiden homosügoot (väga kõrge tromboosirisk)",
-        "het_et": "Faktor V Leiden kandja (3–5× kõrgem veenitromboosi risk)",
+        "hom_et": "Faktor V Leiden homosügoot — VÄGA KÕRGE tromboosirisk; VÄLDI kombineeritud östrogeenpille ja suukaudset HAR-i!",
+        "het_et": "Faktor V Leiden kandja (3–5× VTE risk; VÄLDI kombineeritud östrogeenpille / suukaudset HAR-i — risk 20–35×!)",
         "ref_et": "Faktor V Leiden puudub (normaalne)"
       }
     },
@@ -911,11 +914,12 @@
       "ref": "C",
       "alt": "G",
       "gene": "MTNR1B",
-      "desc": "Melatonin receptor 1B (G = late-night eating spikes glucose more!)",
+      "desc": "Melatonin receptor 1B (G = late-night eating spikes glucose more!) (ka peamine rasedusdiabeedi / GDM riskilookus)",
       "topic": "ainevahetus_ja_toitumine",
       "topics": [
         "ainevahetus_ja_toitumine",
-        "narvisusteem_ja_uni"
+        "narvisusteem_ja_uni",
+        "naiste_reproduktiivtervis"
       ],
       "af_nfe": 0.289115,
       "af_fin": null,
@@ -1330,7 +1334,8 @@
       "desc": "TCF7L2 rs7903146 (peamine T2D marker)",
       "topic": "ainevahetus_ja_toitumine",
       "topics": [
-        "ainevahetus_ja_toitumine"
+        "ainevahetus_ja_toitumine",
+        "naiste_reproduktiivtervis"
       ],
       "af_nfe": 0.26933,
       "af_fin": 0.201209,
@@ -6008,12 +6013,13 @@
       "ref": "A",
       "alt": "G",
       "gene": "CHEK2 I157T",
-      "desc": "CHEK2 I157T",
+      "desc": "CHEK2 I157T (ka Eesti/Soome PMOS/PCOS ja menopausi ea seos, Tyrmi & Laisk 2022)",
       "topic": "onkoloogia_ja_vahiennetus",
       "topics": [
         "onkoloogia_ja_vahiennetus",
         "ainevahetus_ja_toitumine",
-        "immuunsus_ja_poletik"
+        "immuunsus_ja_poletik",
+        "naiste_reproduktiivtervis"
       ],
       "af_nfe": 0.01549,
       "af_fin": 0.026513,
@@ -6169,7 +6175,8 @@
       "topic": "onkoloogia_ja_vahiennetus",
       "topics": [
         "onkoloogia_ja_vahiennetus",
-        "paritolu_ja_evolutsioon"
+        "paritolu_ja_evolutsioon",
+        "naiste_reproduktiivtervis"
       ],
       "af_nfe": 0.503322,
       "af_fin": null,
@@ -9023,7 +9030,8 @@
       "topic": "suda_ja_veresoonkond",
       "topics": [
         "suda_ja_veresoonkond",
-        "paritolu_ja_evolutsioon"
+        "paritolu_ja_evolutsioon",
+        "endokrinoloogia_ja_hormoonid"
       ],
       "af_nfe": 0.522571,
       "af_fin": 0.600865,
@@ -9989,7 +9997,8 @@
       "desc": "Arg620Trp (RA / autoimmune — verify)",
       "topic": "tugi_ja_liikumiselundkond",
       "topics": [
-        "tugi_ja_liikumiselundkond"
+        "tugi_ja_liikumiselundkond",
+        "endokrinoloogia_ja_hormoonid"
       ],
       "af_nfe": 0.886272,
       "af_fin": null,
@@ -10690,6 +10699,924 @@
       "af_nfe": 0.371635,
       "af_fin": 0.425851,
       "af_est": 0.391276
+    },
+    {
+      "rsid": "rs3820282",
+      "chrom": "1",
+      "pos37": 22468215,
+      "pos38": 22141722,
+      "ref": "C",
+      "alt": "T",
+      "gene": "WNT4/CDC42",
+      "desc": "WNT4/CDC42 funktsionaalne ESR1-sidumiskoht — endometrioosi, adenomüoosi ja emakamüoomi peamine ühislookus (Rahmioglu 2023)",
+      "topic": "naiste_reproduktiivtervis",
+      "topics": [
+        "naiste_reproduktiivtervis"
+      ],
+      "af_nfe": 0.15541,
+      "af_fin": 0.153913,
+      "af_est": 0.171041,
+      "clin_interp": {
+        "ea": "T",
+        "polarity": "risk",
+        "priority": 2,
+        "label_et": "WNT4/CDC42 (endometrioos, adenomüoos, müoom)",
+        "hom_et": "T/T — kõrgem östrogeensõltuva emakakoe (endometrioos/adenomüoos/müoom) geneetiline eelsoodumus",
+        "het_et": "C/T — mõõdukalt tõusnud endometrioosi / adenomüoosi / müoomi ühisraja riskialleel",
+        "ref_et": "C/C — tavapärane baasrisk WNT4/CDC42 lookuses"
+      }
+    },
+    {
+      "rsid": "rs7521902",
+      "chrom": "1",
+      "pos37": 22490724,
+      "pos38": 22164231,
+      "ref": "C",
+      "alt": "A",
+      "gene": "WNT4",
+      "desc": "WNT4 1p36 — klassikaline endometrioosi ja adenomüoosi riskilookus (Mülleri juha ja emakakoe areng)",
+      "topic": "naiste_reproduktiivtervis",
+      "topics": [
+        "naiste_reproduktiivtervis"
+      ],
+      "af_nfe": 0.245619,
+      "af_fin": 0.256329,
+      "af_est": 0.276276
+    },
+    {
+      "rsid": "rs13394619",
+      "chrom": "2",
+      "pos37": 11727507,
+      "pos38": 11587381,
+      "ref": "G",
+      "alt": "A",
+      "gene": "GREB1",
+      "desc": "GREB1 2p25 — östrogeeni reguleeritud rakuproliferatsioon (endometrioos ja adenomüoos)",
+      "topic": "naiste_reproduktiivtervis",
+      "topics": [
+        "naiste_reproduktiivtervis"
+      ],
+      "af_nfe": 0.478552,
+      "af_fin": 0.493952,
+      "af_est": 0.457586,
+      "clin_interp": {
+        "ea": "G",
+        "polarity": "risk",
+        "priority": 2,
+        "label_et": "GREB1 (endometrioos ja östrogeenivastus)",
+        "hom_et": "G/G — kaks riskialleeli östrogeensõltuvas GREB1 lookuses (endometrioos/adenomüoos)",
+        "het_et": "A/G — üks riskialleel GREB1 lookuses (kerge riskitõus)",
+        "ref_et": "A/A — madalam geneetiline baasrisk GREB1 lookuses"
+      }
+    },
+    {
+      "rsid": "rs1250248",
+      "chrom": "2",
+      "pos37": 216287093,
+      "pos38": 215422370,
+      "ref": "A",
+      "alt": "G",
+      "gene": "FN1",
+      "desc": "FN1 (fibronektiin 1) — rakuvälise maatriksi ja endometrioosikollete kinnitumise lookus",
+      "topic": "naiste_reproduktiivtervis",
+      "topics": [
+        "naiste_reproduktiivtervis"
+      ],
+      "af_nfe": 0.735687,
+      "af_fin": 0.811924,
+      "af_est": 0.757741
+    },
+    {
+      "rsid": "rs6542095",
+      "chrom": "2",
+      "pos37": 113529183,
+      "pos38": 112771606,
+      "ref": "C",
+      "alt": "T",
+      "gene": "IL1A",
+      "desc": "IL1A — põletikulise interleukiin-1A signaalirada endometrioosis ja vaagnavalus",
+      "topic": "naiste_reproduktiivtervis",
+      "topics": [
+        "naiste_reproduktiivtervis"
+      ],
+      "af_nfe": 0.68811,
+      "af_fin": 0.612119,
+      "af_est": 0.668051
+    },
+    {
+      "rsid": "rs1903068",
+      "chrom": "4",
+      "pos37": 56008477,
+      "pos38": 55142310,
+      "ref": "A",
+      "alt": "G",
+      "gene": "KDR",
+      "desc": "KDR (VEGFR2) — veresoonte kasvu ja angiogeneesi lookus endometrioosis ja adenomüoosis",
+      "topic": "naiste_reproduktiivtervis",
+      "topics": [
+        "naiste_reproduktiivtervis"
+      ],
+      "af_nfe": 0.320101,
+      "af_fin": 0.259109,
+      "af_est": 0.296902
+    },
+    {
+      "rsid": "rs7739264",
+      "chrom": "6",
+      "pos37": 19785588,
+      "pos38": 19785357,
+      "ref": "C",
+      "alt": "T",
+      "gene": "ID4",
+      "desc": "ID4 6p22 — endometrioosi üle-genoomne riskilookus",
+      "topic": "naiste_reproduktiivtervis",
+      "topics": [
+        "naiste_reproduktiivtervis"
+      ],
+      "af_nfe": 0.532473,
+      "af_fin": 0.537901,
+      "af_est": 0.564361
+    },
+    {
+      "rsid": "rs71575922",
+      "chrom": "6",
+      "pos37": 152554014,
+      "pos38": 152232879,
+      "ref": "C",
+      "alt": "G",
+      "gene": "SYNE1/ESR1",
+      "desc": "SYNE1/ESR1 6q25 — östrogeeniretseptor alfa (ESR1) piirkonna juhtvariant endometrioosis, adenomüoosis ja müoomis",
+      "topic": "naiste_reproduktiivtervis",
+      "topics": [
+        "naiste_reproduktiivtervis"
+      ],
+      "af_nfe": 0.158219,
+      "af_fin": 0.191422,
+      "af_est": 0.17633,
+      "clin_interp": {
+        "ea": "G",
+        "polarity": "risk",
+        "priority": 2,
+        "label_et": "ESR1/SYNE1 (östrogeeniretseptor · endometrioos/adenomüoos)",
+        "hom_et": "G/G — kaks riskialleeli ESR1/SYNE1 piirkonnas (östrogeensõltuv emakahaiguste eelsoodumus)",
+        "het_et": "C/G — üks riskialleel ESR1/SYNE1 piirkonnas",
+        "ref_et": "C/C — tavapärane ESR1/SYNE1 baasrisk"
+      }
+    },
+    {
+      "rsid": "rs1971256",
+      "chrom": "6",
+      "pos37": 151816011,
+      "pos38": 151494876,
+      "ref": "T",
+      "alt": "C",
+      "gene": "CCDC170/ESR1",
+      "desc": "CCDC170/ESR1 — teisene sõltumatu östrogeeniretseptori lookus endometrioosis",
+      "topic": "naiste_reproduktiivtervis",
+      "topics": [
+        "naiste_reproduktiivtervis"
+      ],
+      "af_nfe": 0.207976,
+      "af_fin": 0.240069,
+      "af_est": 0.209607
+    },
+    {
+      "rsid": "rs1537377",
+      "chrom": "9",
+      "pos37": 22169700,
+      "pos38": 22169701,
+      "ref": "T",
+      "alt": "C",
+      "gene": "CDKN2B-AS1",
+      "desc": "CDKN2B-AS1 9p21 — rakutsükli regulatsiooni lookus endometrioosis ja emakamüoomis",
+      "topic": "naiste_reproduktiivtervis",
+      "topics": [
+        "naiste_reproduktiivtervis"
+      ],
+      "af_nfe": 0.396491,
+      "af_fin": 0.385525,
+      "af_est": 0.39507
+    },
+    {
+      "rsid": "rs11031006",
+      "chrom": "11",
+      "pos37": 30226528,
+      "pos38": 30204981,
+      "ref": "G",
+      "alt": "A",
+      "gene": "FSHB",
+      "desc": "FSHB 11p14 — FSH hormooni taseme, tsükli pikkuse, endometrioosi, adenomüoosi ja emakamüoomi võtmelookus",
+      "topic": "naiste_reproduktiivtervis",
+      "topics": [
+        "naiste_reproduktiivtervis"
+      ],
+      "af_nfe": 0.136204,
+      "af_fin": 0.157652,
+      "af_est": 0.133246,
+      "clin_interp": {
+        "ea": "A",
+        "polarity": "neutral",
+        "priority": 2,
+        "label_et": "FSHB (FSH hormoon · endometrioos vs PMOS)",
+        "hom_et": "A/A — kõrgem FSH-signaal (kõrgem endometrioosi/müoomi ja kaksikraseduse tõenäosus, madalam PMOS risk)",
+        "het_et": "G/A — üks A-alleel FSHB regulaatoralas (mõjutab FSH taset ja tsükli pikkust)",
+        "ref_et": "G/G — tavapärane FSHB profiil"
+      }
+    },
+    {
+      "rsid": "rs10859871",
+      "chrom": "12",
+      "pos37": 95711876,
+      "pos38": 95318100,
+      "ref": "A",
+      "alt": "C",
+      "gene": "VEZT",
+      "desc": "VEZT (vesatiin) 12q22 — rakkudevaheliste liiduste valk, klassikaline endometrioosi riskilookus",
+      "topic": "naiste_reproduktiivtervis",
+      "topics": [
+        "naiste_reproduktiivtervis"
+      ],
+      "af_nfe": 0.312646,
+      "af_fin": 0.221486,
+      "af_est": 0.302442
+    },
+    {
+      "rsid": "rs7563201",
+      "chrom": "2",
+      "pos37": 43561780,
+      "pos38": 43334641,
+      "ref": "G",
+      "alt": "A",
+      "gene": "THADA",
+      "desc": "THADA 2p21 — polütsüstiliste munasarjade sündroomi (PMOS/PCOS) ja insuliinisignaali juhtlookus (Day 2018)",
+      "topic": "naiste_reproduktiivtervis",
+      "topics": [
+        "naiste_reproduktiivtervis"
+      ],
+      "af_nfe": 0.504225,
+      "af_fin": 0.46924,
+      "af_est": 0.502931,
+      "clin_interp": {
+        "ea": "A",
+        "polarity": "risk",
+        "priority": 2,
+        "label_et": "THADA (PMOS / PCOS riskilookus)",
+        "hom_et": "A/A — kaks PMOS/PCOS riskialleeli THADA lookuses (OR ~1,23)",
+        "het_et": "A/G — üks PMOS/PCOS riskialleel THADA lookuses",
+        "ref_et": "G/G — madalam geneetiline PMOS risk THADA lookuses"
+      }
+    },
+    {
+      "rsid": "rs13429458",
+      "chrom": "2",
+      "pos37": 43638838,
+      "pos38": 43411699,
+      "ref": "A",
+      "alt": "C",
+      "gene": "THADA",
+      "desc": "THADA — korduvkinnitatud PMOS/PCOS ja ainevahetuse riskimarker",
+      "topic": "naiste_reproduktiivtervis",
+      "topics": [
+        "naiste_reproduktiivtervis"
+      ],
+      "af_nfe": 0.12179,
+      "af_fin": 0.170121,
+      "af_est": 0.146687
+    },
+    {
+      "rsid": "rs2268361",
+      "chrom": "2",
+      "pos37": 49201612,
+      "pos38": 48974473,
+      "ref": "C",
+      "alt": "T",
+      "gene": "FSHR",
+      "desc": "FSHR 2p16 — folliikuleid stimuleeriva hormooni retseptor (ovulatsioon ja PMOS/PCOS)",
+      "topic": "naiste_reproduktiivtervis",
+      "topics": [
+        "naiste_reproduktiivtervis"
+      ],
+      "af_nfe": 0.644583,
+      "af_fin": 0.638377,
+      "af_est": 0.649433
+    },
+    {
+      "rsid": "rs13405728",
+      "chrom": "2",
+      "pos37": 48978159,
+      "pos38": 48751020,
+      "ref": "A",
+      "alt": "G",
+      "gene": "LHCGR",
+      "desc": "LHCGR 2p16 — LH/hCG retseptor (munasarja folliikulite küpsemine ja PMOS/PCOS)",
+      "topic": "naiste_reproduktiivtervis",
+      "topics": [
+        "naiste_reproduktiivtervis"
+      ],
+      "af_nfe": 0.072049,
+      "af_fin": 0.128308,
+      "af_est": 0.123201
+    },
+    {
+      "rsid": "rs2178575",
+      "chrom": "2",
+      "pos37": 213391766,
+      "pos38": 212527042,
+      "ref": "G",
+      "alt": "A",
+      "gene": "ERBB4",
+      "desc": "ERBB4 2q34 — tugevaim üle-genoomne Euroopa PMOS/PCOS lookus (Day 2018, p=3×10⁻¹⁴)",
+      "topic": "naiste_reproduktiivtervis",
+      "topics": [
+        "naiste_reproduktiivtervis"
+      ],
+      "af_nfe": 0.145012,
+      "af_fin": 0.188293,
+      "af_est": 0.142234,
+      "clin_interp": {
+        "ea": "A",
+        "polarity": "risk",
+        "priority": 2,
+        "label_et": "ERBB4 (PMOS / PCOS tipplookus)",
+        "hom_et": "A/A — kaks PMOS/PCOS riskialleeli ERBB4 geenis",
+        "het_et": "G/A — üks PMOS/PCOS riskialleel ERBB4 geenis (OR ~1,18)",
+        "ref_et": "G/G — tavapärane ERBB4 baasrisk"
+      }
+    },
+    {
+      "rsid": "rs13164856",
+      "chrom": "5",
+      "pos37": 131813204,
+      "pos38": 132477512,
+      "ref": "T",
+      "alt": "C",
+      "gene": "IRF1/RAD50",
+      "desc": "IRF1/RAD50 5q31 — PMOS/PCOS immuun- ja DNA-paranduse lookus (Day 2018)",
+      "topic": "naiste_reproduktiivtervis",
+      "topics": [
+        "naiste_reproduktiivtervis"
+      ],
+      "af_nfe": 0.29523,
+      "af_fin": 0.310983,
+      "af_est": 0.317784
+    },
+    {
+      "rsid": "rs804279",
+      "chrom": "8",
+      "pos37": 11623889,
+      "pos38": 11766380,
+      "ref": "A",
+      "alt": "T",
+      "gene": "GATA4/NEIL2",
+      "desc": "GATA4/NEIL2 8p23 — munasarja steroidogeneesi ja PMOS/PCOS lookus (Day 2018)",
+      "topic": "naiste_reproduktiivtervis",
+      "topics": [
+        "naiste_reproduktiivtervis"
+      ],
+      "af_nfe": 0.758948,
+      "af_fin": 0.764706,
+      "af_est": 0.794996
+    },
+    {
+      "rsid": "rs10739076",
+      "chrom": "9",
+      "pos37": 5440589,
+      "pos38": 5440589,
+      "ref": "A",
+      "alt": "C",
+      "gene": "PLGRKT",
+      "desc": "PLGRKT 9p24 — PMOS/PCOS riskilookus (Day 2018)",
+      "topic": "naiste_reproduktiivtervis",
+      "topics": [
+        "naiste_reproduktiivtervis"
+      ],
+      "af_nfe": 0.707211,
+      "af_fin": 0.755466,
+      "af_est": 0.722368
+    },
+    {
+      "rsid": "rs7864171",
+      "chrom": "9",
+      "pos37": 97723266,
+      "pos38": 94960984,
+      "ref": "G",
+      "alt": "A",
+      "gene": "FANCC",
+      "desc": "FANCC 9q22 — DNA-paranduse ja PMOS/PCOS lookus (Day 2018)",
+      "topic": "naiste_reproduktiivtervis",
+      "topics": [
+        "naiste_reproduktiivtervis"
+      ],
+      "af_nfe": 0.438066,
+      "af_fin": 0.34375,
+      "af_est": 0.444444
+    },
+    {
+      "rsid": "rs9696009",
+      "chrom": "9",
+      "pos37": 126619233,
+      "pos38": 123856954,
+      "ref": "G",
+      "alt": "A",
+      "gene": "DENND1A",
+      "desc": "DENND1A 9q33 — munasarja teekarakkude androgeenisünteesi ja PMOS/PCOS tipplookus (Day 2018)",
+      "topic": "naiste_reproduktiivtervis",
+      "topics": [
+        "naiste_reproduktiivtervis"
+      ],
+      "af_nfe": 0.067506,
+      "af_fin": 0.073733,
+      "af_est": 0.065065,
+      "clin_interp": {
+        "ea": "A",
+        "polarity": "risk",
+        "priority": 2,
+        "label_et": "DENND1A (PMOS / androgeenide tootmine)",
+        "hom_et": "A/A — kaks harvemat DENND1A PMOS-i riskialleeli (kõrgem androgeenide kalduvus)",
+        "het_et": "G/A — DENND1A PMOS-i riskialleeli kandja (OR ~1,22)",
+        "ref_et": "G/G — tavapärane DENND1A baasrisk"
+      }
+    },
+    {
+      "rsid": "rs10818854",
+      "chrom": "9",
+      "pos37": 126446778,
+      "pos38": 123684499,
+      "ref": "G",
+      "alt": "A",
+      "gene": "DENND1A",
+      "desc": "DENND1A — klassikaline üle-populatsiooniline PMOS/PCOS riskimarker",
+      "topic": "naiste_reproduktiivtervis",
+      "topics": [
+        "naiste_reproduktiivtervis"
+      ],
+      "af_nfe": 0.044824,
+      "af_fin": 0.05901,
+      "af_est": 0.042739
+    },
+    {
+      "rsid": "rs11031005",
+      "chrom": "11",
+      "pos37": 30226356,
+      "pos38": 30204809,
+      "ref": "T",
+      "alt": "C",
+      "gene": "ARL14EP/FSHB",
+      "desc": "ARL14EP/FSHB 11p14 — LH/FSH suhte ja PMOS/PCOS juhtvariant (Day 2018; C-alleel tõstab PMOS riski)",
+      "topic": "naiste_reproduktiivtervis",
+      "topics": [
+        "naiste_reproduktiivtervis"
+      ],
+      "af_nfe": 0.136299,
+      "af_fin": 0.157743,
+      "af_est": 0.133551,
+      "clin_interp": {
+        "ea": "C",
+        "polarity": "risk",
+        "priority": 2,
+        "label_et": "ARL14EP/FSHB (PMOS / LH:FSH suhe)",
+        "hom_et": "C/C — kaks PMOS-i riskialleeli FSHB/ARL14EP lookuses (kõrgem LH/FSH suhe)",
+        "het_et": "T/C — üks PMOS-i riskialleel FSHB/ARL14EP lookuses (OR ~1,17)",
+        "ref_et": "T/T — madalam PMOS risk FSHB/ARL14EP lookuses"
+      }
+    },
+    {
+      "rsid": "rs11225154",
+      "chrom": "11",
+      "pos37": 102043240,
+      "pos38": 102172509,
+      "ref": "G",
+      "alt": "A",
+      "gene": "YAP1",
+      "desc": "YAP1 11q22 — Hippo signaalirada ja munasarja folliikulite kasv PMOS/PCOS-is (Day 2018)",
+      "topic": "naiste_reproduktiivtervis",
+      "topics": [
+        "naiste_reproduktiivtervis"
+      ],
+      "af_nfe": 0.084091,
+      "af_fin": 0.041214,
+      "af_est": 0.084412
+    },
+    {
+      "rsid": "rs1784692",
+      "chrom": "11",
+      "pos37": 113949232,
+      "pos38": 114078510,
+      "ref": "T",
+      "alt": "C",
+      "gene": "ZBTB16",
+      "desc": "ZBTB16 11q23 — steroidhormooni-tundlik transkriptsioonifaktor PMOS/PCOS-is (Day 2018)",
+      "topic": "naiste_reproduktiivtervis",
+      "topics": [
+        "naiste_reproduktiivtervis"
+      ],
+      "af_nfe": 0.162967,
+      "af_fin": 0.120322,
+      "af_est": 0.129694
+    },
+    {
+      "rsid": "rs2271194",
+      "chrom": "12",
+      "pos37": 56477694,
+      "pos38": 56083910,
+      "ref": "A",
+      "alt": "T",
+      "gene": "ERBB3/RAB5B",
+      "desc": "ERBB3/RAB5B 12q13 — PMOS/PCOS ja insuliiniresistentsuse ühislookus (Day 2018)",
+      "topic": "naiste_reproduktiivtervis",
+      "topics": [
+        "naiste_reproduktiivtervis"
+      ],
+      "af_nfe": 0.598634,
+      "af_fin": 0.597582,
+      "af_est": 0.624289
+    },
+    {
+      "rsid": "rs1795379",
+      "chrom": "12",
+      "pos37": 75941042,
+      "pos38": 75547262,
+      "ref": "T",
+      "alt": "C",
+      "gene": "KRR1",
+      "desc": "KRR1 12q21 — PMOS/PCOS riskilookus (Day 2018)",
+      "topic": "naiste_reproduktiivtervis",
+      "topics": [
+        "naiste_reproduktiivtervis"
+      ],
+      "af_nfe": 0.744254,
+      "af_fin": 0.653203,
+      "af_est": 0.693485
+    },
+    {
+      "rsid": "rs8043701",
+      "chrom": "16",
+      "pos37": 52375777,
+      "pos38": 52341865,
+      "ref": "A",
+      "alt": "T",
+      "gene": "TOX3",
+      "desc": "TOX3 16q12 — PMOS/PCOS lookus (Day 2018)",
+      "topic": "naiste_reproduktiivtervis",
+      "topics": [
+        "naiste_reproduktiivtervis"
+      ],
+      "af_nfe": 0.187043,
+      "af_fin": 0.184991,
+      "af_est": 0.201413
+    },
+    {
+      "rsid": "rs2059807",
+      "chrom": "19",
+      "pos37": 7166109,
+      "pos38": 7166098,
+      "ref": "A",
+      "alt": "G",
+      "gene": "INSR",
+      "desc": "INSR 19p13 — insuliiniretseptori geen (PMOS/PCOS ja insuliiniresistentsus)",
+      "topic": "naiste_reproduktiivtervis",
+      "topics": [
+        "naiste_reproduktiivtervis"
+      ],
+      "af_nfe": 0.595098,
+      "af_fin": 0.534553,
+      "af_est": 0.564359
+    },
+    {
+      "rsid": "rs853854",
+      "chrom": "20",
+      "pos37": 31420757,
+      "pos38": 32832951,
+      "ref": "T",
+      "alt": "A",
+      "gene": "MAPRE1",
+      "desc": "MAPRE1 20q11 — PMOS/PCOS riskilookus (Day 2018)",
+      "topic": "naiste_reproduktiivtervis",
+      "topics": [
+        "naiste_reproduktiivtervis"
+      ],
+      "af_nfe": 0.495758,
+      "af_fin": 0.412148,
+      "af_est": 0.485735
+    },
+    {
+      "rsid": "rs182075939",
+      "chrom": "22",
+      "pos37": 29098376,
+      "pos38": 28702388,
+      "ref": "A",
+      "alt": "G",
+      "gene": "CHEK2",
+      "desc": "CHEK2 22q12 — Eesti/Soome PMOS/PCOS teisene signaal (Tyrmi & Laisk 2022, I157T piirkond)",
+      "topic": "naiste_reproduktiivtervis",
+      "topics": [
+        "naiste_reproduktiivtervis"
+      ],
+      "af_nfe": 0.017124,
+      "af_fin": 0.029791,
+      "af_est": 0.048508
+    },
+    {
+      "rsid": "rs78378222",
+      "chrom": "17",
+      "pos37": 7571752,
+      "pos38": 7668434,
+      "ref": "T",
+      "alt": "G",
+      "gene": "TP53",
+      "desc": "TP53 3'-UTR — tugevaim üksik emakamüoomi (leiomüoomi) ja emakakoe riskivariant (OR ~1,8)",
+      "topic": "naiste_reproduktiivtervis",
+      "topics": [
+        "naiste_reproduktiivtervis"
+      ],
+      "af_nfe": 0.017257,
+      "af_fin": 0.019862,
+      "af_est": 0.023342,
+      "clin_interp": {
+        "ea": "G",
+        "polarity": "risk",
+        "priority": 1,
+        "label_et": "TP53 3'-UTR (emakamüoom / emakakoe kasv)",
+        "hom_et": "G/G — haruldane homosügootne TP53 3'-UTR variant (tugev emakamüoomi eelsoodumus)",
+        "het_et": "T/G — TP53 3'-UTR kandja (~1,8× kõrgem emakamüoomi risk)",
+        "ref_et": "T/T — TP53 3'-UTR riskivariant puudub"
+      }
+    },
+    {
+      "rsid": "rs2280543",
+      "chrom": "11",
+      "pos37": 203788,
+      "pos38": 203788,
+      "ref": "C",
+      "alt": "T",
+      "gene": "BET1L",
+      "desc": "BET1L 11p15 — klassikaline emakamüoomi (leiomüoomi) riskilookus",
+      "topic": "naiste_reproduktiivtervis",
+      "topics": [
+        "naiste_reproduktiivtervis"
+      ],
+      "af_nfe": 0.034932,
+      "af_fin": 0.022465,
+      "af_est": 0.023519
+    },
+    {
+      "rsid": "rs12484776",
+      "chrom": "22",
+      "pos37": 40652873,
+      "pos38": 40256869,
+      "ref": "A",
+      "alt": "G",
+      "gene": "TNRC6B",
+      "desc": "TNRC6B 22q13 — emakamüoomi korduvkinnitatud riskilookus",
+      "topic": "naiste_reproduktiivtervis",
+      "topics": [
+        "naiste_reproduktiivtervis"
+      ],
+      "af_nfe": 0.210075,
+      "af_fin": 0.248415,
+      "af_est": 0.229258
+    },
+    {
+      "rsid": "rs58415480",
+      "chrom": "6",
+      "pos37": 152562271,
+      "pos38": 152241136,
+      "ref": "C",
+      "alt": "G",
+      "gene": "SYNE1/ESR1",
+      "desc": "SYNE1/ESR1 6q25 — emakamüoomi ja adenomüoosi östrogeeniretseptori piirkonna lookus",
+      "topic": "naiste_reproduktiivtervis",
+      "topics": [
+        "naiste_reproduktiivtervis"
+      ],
+      "af_nfe": 0.159159,
+      "af_fin": 0.236039,
+      "af_est": 0.181381
+    },
+    {
+      "rsid": "rs4769613",
+      "chrom": "13",
+      "pos37": 29138609,
+      "pos38": 28564472,
+      "ref": "C",
+      "alt": "T",
+      "gene": "FLT1",
+      "desc": "FLT1 13q12 — peamine üle-genoomne pre-eklampsia riskilookus (platsenta sFlt-1)",
+      "topic": "naiste_reproduktiivtervis",
+      "topics": [
+        "naiste_reproduktiivtervis"
+      ],
+      "af_nfe": 0.49844,
+      "af_fin": 0.541787,
+      "af_est": 0.555944,
+      "clin_interp": {
+        "ea": "C",
+        "polarity": "risk",
+        "priority": 2,
+        "label_et": "FLT1 (pre-eklampsia riskilookus)",
+        "hom_et": "C/C — kaks riskialleeli FLT1 pre-eklampsia lookuses (rasedusaegne vererõhu jälgimine)",
+        "het_et": "T/C — üks riskialleel FLT1 lookuses",
+        "ref_et": "T/T — madalam geneetiline baasrisk FLT1 lookuses"
+      }
+    },
+    {
+      "rsid": "rs4607517",
+      "chrom": "7",
+      "pos37": 44235668,
+      "pos38": 44196069,
+      "ref": "G",
+      "alt": "A",
+      "gene": "GCK",
+      "desc": "GCK (glükokinaas) — paastuglükoosi ja rasedusdiabeedi (GDM) riskilookus",
+      "topic": "naiste_reproduktiivtervis",
+      "topics": [
+        "naiste_reproduktiivtervis"
+      ],
+      "af_nfe": 0.161868,
+      "af_fin": 0.110023,
+      "af_est": 0.108108
+    },
+    {
+      "rsid": "rs7756992",
+      "chrom": "6",
+      "pos37": 20679709,
+      "pos38": 20679478,
+      "ref": "A",
+      "alt": "G",
+      "gene": "CDKAL1",
+      "desc": "CDKAL1 — insuliinierituse ja rasedusdiabeedi (GDM) riskilookus",
+      "topic": "naiste_reproduktiivtervis",
+      "topics": [
+        "naiste_reproduktiivtervis"
+      ],
+      "af_nfe": 0.290784,
+      "af_fin": 0.346021,
+      "af_est": 0.316572
+    },
+    {
+      "rsid": "rs4746822",
+      "chrom": "10",
+      "pos37": 70982941,
+      "pos38": 69223185,
+      "ref": "C",
+      "alt": "T",
+      "gene": "HKDC1",
+      "desc": "HKDC1 10q22 — rasedusaegse glükoositaluvuse ja rasedusdiabeedi (GDM) spetsiifiline GWAS-lookus",
+      "topic": "naiste_reproduktiivtervis",
+      "topics": [
+        "naiste_reproduktiivtervis"
+      ],
+      "af_nfe": 0.685123,
+      "af_fin": 0.740922,
+      "af_est": 0.724356,
+      "clin_interp": {
+        "ea": "T",
+        "polarity": "risk",
+        "priority": 2,
+        "label_et": "HKDC1 (rasedusdiabeedi / GDM glükoositaluvus)",
+        "hom_et": "T/T — kaks riskialleeli HKDC1 rasedusaegse glükoosi lookuses (rasedusel GTT tähelepanu)",
+        "het_et": "C/T — üks riskialleel HKDC1 lookuses",
+        "ref_et": "C/C — tavapärane HKDC1 rasedusaegne glükoosivastus"
+      }
+    },
+    {
+      "rsid": "rs16991615",
+      "chrom": "20",
+      "pos37": 5948227,
+      "pos38": 5967581,
+      "ref": "G",
+      "alt": "A",
+      "gene": "MCM8",
+      "desc": "MCM8 Glu341Lys — loomuliku menopausi ea ja munasarjareservi peamine missense-variant (+~0,9 a alleeli kohta)",
+      "topic": "naiste_reproduktiivtervis",
+      "topics": [
+        "naiste_reproduktiivtervis"
+      ],
+      "af_nfe": 0.057767,
+      "af_fin": 0.023604,
+      "af_est": 0.050545,
+      "clin_interp": {
+        "ea": "A",
+        "polarity": "neutral",
+        "priority": 2,
+        "label_et": "MCM8 (loomuliku menopausi iga / munasarjareserv)",
+        "hom_et": "A/A — kaks hilisema menopausi alleeli (~1,5–2 a keskmisest hilisem loomulik menopaus)",
+        "het_et": "G/A — üks hilisema menopausi alleel (~0,8–1 a keskmisest hilisem menopaus)",
+        "ref_et": "G/G — keskmine/tavapärane menopausi ea baastase MCM8 lookuses"
+      }
+    },
+    {
+      "rsid": "rs1172822",
+      "chrom": "19",
+      "pos37": 55819845,
+      "pos38": 55308477,
+      "ref": "C",
+      "alt": "T",
+      "gene": "BRSK1",
+      "desc": "BRSK1 19q13 — klassikaline loomuliku menopausi ea lookus",
+      "topic": "naiste_reproduktiivtervis",
+      "topics": [
+        "naiste_reproduktiivtervis"
+      ],
+      "af_nfe": 0.350554,
+      "af_fin": 0.29388,
+      "af_est": 0.271945
+    },
+    {
+      "rsid": "rs11675434",
+      "chrom": "2",
+      "pos37": 1407815,
+      "pos38": 1404043,
+      "ref": "C",
+      "alt": "T",
+      "gene": "TPO",
+      "desc": "TPO 2p25 — kilpnäärme peroksüdaasi antikehade (TPO-Ab) ja Hashimoto türeoidiidi peamine riskilookus",
+      "topic": "endokrinoloogia_ja_hormoonid",
+      "topics": [
+        "endokrinoloogia_ja_hormoonid"
+      ],
+      "af_nfe": 0.421623,
+      "af_fin": 0.442429,
+      "af_est": 0.463958,
+      "clin_interp": {
+        "ea": "T",
+        "polarity": "risk",
+        "priority": 2,
+        "label_et": "TPO (Hashimoto türeoidiit / TPO-antikehad)",
+        "hom_et": "T/T — kaks TPO-Ab ja Hashimoto türeoidiidi riskialleeli (jälgi TSH ja TPO-Ab taset)",
+        "het_et": "C/T — üks TPO-Ab riskialleel (kerge autoimmuunse kilpnäärmepõletiku eelsoodumus)",
+        "ref_et": "C/C — madalam TPO-Ab baasrisk"
+      }
+    },
+    {
+      "rsid": "rs3087243",
+      "chrom": "2",
+      "pos37": 204738919,
+      "pos38": 203874196,
+      "ref": "G",
+      "alt": "A",
+      "gene": "CTLA4",
+      "desc": "CTLA4 CT60 — autoimmuunse kilpnäärmehaiguse (Hashimoto/Graves) ja 1. tüüpi diabeedi võtmelookus",
+      "topic": "endokrinoloogia_ja_hormoonid",
+      "topics": [
+        "endokrinoloogia_ja_hormoonid"
+      ],
+      "af_nfe": 0.422232,
+      "af_fin": 0.333429,
+      "af_est": 0.385689,
+      "clin_interp": {
+        "ea": "G",
+        "polarity": "risk",
+        "priority": 2,
+        "label_et": "CTLA4 CT60 (autoimmuunne kilpnääre / Hashimoto)",
+        "hom_et": "G/G — kõrgem autoimmuunse kilpnäärmehaiguse (Hashimoto/Graves) eelsoodumus",
+        "het_et": "G/A — mõõdukas CTLA4 immuunregulatsiooni profiil",
+        "ref_et": "A/A — kaitsev CTLA4 CT60 genotüüp"
+      }
+    },
+    {
+      "rsid": "rs12101261",
+      "chrom": "14",
+      "pos37": 81451229,
+      "pos38": 80984885,
+      "ref": "C",
+      "alt": "T",
+      "gene": "TSHR",
+      "desc": "TSHR 14q31 — autoimmuunse kilpnäärmehaiguse ja TSH-retseptori korduvkinnitatud lookus",
+      "topic": "endokrinoloogia_ja_hormoonid",
+      "topics": [
+        "endokrinoloogia_ja_hormoonid"
+      ],
+      "af_nfe": 0.327216,
+      "af_fin": 0.279378,
+      "af_est": 0.287686
+    },
+    {
+      "rsid": "rs145598156",
+      "chrom": "22",
+      "pos37": 29416402,
+      "pos38": 29020414,
+      "ref": "C",
+      "alt": "T",
+      "gene": "CHEK2",
+      "desc": "CHEK2 22q12 — Eesti Geenivaramu ja FinnGeni (Tyrmi & Laisk 2022) Põhja-Euroopa PMOS/PCOS signaal (ahelduses c.1100delC-ga)",
+      "topic": "naiste_reproduktiivtervis",
+      "topics": [
+        "naiste_reproduktiivtervis",
+        "onkoloogia_ja_vahiennetus"
+      ],
+      "af_nfe": 0.002812,
+      "af_fin": 0.008681,
+      "af_est": 0.003136,
+      "clin_interp": {
+        "ea": "T",
+        "polarity": "risk",
+        "priority": 1,
+        "label_et": "CHEK2 Põhja-Euroopa signaal (PMOS / EstBB+FinnGen)",
+        "hom_et": "T/T — haruldane homosügootne CHEK2 variant (PMOS, hilisem menopaus, kliiniline CHEK2 kontroll)",
+        "het_et": "C/T — Eesti/Soome CHEK2 PMOS-i riskivariandi kandja (Tyrmi & Laisk 2022; ka rinnavähi sõeluuringu tähelepanu)",
+        "ref_et": "C/C — Põhja-Euroopa CHEK2 PMOS-i variant puudub"
+      }
     }
   ]
 }

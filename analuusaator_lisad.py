@@ -37,6 +37,7 @@ from analuusaator_formaadid import (
     fmt_num,
     fmt_pct,
     iter_dna_variants,
+    sex_context_badge,
     tr_pgs_group,
     tr_pgs_label,
     tr_pgx_diplotype,
@@ -1230,9 +1231,10 @@ def export_full_html_report(out_dir: Path, topic_labels: dict[str, str], labs_pa
             f'<tbody>{"".join(lrows)}</tbody></table></section>'
         )
 
-    # PGS sektsioon (grupeeritud 6 elundkonna järgi)
+    # PGS sektsioon (grupeeritud 7 elundkonna järgi + sooteadlik XX/XY märgis)
     pgs_html = ""
     if pgs and pgs.get("models"):
+        inferred_sex = (qc or {}).get("inferred_sex")
         rows_h = []
         last_grp = None
         for m in pgs["models"]:
@@ -1240,13 +1242,23 @@ def export_full_html_report(out_dir: Path, topic_labels: dict[str, str], labs_pa
             grp = tr_pgs_group(grp_raw, lang)
             if grp != last_grp:
                 rows_h.append(f'<tr class="grp-row"><td colspan="5"><b>{html.escape(grp)}</b></td></tr>')
+                if grp_raw == "Naiste tervis ja günekoloogia":
+                    w_note = (
+                        "Note: Adenomyosis shares estrogen &amp; uterine pathways with endometriosis and fibroids (WNT4/CDC42, ESR1/SYNE1, GREB1, FSHB, TP53 — see the Women's Health panel), but no standalone PGS exists yet; diagnosis is clinical (ultrasound/MRI). PCOS uses Day et al. 2018 14-SNP European GWAS weights; Estonian/Finnish CHEK2 variants are evaluated in the panel."
+                        if en else
+                        "Märkus: Adenomüoos jagab osaliselt östrogeeni- ja emakakoe geene endometrioosi ja emakamüoomiga (WNT4/CDC42, ESR1/SYNE1, GREB1, FSHB, TP53 — vt paneeli naiste_reproduktiivtervis), kuid eraldi PGS-mudel veel puudub; diagnoos on kliiniline (UH/MRT). PMOS-i indeks põhineb Day jt 2018 14-SNP Euroopa GWAS-il; Eesti/Soome CHEK2 variandid on eraldi paneelis."
+                    )
+                    rows_h.append(f'<tr><td colspan="5" class="s">{w_note}</td></tr>')
                 last_grp = grp
             est, nfe = m["stats_est"], m["stats_nfe"]
             pct, pol = est["pct"], m.get("polarity", "neutral")
             sp = m.get("region_split")
             is_mhc_ld = bool(sp and ("MHC" in sp.get("name", "") or "HLA" in sp.get("name", "")))
             display_pct = sp["outside_region_est"]["pct"] if (is_mhc_ld and abs(est["z"]) >= 2.5) else pct
-            if pol == "risk":
+            s_badge, s_tip = sex_context_badge(m.get("sex_specific"), inferred_sex, lang)
+            if s_badge:
+                bar_col = "#64748b"
+            elif pol == "risk":
                 bar_col = "var(--err)" if display_pct >= 80 else ("var(--warn)" if display_pct >= 60 else "var(--ok)")
             elif pol == "good":
                 bar_col = "var(--err)" if display_pct <= 20 else ("var(--warn)" if display_pct <= 40 else "var(--ok)")
@@ -1263,10 +1275,11 @@ def export_full_html_report(out_dir: Path, topic_labels: dict[str, str], labs_pa
                 if is_mhc_ld and abs(est["z"]) >= 2.0:
                     tip = "Dense HLA/MHC linkage block (LD) inflation — interpret non-MHC score primarily" if en else "Tiheda HLA/MHC aheldusploki (LD) mõju — hinda eeskätt muu genoomi skoori"
                     ld_badge = f' <span class="badge b-neu" title="{tip}">HLA/LD</span>'
+            sex_html = f' <span class="badge b-neu" title="{html.escape(s_tip)}">{html.escape(s_badge)}</span>' if s_badge else ""
             mlbl = tr_pgs_label(m, lang)
             rows_h.append(
                 f'<tr><td><code>{html.escape(m["pgs_id"])}</code></td>'
-                f'<td><b>{html.escape(mlbl)}</b>{ld_badge}{sp_line}</td>'
+                f'<td><b>{html.escape(mlbl)}</b>{ld_badge}{sex_html}{sp_line}</td>'
                 f'<td>{est["n"]}/{m["total_snps"]} <span class="muted">({fmt_num(m["w2_coverage_pct"], 1, "%", lang)})</span></td>'
                 f'<td style="min-width:175px"><div class="bar-wrap"><div class="bar" style="width:{min(max(display_pct,2),100)}%;background:{bar_col}"></div></div>'
                 f'<b>{fmt_pct(pct, lang)}</b> <span class="muted">(Z={est["z"]:+.2f})</span></td>'
@@ -1337,7 +1350,7 @@ function render(){{
   const q=qEl.value.trim().toLowerCase(),t=tEl.value;
   const rows=MARKERS.filter(m=>(!t||m.topic===t||(m.topics||[]).includes(t))&&(!q||(m.rsid+' '+m.gene+' '+m.desc+' '+(m.interp_text||'')+' '+m.topic_disp).toLowerCase().includes(q)));
   cEl.textContent='{shown_pre}'+rows.length+' / '+MARKERS.length+'{shown_post}';
-  bEl.innerHTML=rows.slice(0,650).map(m=>{{
+  bEl.innerHTML=rows.slice(0,800).map(m=>{{
     const af=m.af_est!=null?(m.af_est*100).toFixed(1).replace('.','{dec_sep}')+'%':(m.af_nfe!=null?(m.af_nfe*100).toFixed(1).replace('.','{dec_sep}')+'%*':'—');
     const txt=({use_interp_js} && m.interp_text)?('<b>'+esc(m.interp_text)+'</b>'):esc(m.desc);
     return `<tr><td>${{esc(m.topic_disp)}}</td><td><b>${{esc(m.gene||'—')}}</b></td><td><code>${{esc(m.rsid)}}</code></td><td>${{esc(m.ref)}}/${{esc(m.alt)}}</td><td><b>${{esc(m.alleles)}}</b></td><td>${{m.alt_count??'—'}}</td><td><span class="tag">${{esc(m.source)}}</span></td><td>${{af}}</td><td>${{txt}}</td></tr>`;
@@ -1349,9 +1362,9 @@ qEl.addEventListener('input',render);tEl.addEventListener('change',render);rende
     page_title = f"Personal Genome Analysis Report ({sample_id})" if en else f"Genoomi analüüsi raport ({sample_id})"
     h1_txt = f"Local Personal Genome Report · {sample_id}" if en else f"Kohalik genoomi analüüsi raport · {sample_id}"
     sub_txt = (
-        f"Generated locally (<code>genoomi_analuusaator.py v3</code>, {gen_time}) · {html.escape(build_lbl)} · Northern/Eastern European &amp; Finno-Ugric calibration · Not a medical diagnosis."
+        f"Generated locally (<code>genoomi_analuusaator.py v3.1</code>, {gen_time}) · {html.escape(build_lbl)} · Northern/Eastern European &amp; Finno-Ugric calibration · Not a medical diagnosis."
         if en else
-        f"Genereeritud kohalikult (<code>genoomi_analuusaator.py v3</code>, {gen_time}) · {html.escape(build_lbl)} · Põhja-/Ida-Euroopa &amp; soome-ugri fookus · Ei ole meditsiiniline diagnoos."
+        f"Genereeritud kohalikult (<code>genoomi_analuusaator.py v3.1</code>, {gen_time}) · {html.escape(build_lbl)} · Põhja-/Ida-Euroopa &amp; soome-ugri fookus · Ei ole meditsiiniline diagnoos."
     )
     foot_txt = "Runs 100% locally offline — no DNA data leaves your computer." if en else "Töötab 100% kohalikult ilma internetiühenduseta."
 
@@ -1460,7 +1473,7 @@ iframe{{flex:1;min-height:520px;border:1px solid var(--bdr);border-radius:9px;ba
 </style></head><body>
 <div class="layout">
   <div class="side">
-    <h1>{"Genome Analyzer v3" if en else "Genoomi-uurija v3"}</h1>
+    <h1>{"Genome Analyzer v3.1" if en else "Genoomi-uurija v3.1"}</h1>
     <div style="font-size:12px;color:var(--muted)">{"100% local (127.0.0.1) · data never leaves your PC" if en else "100% kohalik (127.0.0.1) · andmed ei lahku arvutist"}</div>
     <h2>{"Files &amp; Settings" if en else "Failid ja seaded"}</h2>
     <label>{"DNA file (VCF, 23andMe, MyHeritage, AncestryDNA, .zip)" if en else "DNA fail (VCF, 23andMe, MyHeritage, AncestryDNA, .zip)"}</label>
@@ -1474,15 +1487,15 @@ iframe{{flex:1;min-height:520px;border:1px solid var(--bdr);border-radius:9px;ba
     <label>{"Lab results JSON (optional)" if en else "Laborianalüüside JSON (valikuline)"}</label>
     <input id="labs" value="{html.escape(str(default_labs) if default_labs else '')}" placeholder="vereanaluusid.naide.json">
     <label>{"Optional PGS IDs (e.g. PGS012581,PGS002274)" if en else "Valikuline PGS ID filter (nt PGS012581,PGS002274)"}</label>
-    <input id="pgs_ids" placeholder="{"Blank = all 32 models" if en else "Tühi = kõik 32 mudelit"}">
+    <input id="pgs_ids" placeholder="{"Blank = all 39 models" if en else "Tühi = kõik 39 mudelit"}">
     <label>{"Organ system or gene (for panels)" if en else "Elundkond või geen (paneelidele)"}</label>
-    <input id="filter" placeholder="{"e.g. APOE or CYP2C19" if en else "nt farmakogeneetika või APOE"}">
+    <input id="filter" placeholder="{"e.g. APOE, WNT4 or CYP2C19" if en else "nt naiste_reproduktiivtervis või APOE"}">
     <h2>{"Run Analysis" if en else "Käivita analüüs"}</h2>
     <div class="btns">
       <button class="pri" onclick="runCmd('all')">▶ {"Run ALL (offline)" if en else "Käivita KÕIK (offline)"}</button>
       <button onclick="runCmd('qc')">QC &amp; ROH</button>
-      <button onclick="runCmd('panels')">{"14 Systems" if en else "14 Elundkonda"}</button>
-      <button onclick="runCmd('pgs')">{"32 PGS Scores" if en else "32 PGS skoori"}</button>
+      <button onclick="runCmd('panels')">{"15 Systems" if en else "15 Elundkonda"}</button>
+      <button onclick="runCmd('pgs')">{"39 PGS Scores" if en else "39 PGS skoori"}</button>
       <button onclick="runCmd('pgx')">{"CPIC Card" if en else "CPIC Ravimikaart"}</button>
       <button onclick="runCmd('clinvar')">{"ClinVar Screen" if en else "ClinVar sõel"}</button>
       <button onclick="runCmd('ancestry')">Y-DNA / mtDNA</button>

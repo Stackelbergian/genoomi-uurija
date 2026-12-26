@@ -236,6 +236,16 @@
       "note_et": "53 SNP-i tsöliaakia mudel (hinda HLA ja mitte-HLA eraldi)."
     },
     {
+      "pgs_id": "PGS000759",
+      "key": "hypothyroidism",
+      "label_et": "Kilpnäärme alatalitlus (hüpotüreoos)",
+      "author": "Khan Z (2021)",
+      "polarity": "risk",
+      "invert_sign": false,
+      "group": "Immuunsus ja liigesed",
+      "note_et": "140 SNP-i kilpnäärme alatalitluse / Hashimoto türeoidiidi mudel (kinnita TSH ja TPO-Ab vereprooviga)."
+    },
+    {
       "pgs_id": "PGS004114",
       "key": "gout",
       "label_et": "Podagra ja kusihape",
@@ -252,8 +262,31 @@
       "author": "Mavaddat N (2018)",
       "polarity": "risk",
       "invert_sign": false,
+      "sex_specific": "XX",
       "group": "Onkoloogia (sõeluuring)",
       "note_et": "Klassikaline 313 SNP-i rinnavähi polügeenne mudel."
+    },
+    {
+      "pgs_id": "PGS003394",
+      "key": "ovarian_cancer",
+      "label_et": "Munasarjavähk",
+      "author": "Dareng EO (2022)",
+      "polarity": "risk",
+      "invert_sign": false,
+      "sex_specific": "XX",
+      "group": "Onkoloogia (sõeluuring)",
+      "note_et": "36 SNP-i epiteliaalse munasarjavähi mudel (OCAC 2022); BRCA1/2 ja PALB2 sõelutakse eraldi ClinVar-is."
+    },
+    {
+      "pgs_id": "PGS002737",
+      "key": "endometrial_cancer",
+      "label_et": "Endomeetriumivähk (emakakeha)",
+      "author": "Bafligil C (2022)",
+      "polarity": "risk",
+      "invert_sign": false,
+      "sex_specific": "XX",
+      "group": "Onkoloogia (sõeluuring)",
+      "note_et": "72 SNP-i endomeetriumivähi riskimudel (Lynchi sündroomi geenid sõelutakse eraldi ClinVar-is)."
     },
     {
       "pgs_id": "PGS003460",
@@ -262,6 +295,7 @@
       "author": "Chen F (2023)",
       "polarity": "risk",
       "invert_sign": false,
+      "sex_specific": "XY",
       "group": "Onkoloogia (sõeluuring)",
       "note_et": "278 SNP-i eesnäärmevähi riskimudel (Eur Urol 2023)."
     },
@@ -380,6 +414,50 @@
       "invert_sign": false,
       "group": "Silmad, seedetrakt ja luustik",
       "note_et": "365 SNP-i osteoporoosi ja luutiheduse mudel."
+    },
+    {
+      "pgs_id": "PGS001866",
+      "key": "endometriosis",
+      "label_et": "Endometrioos",
+      "author": "Privé F (2022)",
+      "polarity": "risk",
+      "invert_sign": false,
+      "sex_specific": "XX",
+      "group": "Naiste tervis ja günekoloogia",
+      "note_et": "399 SNP-i endometrioosi mudel (AJHG 2022). NB! Jagab osaliselt östrogeeni/emakakoe radasid adenomüoosiga, kuid adenomüoosi diagnoos on kliiniline (UH/MRT)."
+    },
+    {
+      "pgs_id": "PGS001032",
+      "key": "uterine_fibroids",
+      "label_et": "Emakamüoom (leiomüoom)",
+      "author": "Tanigawa Y (2022)",
+      "polarity": "risk",
+      "invert_sign": false,
+      "sex_specific": "XX",
+      "group": "Naiste tervis ja günekoloogia",
+      "note_et": "158 autosoomset SNP-i emakamüoomi mudel (PLoS Genet 2022); suur östrogeeni/emakakoe kattuvus endometrioosi ja adenomüoosiga."
+    },
+    {
+      "pgs_id": "PCOS_GWAS14",
+      "key": "pcos",
+      "label_et": "Polütsüstiliste munasarjade sündroom (PMOS / PCOS)",
+      "author": "Day FR (2018)",
+      "polarity": "risk",
+      "invert_sign": false,
+      "sex_specific": "XX",
+      "group": "Naiste tervis ja günekoloogia",
+      "note_et": "14 Euroopa GWAS tipplookusel põhinev PMOS-i polügeenne indeks (PLoS Genet 2018, PMC6300389); Põhja-Euroopa CHEK2/MYO10 variandid on eraldi paneelis."
+    },
+    {
+      "pgs_id": "PGS002821",
+      "key": "age_at_menopause",
+      "label_et": "Loomuliku menopausi iga",
+      "author": "Ma Y (2022)",
+      "polarity": "neutral",
+      "invert_sign": false,
+      "sex_specific": "XX",
+      "group": "Naiste tervis ja günekoloogia",
+      "note_et": "159 SNP-i menopausi ea mudel (kõrgem protsentiil = geneetiliselt hilisem, madalam = varasem menopaus)."
     }
   ]
 }

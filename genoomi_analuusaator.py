@@ -42,6 +42,7 @@ from analuusaator_formaadid import (
     iter_dna_variants,
     open_dna_stream,
     parse_vcf_gt,
+    sex_context_badge,
     tr_pgs_label,
     tr_topic,
 )
@@ -190,6 +191,7 @@ TOPIC_LABELS_ET = {
     "endokrinoloogia_ja_hormoonid": "Endokrinoloogia ja hormoonid",
     "farmakogeneetika": "Farmakogeneetika (CPIC ravimid)",
     "immuunsus_ja_poletik": "Immuunsus, põletik ja hingamisteed",
+    "naiste_reproduktiivtervis": "Naiste reproduktiivtervis ja günekoloogia",
     "narvisusteem_ja_uni": "Närvisüsteem, mälu ja uni",
     "neerud_ja_uroloogia": "Neerud ja uroloogia",
     "onkoloogia_ja_vahiennetus": "Onkoloogia ja vähiennetus",
@@ -1230,6 +1232,7 @@ def score_pgs_models(prepared_models: list[dict[str, Any]], raw_data: dict[str, 
             "pgs_id": m["pgs_id"], "key": m.get("key", m["pgs_id"].lower()),
             "label_et": m.get("label_et", m["pgs_id"]), "author": m.get("author", ""),
             "group": m.get("group", "Muu"), "polarity": m.get("polarity", "neutral"),
+            "sex_specific": m.get("sex_specific"),
             "invert_sign": bool(m.get("invert_sign", False)), "note_et": m.get("note_et", ""),
             "total_snps": len(variants), "matched_snps": len(scored), "typed_snps": n_typed,
             "imputed_snps": n_imp, "w2_coverage_pct": w2_cov, "mean_max_gp": mean_gp,
@@ -1249,7 +1252,7 @@ def score_pgs_models(prepared_models: list[dict[str, Any]], raw_data: dict[str, 
     }
 
 
-def render_pgs_markdown(pgs_res: dict[str, Any], lang: str = "et") -> str:
+def render_pgs_markdown(pgs_res: dict[str, Any], lang: str = "et", inferred_sex: Optional[str] = None) -> str:
     en = (lang == "en")
     mode = ("raw + Beagle 5.5 imputation" if pgs_res["used_imputed"] else "direct genotypes only") if en else ("toor-VCF + Beagle 5.5 imputeering" if pgs_res["used_imputed"] else "ainult sisendfail")
     lines = [
@@ -1263,6 +1266,10 @@ def render_pgs_markdown(pgs_res: dict[str, Any], lang: str = "et") -> str:
     for r in pgs_res["models"]:
         est, nfe, np_est = r["stats_est"], r["stats_nfe"], r["stats_nopal_est"]
         note = "" if en else r.get("note_et", "")
+        s_badge, _ = sex_context_badge(r.get("sex_specific"), inferred_sex, lang)
+        if s_badge:
+            s_tag = f" *({s_badge} — {'carrier/offspring' if en else 'kandlus/järglastele'})*"
+            note = (note + s_tag).strip()
         if r.get("region_split"):
             sp = r["region_split"]
             is_hla = ("MHC" in sp["name"] or "HLA" in sp["name"])
@@ -1611,7 +1618,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     p = argparse.ArgumentParser(
         prog="genoomi_analuusaator.py",
-        description="Ühtne kohalik genoomi analüsaator v3.0 (VCF, 23andMe, MyHeritage, AncestryDNA; GRCh37 & GRCh38; --lang et|en): QC/ROH, 14 elundkonda, CPIC ravimikaart, 32 PGS mudelit, ClinVar/ACMG SF v3.2, päritolu, 2 genoomi võrdlus, laborid ja kohalik veebiliides.",
+        description="Ühtne kohalik genoomi analüsaator v3.1 (VCF, 23andMe, MyHeritage, AncestryDNA; GRCh37 & GRCh38; --lang et|en): QC/ROH, 15 elundkonda (sh naiste reproduktiivtervis), CPIC ravimikaart, 39 PGS mudelit, ClinVar/ACMG SF v3.2, päritolu, 2 genoomi võrdlus, laborid ja kohalik veebiliides.",
     )
     p.add_argument("--vcf", "--input", "-i", dest="vcf", type=str, default=None, help="Sisend DNA-fail (.vcf, .vcf.gz, 23andMe/AncestryDNA .txt, MyHeritage .csv või .zip).")
     p.add_argument("--imputed-dir", type=str, default=None, help="Valikuline Beagle imputeeritud kaust (imputed_chr1..22.vcf.gz).")
@@ -1625,15 +1632,15 @@ def build_parser() -> argparse.ArgumentParser:
     sub = p.add_subparsers(dest="cmd", required=True, help="Vali alamkäsk")
     sub.add_parser("qc", parents=[common], help="VCF kvaliteedikontroll, GRCh37/38 tuvastus, sugu ja ROH (F_ROH).")
 
-    sp_pan = sub.add_parser("panels", parents=[common], help="Kureeritud markerite analüüs 14 tasakaalustatud elundkonnas + tõlgendused.")
-    sp_pan.add_argument("--topic", type=str, default=None, help="Filtreeri elundkonna järgi (komaga eraldatud, nt farmakogeneetika,suda_ja_veresoonkond).")
-    sp_pan.add_argument("--gene", type=str, default=None, help="Filtreeri geeni, rsID või märksõna järgi (nt APOE, CYP2C19).")
-    sp_pan.add_argument("--list-topics", action="store_true", help="Kuva kõik 14 elundkonnakategooriat.")
+    sp_pan = sub.add_parser("panels", parents=[common], help="Kureeritud markerite analüüs 15 tasakaalustatud elundkonnas + tõlgendused.")
+    sp_pan.add_argument("--topic", type=str, default=None, help="Filtreeri elundkonna järgi (komaga eraldatud, nt farmakogeneetika,naiste_reproduktiivtervis).")
+    sp_pan.add_argument("--gene", type=str, default=None, help="Filtreeri geeni, rsID või märksõna järgi (nt APOE, CYP2C19, WNT4).")
+    sp_pan.add_argument("--list-topics", action="store_true", help="Kuva kõik 15 elundkonnakategooriat.")
 
     sub.add_parser("pgx", parents=[common], help="CPIC farmakogeneetika mootor + prinditav 1-lk ravimikaart (MD + HTML).")
 
-    sp_pgs = sub.add_parser("pgs", parents=[common], help="32 tasakaalustatud (või uute) PGS Catalogi skooride arvutus (gnomAD EST/FIN/NFE).")
-    sp_pgs.add_argument("--ids", type=str, default=None, help="Komaga eraldatud PGS ID-d (vaikimisi kõik 32 mudelit).")
+    sp_pgs = sub.add_parser("pgs", parents=[common], help="39 tasakaalustatud (või uute) PGS Catalogi skooride arvutus (gnomAD EST/FIN/NFE).")
+    sp_pgs.add_argument("--ids", type=str, default=None, help="Komaga eraldatud PGS ID-d (vaikimisi kõik 39 mudelit).")
     sp_pgs.add_argument("--offline", action="store_true", help="Keela internetipäringud ja kasuta ainult kohalikku vahemälu.")
 
     sp_cv = sub.add_parser("clinvar", parents=[common], help="Võrguvaba kogu genoomi ClinVar (ACMG SF v3.2 + P/LP + riskifaktorid + ravimivastus) sõel.")
@@ -1657,9 +1664,9 @@ def build_parser() -> argparse.ArgumentParser:
     sp_ui.add_argument("--port", type=int, default=8765, help="Kohalik port (vaikimisi 8765).")
     sp_ui.add_argument("--no-browser", action="store_true", help="Ära ava brauserit automaatselt.")
 
-    sp_all = sub.add_parser("all", parents=[common], help="Käivita KÕIK analüüsid (qc + 14 elundkonda + pgx + 32 pgs + clinvar + rare + ancestry + HTML).")
-    sp_all.add_argument("--ids", type=str, default=None, help="Valikuline PGS ID-de loend (vaikimisi kõik 32 mudelit).")
-    sp_all.add_argument("--offline", action="store_true", help="Keela PGS internetipäringud (kõik 32 mudelit töötavad niikuinii võrguvabalt).")
+    sp_all = sub.add_parser("all", parents=[common], help="Käivita KÕIK analüüsid (qc + 15 elundkonda + pgx + 39 pgs + clinvar + rare + ancestry + HTML).")
+    sp_all.add_argument("--ids", type=str, default=None, help="Valikuline PGS ID-de loend (vaikimisi kõik 39 mudelit).")
+    sp_all.add_argument("--offline", action="store_true", help="Keela PGS internetipäringud (kõik 39 mudelit töötavad niikuinii võrguvabalt).")
     sp_all.add_argument("--online-rare", action="store_true", help="Käivita ka myvariant.info online-audit.")
     sp_all.add_argument("--clinvar-imputed", action="store_true", help="Kaasa ClinVar sõela ka imputeeritud kromosoomid (GP >= 0.90).")
 
@@ -1741,7 +1748,7 @@ def main(argv: Optional[list[str]] = None) -> int:
     imp_dir = resolve_imputed_dir(args.imputed_dir, args.no_imputed, build)
     t0 = time.time()
 
-    print(f"=== Genoomi-uurija v3.0 | käsk: {args.cmd} | vorming: {in_fmt} | versioon: {build} | keel: {lang} ===")
+    print(f"=== Genoomi-uurija v3.1 | käsk: {args.cmd} | vorming: {in_fmt} | versioon: {build} | keel: {lang} ===")
     print(f"  Sisendfail    : {vcf_path}")
     print(f"  Imputeering   : {imp_dir if imp_dir else 'ei kasutata (ainult sisendfail)'}")
     print(f"  Väljundkaust  : {out_dir}")
@@ -1821,6 +1828,7 @@ def main(argv: Optional[list[str]] = None) -> int:
             combined_pos[ch].update(s)
         imp_data = scan_imputed_vcfs(imp_dir, combined_pos, panel_rs_by_chr)
 
+    qc_res = None
     if need_qc:
         qc_res = compute_qc_and_roh(raw_data)
         write_json(out_dir / "qc_ja_roh.json", qc_res)
@@ -1845,7 +1853,8 @@ def main(argv: Optional[list[str]] = None) -> int:
     if need_pgs:
         pgs_res = score_pgs_models(prepared_pgs, raw_data, imp_data)
         write_json(out_dir / "pgs_tulemused.json", pgs_res)
-        (out_dir / "pgs_kokkuvote.md").write_text(render_pgs_markdown(pgs_res, lang=lang), encoding="utf-8")
+        inf_sex = qc_res["inferred_sex"] if qc_res else None
+        (out_dir / "pgs_kokkuvote.md").write_text(render_pgs_markdown(pgs_res, lang=lang, inferred_sex=inf_sex), encoding="utf-8")
         print("  [PGS] Tulemused (gnomAD EST):")
         for m in pgs_res["models"]:
             extra = f" | väljaspool {m['region_split']['name']}: {m['region_split']['outside_region_est']['pct']:.1f}%" if m.get("region_split") else ""

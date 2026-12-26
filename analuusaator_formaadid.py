@@ -271,6 +271,7 @@ TOPIC_LABELS = {
         "endokrinoloogia_ja_hormoonid": "Endokrinoloogia ja hormoonid",
         "farmakogeneetika": "Farmakogeneetika (CPIC ravimid)",
         "immuunsus_ja_poletik": "Immuunsus, põletik ja hingamisteed",
+        "naiste_reproduktiivtervis": "Naiste reproduktiivtervis ja günekoloogia",
         "narvisusteem_ja_uni": "Närvisüsteem, mälu ja uni",
         "neerud_ja_uroloogia": "Neerud ja uroloogia",
         "onkoloogia_ja_vahiennetus": "Onkoloogia ja vähiennetus",
@@ -287,6 +288,7 @@ TOPIC_LABELS = {
         "endokrinoloogia_ja_hormoonid": "Endocrinology & Hormones",
         "farmakogeneetika": "Pharmacogenetics (CPIC)",
         "immuunsus_ja_poletik": "Immunity, Inflammation & Respiratory",
+        "naiste_reproduktiivtervis": "Women's Reproductive & Gynecological Health",
         "narvisusteem_ja_uni": "Neurology, Cognition & Sleep",
         "neerud_ja_uroloogia": "Renal & Urology",
         "onkoloogia_ja_vahiennetus": "Oncology & Cancer Prevention",
@@ -320,8 +322,11 @@ PGS_LABELS_EN = {
     "PGS005307": "Psoriasis",
     "PGS001876": "Ankylosing Spondylitis",
     "PGS000316": "Celiac Disease",
+    "PGS000759": "Hypothyroidism (Hashimoto / Thyroid)",
     "PGS004114": "Gout & Serum Urate",
     "PGS000004": "Breast Cancer",
+    "PGS003394": "Ovarian Cancer (Epithelial)",
+    "PGS002737": "Endometrial Cancer",
     "PGS003460": "Prostate Cancer",
     "PGS012583": "Colorectal Cancer",
     "PGS004247": "Cutaneous Melanoma",
@@ -333,6 +338,10 @@ PGS_LABELS_EN = {
     "PGS001834": "Age-Related Macular Degeneration (AMD)",
     "PGS001256": "Gallstones (Cholelithiasis)",
     "PGS001883": "Osteoporosis / Bone Density",
+    "PGS001866": "Endometriosis",
+    "PGS001032": "Uterine Fibroids (Leiomyoma)",
+    "PCOS_GWAS14": "Polycystic Ovary Syndrome (PCOS · 14-SNP GWAS)",
+    "PGS002821": "Age at Natural Menopause",
 }
 
 PGS_GROUPS_EN = {
@@ -342,6 +351,7 @@ PGS_GROUPS_EN = {
     "Onkoloogia (sõeluuring)": "Oncology (Screening)",
     "Neuroloogia ja uni": "Neurology & Sleep",
     "Silmad, seedetrakt ja luustik": "Eyes, GI & Skeletal",
+    "Naiste tervis ja günekoloogia": "Women's Health & Gynecology",
     "Muu": "Other",
 }
 
@@ -481,3 +491,28 @@ def tr_pgs_label(model: dict, lang: str = "et") -> str:
 
 def tr_pgs_group(group_et: str, lang: str = "et") -> str:
     return PGS_GROUPS_EN.get(group_et, group_et) if lang == "en" else group_et
+
+
+def sex_context_badge(sex_specific: Optional[str], inferred_sex: Optional[str], lang: str = "et") -> tuple[str, str]:
+    """Tagastab (lühimärgis, selgitus) kui PGS mudel on vastassoo-spetsiifiline (kandlus järglastele)."""
+    if sex_specific == "XX" and inferred_sex == "Mees (XY)":
+        if lang == "en":
+            return (
+                "XX-specific",
+                "Female-specific trait — does not manifest clinically in XY males, but alleles can be inherited by daughters",
+            )
+        return (
+            "XX-spetsiifiline",
+            "Naistespetsiifiline tunnus — mehel (XY) kliiniliselt ei avaldu, kuid kandlus võib päranduda tütardele",
+        )
+    if sex_specific == "XY" and inferred_sex == "Naine (XX)":
+        if lang == "en":
+            return (
+                "XY-specific",
+                "Male-specific trait — does not manifest clinically in XX females, but alleles can be inherited by sons",
+            )
+        return (
+            "XY-spetsiifiline",
+            "Meestespetsiifiline tunnus — naisel (XX) kliiniliselt ei avaldu, kuid kandlus võib päranduda poegadele",
+        )
+    return ("", "")

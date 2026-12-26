@@ -405,17 +405,107 @@ class TestEndToEndPipelines(unittest.TestCase):
                     proc.stdout.close()
 
 
+class TestWomensHealthAndSexContext(unittest.TestCase):
+    def test_sex_context_badges(self):
+        b_xy_et, _ = af.sex_context_badge("XX", "Mees (XY)", "et")
+        b_xy_en, _ = af.sex_context_badge("XX", "Mees (XY)", "en")
+        self.assertEqual(b_xy_et, "XX-spetsiifiline")
+        self.assertEqual(b_xy_en, "XX-specific")
+        self.assertEqual(af.sex_context_badge("XY", "Mees (XY)", "et")[0], "")
+
+        b_xx_et, _ = af.sex_context_badge("XY", "Naine (XX)", "et")
+        b_xx_en, _ = af.sex_context_badge("XY", "Naine (XX)", "en")
+        self.assertEqual(b_xx_et, "XY-spetsiifiline")
+        self.assertEqual(b_xx_en, "XY-specific")
+        self.assertEqual(af.sex_context_badge("XX", "Naine (XX)", "en")[0], "")
+
+    def test_womens_health_panel_and_pcos_endometriosis_pgs(self):
+        with tempfile.TemporaryDirectory() as td:
+            d = Path(td)
+            # Synthetic XX female genome with endometriosis, PCOS (Day 2018 + EstBB CHEK2), F5 Leiden, and thyroid loci
+            rows = [
+                # Endometriosis / adenomyosis / fibroids panel
+                ("1", 22468215, "rs3820282", "C", "T", "0/1"),     # WNT4/CDC42
+                ("2", 11727507, "rs13394619", "G", "A", "0/1"),    # GREB1
+                ("6", 152554014, "rs71575922", "C", "G", "0/1"),   # SYNE1/ESR1
+                ("11", 30226528, "rs11031006", "G", "A", "0/1"),   # FSHB
+                ("1", 169519049, "rs6025", "C", "T", "0/1"),       # F5 Leiden (estrogen pill / HRT VTE alert!)
+                # PCOS_GWAS14 (Day 2018) + EstBB/FinnGen CHEK2
+                ("2", 43561780, "rs7563201", "G", "A", "0/1"),     # THADA
+                ("2", 213391766, "rs2178575", "G", "A", "0/1"),    # ERBB4
+                ("5", 131813204, "rs13164856", "T", "C", "0/1"),   # IRF1/RAD50
+                ("8", 11623889, "rs804279", "A", "T", "0/1"),      # GATA4/NEIL2
+                ("9", 5440589, "rs10739076", "A", "C", "0/1"),     # PLGRKT
+                ("9", 97723266, "rs7864171", "G", "A", "0/1"),     # FANCC
+                ("9", 126619233, "rs9696009", "G", "A", "0/1"),    # DENND1A
+                ("11", 30226356, "rs11031005", "T", "C", "0/1"),   # ARL14EP/FSHB
+                ("11", 102043240, "rs11225154", "G", "A", "0/1"),  # YAP1
+                ("11", 113949232, "rs1784692", "T", "C", "0/1"),   # ZBTB16
+                ("12", 56477694, "rs2271194", "A", "T", "0/1"),    # ERBB3/RAB5B
+                ("12", 75941042, "rs1795379", "T", "C", "0/1"),    # KRR1
+                ("16", 52375777, "rs8043701", "A", "T", "0/1"),    # TOX3
+                ("20", 31420757, "rs853854", "T", "A", "0/1"),     # MAPRE1
+                ("22", 29416402, "rs145598156", "C", "T", "0/1"),  # EstBB/FinnGen CHEK2 PCOS
+                # Thyroid (TPO) & Menopause (MCM8) & Preeclampsia (FLT1)
+                ("2", 1407815, "rs11675434", "C", "T", "1/1"),     # TPO Hashimoto
+                ("13", 29138609, "rs4769613", "C", "T", "0/1"),    # FLT1 preeclampsia
+                ("20", 5948227, "rs16991615", "G", "A", "0/1"),    # MCM8 menopause
+                # Enough heterozygous chrX calls + zero chrY so QC infers Naine (XX)
+                *[("X", 10_000_000 + i * 50_000, f"rs_fx_{i}", "A", "G", "0/1" if i % 3 else "0/0") for i in range(1, 260)],
+            ]
+            vcf = write_synth_vcf37(d / "female_demo.vcf", sample_id="DEMO_XX", rows=rows)
+            out = d / "out_xx"
+            rc = ga.main([
+                "-i", str(vcf), "--no-imputed", "--no-labs",
+                "--out-dir", str(out), "--lang", "en",
+                "all", "--offline", "--ids", "PGS001866,PGS001032,PCOS_GWAS14,PGS002821,PGS003394,PGS002737,PGS000759,PGS003460",
+            ])
+            self.assertEqual(rc, 0)
+
+            qc = json.loads((out / "qc_ja_roh.json").read_text(encoding="utf-8"))
+            self.assertEqual(qc["inferred_sex"], "Naine (XX)")
+
+            pgs = json.loads((out / "pgs_tulemused.json").read_text(encoding="utf-8"))
+            by_id = {m["pgs_id"]: m for m in pgs["models"]}
+            self.assertEqual(by_id["PCOS_GWAS14"]["matched_snps"], 14)
+            self.assertGreaterEqual(by_id["PCOS_GWAS14"]["w2_coverage_pct"], 99.0)
+            self.assertEqual(by_id["PGS003460"]["sex_specific"], "XY")
+            self.assertEqual(by_id["PGS001866"]["sex_specific"], "XX")
+
+            html_en = (out / "raport.html").read_text(encoding="utf-8")
+            self.assertIn("Women&#x27;s Health &amp; Gynecology", html_en)
+            self.assertIn("Adenomyosis shares estrogen", html_en)
+            self.assertIn("XY-specific", html_en)       # Prostate cancer tagged on XX genome
+            self.assertNotIn("XX-specific", html_en)    # Female traits NOT tagged as opposite-sex on XX genome
+
+            # Also verify --topic naiste_reproduktiivtervis includes cross-tagged F5 Leiden with estrogen warning
+            out_pan = d / "out_pan"
+            rc2 = ga.main([
+                "-i", str(vcf), "--no-imputed", "--no-labs",
+                "--out-dir", str(out_pan), "--lang", "et",
+                "panels", "--topic", "naiste_reproduktiivtervis",
+            ])
+            self.assertEqual(rc2, 0)
+            pan = json.loads((out_pan / "paneelid_tulemused.json").read_text(encoding="utf-8"))
+            found_rs = {m["rsid"]: m for m in pan["markers"] if m["source"] != "PUUDU"}
+            self.assertIn("rs3820282", found_rs)
+            self.assertIn("rs145598156", found_rs)
+            self.assertIn("rs6025", found_rs)
+            self.assertIn("östrogeenpille", found_rs["rs6025"]["interp_text"])
+
+
 class TestRepositoryDataIntegrity(unittest.TestCase):
     def test_panels_pgs_and_references_present(self):
         panels = json.loads((REPO_ROOT / "paneelid.json").read_text(encoding="utf-8"))
-        self.assertGreaterEqual(panels["total_unique_markers"], 580)
-        self.assertEqual(len(panels["topics"]), 14)
+        self.assertGreaterEqual(panels["total_unique_markers"], 630)
+        self.assertEqual(len(panels["topics"]), 15)
+        self.assertIn("naiste_reproduktiivtervis", panels["topics"])
 
         pgs_cfg = json.loads((REPO_ROOT / "pgs_mudelid.json").read_text(encoding="utf-8"))
-        self.assertEqual(len(pgs_cfg["models"]), 32)
+        self.assertEqual(len(pgs_cfg["models"]), 39)
         for m in pgs_cfg["models"]:
             pid = m["pgs_id"]
-            self.assertTrue((REPO_ROOT / "pgs_cache" / f"{pid}_hmPOS_GRCh37.txt.gz").exists(), f"Missing cache for {pid}")
+            self.assertTrue((REPO_ROOT / "pgs_cache" / f"{pid}_hmPOS_GRCh37.txt.gz").exists(), f"Missing GRCh37 cache for {pid}")
 
         for req_ref in (
             "clinvar_path_grch37.tsv.gz",
