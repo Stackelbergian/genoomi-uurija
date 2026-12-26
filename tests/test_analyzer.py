@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Automated stdlib-only test suite for genoomi-uurija v3.0.
+"""Automated stdlib-only test suite for genoomi-uurija v3.2.
 
 Covers:
   - Input format auto-detection & streaming (VCF, VCF.GZ, 23andMe .txt/.zip, AncestryDNA .txt, MyHeritage .csv)
@@ -10,7 +10,8 @@ Covers:
   - ClinVar offline screen + REF/ALT swap and 1-bp deletion anchor false-positive immunity
   - Cross-format two-genome comparison (VCF vs 23andMe, KING kinship & Mendelian simulator)
   - Local 127.0.0.1 Web UI HTTP probe
-  - Bundled reference & panel integrity checks (590 markers / 14 organ systems / 32 PGS models)
+  - Neurodegeneration & Big Five (OCEAN) panels, offline GRCh37/GRCh38 PGS parity, inline SVG profile & caveats
+  - Bundled reference & panel integrity checks (700 markers / 17 organ systems / 48 GRCh37+GRCh38 PGS models)
 """
 from __future__ import annotations
 
@@ -494,18 +495,216 @@ class TestWomensHealthAndSexContext(unittest.TestCase):
             self.assertIn("östrogeenpille", found_rs["rs6025"]["interp_text"])
 
 
+class TestNeuroAndOcean(unittest.TestCase):
+    NEURO_OCEAN_SNPS = [
+        # (chrom, pos37, pos38, rsid, ref, alt, gt)
+        # Build anchors
+        ("1", 11856378, 11796321, "rs1801133", "G", "A", "0/1"),
+        ("2", 136608646, 135851076, "rs4988235", "G", "A", "1/1"),
+        # Newly added Neurodegeneration panel markers
+        ("21", 33039603, 31667290, "rs80265967", "A", "C", "0/1"),    # SOD1 D90A
+        ("9", 27543281, 27543283, "rs3849942", "T", "C", "0/1"),      # C9orf72 founder haplotype tag
+        ("17", 44081064, 46003698, "rs8070723", "A", "G", "0/1"),     # MAPT H1/H2
+        ("7", 12283787, 12244161, "rs1990622", "A", "G", "1/1"),      # TMEM106B
+        ("1", 155206167, 155236376, "rs2230288", "C", "T", "0/1"),    # GBA1 E326K (also in LBD_GWAS5)
+        ("19", 17752689, 17641880, "rs12608932", "A", "C", "0/1"),    # UNC13A
+        ("20", 4680251, 4699605, "rs1799990", "A", "G", "0/1"),       # PRNP M129V
+        ("2", 127892810, 127135234, "rs6733839", "C", "T", "0/1"),    # BIN1 (also in LBD_GWAS5)
+        # Cross-tagged Neurodegeneration markers (already in paneelid.json)
+        ("19", 45411941, 44908684, "rs429358", "T", "C", "0/0"),      # APOE e4
+        ("19", 45412079, 44908822, "rs7412", "C", "T", "0/1"),        # APOE e2
+        ("6", 41129252, 41161514, "rs75932628", "C", "T", "0/0"),     # TREM2
+        ("12", 40734202, 40340400, "rs34637584", "G", "A", "0/0"),    # LRRK2
+        # Extra Neuro PGS loci (PGS001827, PGS001831, ALS_GWAS15)
+        ("1", 5902427, 5842367, "rs9729215", "A", "G", "0/1"),        # PGS001827 Dementia
+        ("1", 14635852, 14309357, "rs946481", "A", "C", "1/1"),       # PGS001827 Dementia
+        ("1", 32715641, 32250040, "rs10914539", "G", "T", "0/1"),     # PGS001831 MS
+        ("1", 46024701, 45559029, "rs534534", "G", "A", "1/1"),       # PGS001831 MS
+        ("3", 39508968, 39467477, "rs631312", "A", "G", "0/1"),       # ALS_GWAS15
+        ("4", 170583157, 169662006, "rs62333164", "G", "A", "0/1"),   # ALS_GWAS15
+        # Newly added Big Five (OCEAN) panel + PGS markers
+        ("11", 66610645, 66843174, "rs7570", "G", "C", "0/1"),        # OCEAN O (C11orf80)
+        ("6", 135928772, 135607634, "rs117890891", "T", "G", "0/1"),  # OCEAN O (AHI1)
+        ("8", 81443461, 80531226, "rs78446248", "G", "A", "0/1"),     # OCEAN C (ZNF704)
+        ("7", 114297180, 114657125, "rs936145", "G", "A", "1/1"),     # OCEAN C (FOXP2)
+        ("12", 108618630, 108224853, "rs3764002", "C", "T", "0/1"),   # OCEAN E (WSCD2)
+        ("5", 93347836, 94012131, "rs34322452", "A", "G", "1/1"),     # OCEAN E (FAM172A)
+        ("10", 56661362, 54901602, "rs6481128", "G", "A", "0/1"),     # OCEAN E (PCDH15)
+        ("7", 114210814, 114570759, "rs17137124", "T", "C", "0/1"),   # OCEAN A (FOXP2)
+        ("8", 10700266, 10842756, "rs7833945", "T", "G", "1/1"),      # OCEAN A (8p23.1)
+        ("17", 43776741, 45699375, "rs76761706", "T", "C", "0/1"),    # OCEAN N (CRHR1)
+        ("7", 2078981, 2039346, "rs56226325", "C", "T", "0/1"),       # OCEAN N (MAD1L1)
+        ("1", 37170940, 36705339, "rs629167", "A", "G", "0/1"),       # PGS002561 N
+        ("1", 37197319, 36731718, "rs4653218", "C", "T", "1/1"),      # PGS002561 N
+        # Cross-tagged OCEAN temperament markers
+        ("22", 19951271, 19963748, "rs4680", "G", "A", "0/1"),        # COMT
+        ("11", 27679916, 27658369, "rs6265", "C", "T", "0/1"),        # BDNF
+        ("3", 8804371, 8762685, "rs53576", "A", "G", "0/1"),          # OXTR
+    ]
+
+    def _write_dual_build_vcfs(self, d: Path) -> tuple[Path, Path]:
+        rows37 = [(ch, p37, rs, ref, alt, gt) for ch, p37, _, rs, ref, alt, gt in self.NEURO_OCEAN_SNPS]
+        v37 = write_synth_vcf37(d / "neuro_ocean_37.vcf", sample_id="DEMO_NO37", rows=rows37)
+        lines38 = [
+            "##fileformat=VCFv4.2",
+            "##contig=<ID=chr1,length=248956422>",
+            "#CHROM\tPOS\tID\tREF\tALT\tQUAL\tFILTER\tINFO\tFORMAT\tDEMO_NO38",
+        ]
+        for ch, _, p38, rs, ref, alt, gt in self.NEURO_OCEAN_SNPS:
+            lines38.append(f"chr{ch}\t{p38}\t{rs}\t{ref}\t{alt}\t100\tPASS\t.\tGT\t{gt}")
+        v38 = d / "neuro_ocean_38.vcf"
+        v38.write_text("\n".join(lines38) + "\n", encoding="utf-8")
+        return v37, v38
+
+    def test_neuro_and_ocean_topics_return_new_and_cross_tagged_markers(self):
+        with tempfile.TemporaryDirectory() as td:
+            d = Path(td)
+            v37, _ = self._write_dual_build_vcfs(d)
+
+            out_neuro = d / "out_neuro"
+            rc_n = ga.main([
+                "-i", str(v37), "--no-imputed", "--no-labs",
+                "--out-dir", str(out_neuro), "--lang", "et",
+                "panels", "--topic", "neurodegeneratsioon",
+            ])
+            self.assertEqual(rc_n, 0)
+            pan_n = json.loads((out_neuro / "paneelid_tulemused.json").read_text(encoding="utf-8"))
+            found_n = {m["rsid"]: m for m in pan_n["markers"] if m["source"] != "PUUDU"}
+            # Newly added markers
+            for rs in ("rs80265967", "rs3849942", "rs8070723", "rs1990622", "rs2230288", "rs12608932", "rs1799990"):
+                self.assertIn(rs, found_n, f"Missing new neuro marker {rs}")
+            # Cross-tagged existing markers (APOE, TREM2, LRRK2)
+            for rs in ("rs429358", "rs7412", "rs75932628", "rs34637584"):
+                self.assertIn(rs, found_n, f"Missing cross-tagged neuro marker {rs}")
+            self.assertIn("GGGGCC", found_n["rs3849942"]["interp_text"])
+            self.assertIn("SOD1 D90A", found_n["rs80265967"]["interp_text"])
+
+            out_ocean = d / "out_ocean"
+            rc_o = ga.main([
+                "-i", str(v37), "--no-imputed", "--no-labs",
+                "--out-dir", str(out_ocean), "--lang", "en",
+                "panels", "--topic", "isiksusejooned_ocean",
+            ])
+            self.assertEqual(rc_o, 0)
+            pan_o = json.loads((out_ocean / "paneelid_tulemused.json").read_text(encoding="utf-8"))
+            found_o = {m["rsid"]: m for m in pan_o["markers"] if m["source"] != "PUUDU"}
+            for rs in ("rs7570", "rs936145", "rs3764002", "rs6481128", "rs17137124", "rs76761706", "rs56226325"):
+                self.assertIn(rs, found_o, f"Missing new OCEAN marker {rs}")
+            for rs in ("rs4680", "rs6265", "rs53576"):
+                self.assertIn(rs, found_o, f"Missing cross-tagged OCEAN marker {rs}")
+
+    def test_neuro_and_ocean_pgs_grch37_grch38_and_svg_report(self):
+        ids_csv = "PGS001827,PGS001831,ALS_GWAS15,LBD_GWAS5,OCEAN_O_GWAS,OCEAN_C_GWAS,OCEAN_E_GWAS,OCEAN_A_GWAS,PGS002561"
+        target_ids = ids_csv.split(",")
+        with tempfile.TemporaryDirectory() as td:
+            d = Path(td)
+            v37, v38 = self._write_dual_build_vcfs(d)
+
+            out_37_et = d / "out_37_et"
+            rc1 = ga.main([
+                "-i", str(v37), "--no-imputed", "--no-labs",
+                "--out-dir", str(out_37_et), "--lang", "et",
+                "all", "--offline", "--ids", ids_csv,
+            ])
+            self.assertEqual(rc1, 0)
+
+            out_38_en = d / "out_38_en"
+            rc2 = ga.main([
+                "-i", str(v38), "--no-imputed", "--no-labs",
+                "--out-dir", str(out_38_en), "--lang", "en",
+                "all", "--offline", "--ids", ids_csv,
+            ])
+            self.assertEqual(rc2, 0)
+
+            pgs37 = {m["pgs_id"]: m for m in json.loads((out_37_et / "pgs_tulemused.json").read_text(encoding="utf-8"))["models"]}
+            pgs38 = {m["pgs_id"]: m for m in json.loads((out_38_en / "pgs_tulemused.json").read_text(encoding="utf-8"))["models"]}
+            for pid in target_ids:
+                self.assertIn(pid, pgs37)
+                self.assertIn(pid, pgs38)
+                self.assertGreaterEqual(pgs37[pid]["matched_snps"], 2, f"{pid} matched <2 in GRCh37")
+                self.assertEqual(pgs37[pid]["matched_snps"], pgs38[pid]["matched_snps"], f"{pid} GRCh37/38 matched mismatch")
+                self.assertAlmostEqual(pgs37[pid]["stats_est"]["pct"], pgs38[pid]["stats_est"]["pct"], places=1, msg=f"{pid} GRCh37/38 pct mismatch")
+            for pid, tr in (("OCEAN_O_GWAS", "O"), ("OCEAN_C_GWAS", "C"), ("OCEAN_E_GWAS", "E"), ("OCEAN_A_GWAS", "A"), ("PGS002561", "N")):
+                self.assertEqual(pgs37[pid]["polarity"], "neutral")
+                self.assertEqual(pgs37[pid]["ocean_trait"], tr)
+
+            # Verify ET report HTML & Markdown have inline SVG OCEAN profile + scientific caveats
+            html_et = (out_37_et / "raport.html").read_text(encoding="utf-8")
+            self.assertIn('id="ocean-profile"', html_et)
+            self.assertIn('<svg class="ocean-svg" viewBox="0 0 520 324"', html_et)
+            self.assertIn("<polygon", html_et)
+            self.assertIn("Big Five (OCEAN) polügeenne isiksuseprofiil", html_et)
+            self.assertIn("h²_SNP", html_et)
+            self.assertIn("EI OLE psühholoogiline diagnoos", html_et)
+            self.assertIn("C9orf72", html_et)
+            self.assertIn("HTT", html_et)
+            self.assertIn("kordusekspansioone", html_et)
+            md_et = (out_37_et / "pgs_kokkuvote.md").read_text(encoding="utf-8")
+            self.assertIn("kordusekspansioone", md_et)
+            self.assertIn("h²_SNP", md_et)
+
+            # Verify EN report HTML & Markdown have inline SVG OCEAN profile + translated region splits + caveats
+            html_en = (out_38_en / "raport.html").read_text(encoding="utf-8")
+            self.assertIn('id="ocean-profile"', html_en)
+            self.assertIn('<svg class="ocean-svg" viewBox="0 0 520 324"', html_en)
+            self.assertIn("<polygon", html_en)
+            self.assertIn("Big Five (OCEAN) Polygenic Personality Profile", html_en)
+            self.assertIn("Neurology &amp; Neurodegeneration", html_en)
+            self.assertIn("Personality Traits (Big Five / OCEAN)", html_en)
+            self.assertIn("APOE region (chr19)", html_en)
+            self.assertIn("MHC (HLA-DRB1*15:01 region)", html_en)
+            self.assertNotIn("APOE regioon", html_en)
+            self.assertIn("h²_SNP", html_en)
+            self.assertIn("NOT a psychological diagnosis", html_en)
+            self.assertIn("CANNOT measure repeat expansions", html_en)
+            self.assertIn("C9orf72", html_en)
+            self.assertIn("HTT", html_en)
+            md_en = (out_38_en / "pgs_kokkuvote.md").read_text(encoding="utf-8")
+            self.assertIn("APOE region (chr19)", md_en)
+            self.assertIn("MHC (HLA-DRB1*15:01 region)", md_en)
+            self.assertIn("CANNOT measure repeat expansions", md_en)
+            self.assertIn("NOT a psychological diagnosis", md_en)
+
+    def test_grch38_af_fallback_parity_when_rsid_missing(self):
+        # Regression check: GRCh37-lifted PGS files with blank hm_rsID must still resolve af_cache.json via pos37
+        af_by_pos, af_by_rs = ga.load_af_cache()
+        for pid, min_w2 in (("PGS002821", 95.0), ("PGS001256", 95.0), ("PGS003394", 99.0), ("PGS002561", 95.0)):
+            v38 = ga.parse_pgs_file(REPO_ROOT / "pgs_cache" / f"{pid}_hmPOS_GRCh38.txt.gz")
+            tot_w2 = sum(v["w"] ** 2 for v in v38)
+            cov_w2 = 0.0
+            for v in v38:
+                rec = (af_by_rs.get(f"{v['rsid']}:{v['ea']}") if v["rsid"] else None) or (
+                    af_by_pos.get(f"{v['chrom']}:{v['pos37']}:{v['ea']}") if v.get("pos37") else None
+                )
+                if rec and rec.get("nfe") is not None and 0.0 < rec["nfe"] < 1.0:
+                    cov_w2 += v["w"] ** 2
+            pct = 100.0 * cov_w2 / tot_w2 if tot_w2 else 0.0
+            self.assertGreaterEqual(pct, min_w2, f"{pid} GRCh38 AF cache w2 coverage dropped to {pct:.2f}%")
+
+
 class TestRepositoryDataIntegrity(unittest.TestCase):
     def test_panels_pgs_and_references_present(self):
         panels = json.loads((REPO_ROOT / "paneelid.json").read_text(encoding="utf-8"))
-        self.assertGreaterEqual(panels["total_unique_markers"], 630)
-        self.assertEqual(len(panels["topics"]), 15)
-        self.assertIn("naiste_reproduktiivtervis", panels["topics"])
+        self.assertEqual(panels["total_unique_markers"], 700)
+        self.assertEqual(len(panels["markers"]), 700)
+        self.assertEqual(len({m["rsid"] for m in panels["markers"]}), 700)
+        self.assertEqual(len(panels["topics"]), 17)
+        for req_topic in ("naiste_reproduktiivtervis", "neurodegeneratsioon", "isiksusejooned_ocean"):
+            self.assertIn(req_topic, panels["topics"])
+            self.assertIn(req_topic, af.TOPIC_LABELS["et"])
+            self.assertIn(req_topic, af.TOPIC_LABELS["en"])
 
         pgs_cfg = json.loads((REPO_ROOT / "pgs_mudelid.json").read_text(encoding="utf-8"))
-        self.assertEqual(len(pgs_cfg["models"]), 39)
+        self.assertEqual(len(pgs_cfg["models"]), 48)
+        ocean_traits = set()
         for m in pgs_cfg["models"]:
             pid = m["pgs_id"]
             self.assertTrue((REPO_ROOT / "pgs_cache" / f"{pid}_hmPOS_GRCh37.txt.gz").exists(), f"Missing GRCh37 cache for {pid}")
+            self.assertTrue((REPO_ROOT / "pgs_cache" / f"{pid}_hmPOS_GRCh38.txt.gz").exists(), f"Missing GRCh38 cache for {pid}")
+            if m.get("ocean_trait"):
+                self.assertEqual(m["polarity"], "neutral")
+                ocean_traits.add(m["ocean_trait"])
+        self.assertEqual(ocean_traits, {"O", "C", "E", "A", "N"})
 
         for req_ref in (
             "clinvar_path_grch37.tsv.gz",

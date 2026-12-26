@@ -326,7 +326,7 @@
       "author": "Monti R (2024)",
       "polarity": "risk",
       "invert_sign": false,
-      "group": "Neuroloogia ja uni",
+      "group": "Neuroloogia ja neurodegeneratsioon",
       "region_split": {
         "name": "APOE regioon (chr19)",
         "chrom": "19",
@@ -344,8 +344,72 @@
       "author": "Cao Z (2024)",
       "polarity": "risk",
       "invert_sign": false,
-      "group": "Neuroloogia ja uni",
+      "group": "Neuroloogia ja neurodegeneratsioon",
       "note_et": "90 SNP-i Parkinsoni tõve riskimudel."
+    },
+    {
+      "pgs_id": "PGS001827",
+      "key": "dementia",
+      "label_et": "Dementsus (kõik vormid)",
+      "author": "Privé F (2022)",
+      "polarity": "risk",
+      "invert_sign": false,
+      "group": "Neuroloogia ja neurodegeneratsioon",
+      "region_split": {
+        "name": "APOE regioon (chr19)",
+        "chrom": "19",
+        "start": 44500000,
+        "end": 46500000,
+        "start38": 44000000,
+        "end38": 46000000
+      },
+      "note_et": "33 SNP-i dementsuse riskimudel (AJHG 2022); APOE regioon moodustab >99% kaalude dispersioonist — hinda mitte-APOE osa eraldi."
+    },
+    {
+      "pgs_id": "PGS001831",
+      "key": "multiple_sclerosis",
+      "label_et": "Sclerosis multiplex (hulgiskleroos)",
+      "author": "Privé F (2022)",
+      "polarity": "risk",
+      "invert_sign": false,
+      "group": "Neuroloogia ja neurodegeneratsioon",
+      "region_split": {
+        "name": "MHC (HLA-DRB1*15:01 ala)",
+        "chrom": "6",
+        "start": 25000000,
+        "end": 34000000,
+        "start38": 25000000,
+        "end38": 34000000
+      },
+      "note_et": "491 SNP-i hulgiskleroosi riskimudel (AJHG 2022); MHC-regioonis on tugev aheldus (89,7% w²), hinda mitte-MHC osa eraldi."
+    },
+    {
+      "pgs_id": "ALS_GWAS15",
+      "key": "als",
+      "label_et": "Amüotroofne lateraalskleroos (ALS · 15-SNP GWAS)",
+      "author": "van Rheenen W (2021)",
+      "polarity": "risk",
+      "invert_sign": false,
+      "group": "Neuroloogia ja neurodegeneratsioon",
+      "note_et": "15 üle-genoomset Euroopa ALS riskilookust (Nat Genet 2021, GCST90027164: sh SOD1 D90A, UNC13A, KIF5A, CFAP410, C9orf72 haplotüüp). NB! SNP-kiip/VCF ei mõõda C9orf72 GGGGCC kordusekspansiooni pikkust."
+    },
+    {
+      "pgs_id": "LBD_GWAS5",
+      "key": "lewy_body_dementia",
+      "label_et": "Lewy kehakeste dementsus (LBD · 5-SNP GWAS)",
+      "author": "Chia R (2021)",
+      "polarity": "risk",
+      "invert_sign": false,
+      "group": "Neuroloogia ja neurodegeneratsioon",
+      "region_split": {
+        "name": "APOE regioon (chr19)",
+        "chrom": "19",
+        "start": 44500000,
+        "end": 46500000,
+        "start38": 44000000,
+        "end38": 46000000
+      },
+      "note_et": "5 üle-genoomset LBD riskilookust (Nat Genet 2021, GCST90001390: APOE, GBA1 E326K, SNCA, BIN1, TMEM175); hinda mitte-APOE osa eraldi."
     },
     {
       "pgs_id": "PGS003859",
@@ -354,7 +418,7 @@
       "author": "Gibson MJ",
       "polarity": "risk",
       "invert_sign": false,
-      "group": "Neuroloogia ja uni",
+      "group": "Neuroloogia ja neurodegeneratsioon",
       "note_et": "129 sõltumatut unetuse tippgeeni."
     },
     {
@@ -364,7 +428,7 @@
       "author": "Maukonen M (2020)",
       "polarity": "neutral",
       "invert_sign": true,
-      "group": "Neuroloogia ja uni",
+      "group": "Neuroloogia ja neurodegeneratsioon",
       "note_et": "Soome kronotüübi mudel (kõrgem protsentiil = hommikususe suunas)."
     },
     {
@@ -458,6 +522,61 @@
       "sex_specific": "XX",
       "group": "Naiste tervis ja günekoloogia",
       "note_et": "159 SNP-i menopausi ea mudel (kõrgem protsentiil = geneetiliselt hilisem, madalam = varasem menopaus)."
+    },
+    {
+      "pgs_id": "OCEAN_O_GWAS",
+      "key": "ocean_openness",
+      "ocean_trait": "O",
+      "label_et": "Avatus kogemustele (O)",
+      "author": "Gupta P (2024)",
+      "polarity": "neutral",
+      "invert_sign": false,
+      "group": "Isiksusejooned (Big Five / OCEAN)",
+      "note_et": "7 üle-genoomset avatuse GWAS tipplookust (Nat Hum Behav 2024, PMC11576509, N=237k; h²_SNP≈5%, PGS R²≈2% — väike statistiline nihe, mitte diagnoos)."
+    },
+    {
+      "pgs_id": "OCEAN_C_GWAS",
+      "key": "ocean_conscientiousness",
+      "ocean_trait": "C",
+      "label_et": "Kohusetundlikkus (C)",
+      "author": "Gupta P (2024)",
+      "polarity": "neutral",
+      "invert_sign": false,
+      "group": "Isiksusejooned (Big Five / OCEAN)",
+      "note_et": "9 sõltumatut kohusetundlikkuse lookust (3 GWS + 6 PolyFun PIP>0,80; Nat Hum Behav 2024, N=252k; h²_SNP≈5%, PGS R²≈1% — tagasihoidlik statistiline suundumus)."
+    },
+    {
+      "pgs_id": "OCEAN_E_GWAS",
+      "key": "ocean_extraversion",
+      "ocean_trait": "E",
+      "label_et": "Ekstravertsus (E)",
+      "author": "Gupta P (2024) / Lo MT (2017)",
+      "polarity": "neutral",
+      "invert_sign": false,
+      "group": "Isiksusejooned (Big Five / OCEAN)",
+      "note_et": "16 sõltumatut ekstravertsuse GWAS lookust (Nat Hum Behav 2024 + Nat Genet 2017, N≈299k; h²_SNP≈5–7%, PGS R²≈2%; kõrgem protsentiil = seltskondlikuma/ekstravertsema suunas)."
+    },
+    {
+      "pgs_id": "OCEAN_A_GWAS",
+      "key": "ocean_agreeableness",
+      "ocean_trait": "A",
+      "label_et": "Sõbralikkus ja koostöövalmidus (A)",
+      "author": "Gupta P (2024)",
+      "polarity": "neutral",
+      "invert_sign": false,
+      "group": "Isiksusejooned (Big Five / OCEAN)",
+      "note_et": "6 sõltumatut sõbralikkuse lookust (3 GWS + 3 PolyFun PIP>0,80; Nat Hum Behav 2024, N=235k; h²_SNP≈4%, PGS R²≈3% — väike statistiline nihe, mitte diagnoos)."
+    },
+    {
+      "pgs_id": "PGS002561",
+      "key": "ocean_neuroticism",
+      "ocean_trait": "N",
+      "label_et": "Neurootilisus / emotsionaalne tundlikkus (N)",
+      "author": "Weissbrod O (2022)",
+      "polarity": "neutral",
+      "invert_sign": false,
+      "group": "Isiksusejooned (Big Five / OCEAN)",
+      "note_et": "469 variandi PGS Catalog neurootilisuse mudel (Nat Genet 2022, UKB EUR N=274k; h²_SNP≈7–11% — kõrgem protsentiil viitab keskmisest veidi tundlikumale stressireaktsioonile, mitte diagnoosile)."
     }
   ]
 }

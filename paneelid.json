@@ -5,17 +5,19 @@
     "GRCh38"
   ],
   "focus_population": "Põhja- ja Ida-Euroopa / soome-ugri (gnomAD EST, FIN, NFE)",
-  "total_unique_markers": 636,
-  "pos38_resolved_count": 634,
-  "clinical_interp_count": 74,
+  "total_unique_markers": 700,
+  "pos38_resolved_count": 698,
+  "clinical_interp_count": 101,
   "topics": {
     "ainevahetus_ja_toitumine": 73,
     "endokrinoloogia_ja_hormoonid": 17,
     "farmakogeneetika": 21,
     "immuunsus_ja_poletik": 120,
+    "isiksusejooned_ocean": 30,
     "naiste_reproduktiivtervis": 43,
     "narvisusteem_ja_uni": 84,
     "neerud_ja_uroloogia": 9,
+    "neurodegeneratsioon": 34,
     "onkoloogia_ja_vahiennetus": 13,
     "parilikud_kandlusvariandid": 25,
     "paritolu_ja_evolutsioon": 37,
@@ -178,7 +180,8 @@
       "topic": "ainevahetus_ja_toitumine",
       "topics": [
         "ainevahetus_ja_toitumine",
-        "narvisusteem_ja_uni"
+        "narvisusteem_ja_uni",
+        "neurodegeneratsioon"
       ],
       "af_nfe": 0.08208,
       "af_fin": 0.041446,
@@ -205,7 +208,8 @@
       "topic": "ainevahetus_ja_toitumine",
       "topics": [
         "ainevahetus_ja_toitumine",
-        "narvisusteem_ja_uni"
+        "narvisusteem_ja_uni",
+        "neurodegeneratsioon"
       ],
       "af_nfe": 0.1418,
       "af_fin": 0.191864,
@@ -1626,7 +1630,8 @@
       "desc": "BclI cortisol sensitivity",
       "topic": "endokrinoloogia_ja_hormoonid",
       "topics": [
-        "endokrinoloogia_ja_hormoonid"
+        "endokrinoloogia_ja_hormoonid",
+        "isiksusejooned_ocean"
       ],
       "af_nfe": 0.374187,
       "af_fin": 0.408069,
@@ -2567,7 +2572,8 @@
       "topic": "immuunsus_ja_poletik",
       "topics": [
         "immuunsus_ja_poletik",
-        "farmakogeneetika"
+        "farmakogeneetika",
+        "isiksusejooned_ocean"
       ],
       "af_nfe": 0.13045,
       "af_fin": 0.19758,
@@ -2935,7 +2941,8 @@
       "topic": "immuunsus_ja_poletik",
       "topics": [
         "immuunsus_ja_poletik",
-        "narvisusteem_ja_uni"
+        "narvisusteem_ja_uni",
+        "isiksusejooned_ocean"
       ],
       "af_nfe": 0.52207,
       "af_fin": 0.55133,
@@ -2978,7 +2985,8 @@
       "desc": "OXTR (oksütotsiiniretseptor)",
       "topic": "immuunsus_ja_poletik",
       "topics": [
-        "immuunsus_ja_poletik"
+        "immuunsus_ja_poletik",
+        "isiksusejooned_ocean"
       ],
       "af_nfe": 0.66697,
       "af_fin": 0.55703,
@@ -3056,7 +3064,8 @@
       "topic": "immuunsus_ja_poletik",
       "topics": [
         "immuunsus_ja_poletik",
-        "narvisusteem_ja_uni"
+        "narvisusteem_ja_uni",
+        "isiksusejooned_ocean"
       ],
       "af_nfe": 0.17999,
       "af_fin": 0.16523,
@@ -3529,7 +3538,8 @@
       "desc": "HLA-DRB1*15:01 tag (MS / SLE, r2~0.97)",
       "topic": "immuunsus_ja_poletik",
       "topics": [
-        "immuunsus_ja_poletik"
+        "immuunsus_ja_poletik",
+        "neurodegeneratsioon"
       ],
       "af_nfe": 0.86076,
       "af_fin": 0.86421,
@@ -3735,7 +3745,8 @@
       "desc": "HLA-DRB1*15:01 tag 2",
       "topic": "immuunsus_ja_poletik",
       "topics": [
-        "immuunsus_ja_poletik"
+        "immuunsus_ja_poletik",
+        "neurodegeneratsioon"
       ],
       "af_nfe": null,
       "af_fin": null,
@@ -4398,7 +4409,8 @@
       "desc": "AD",
       "topic": "narvisusteem_ja_uni",
       "topics": [
-        "narvisusteem_ja_uni"
+        "narvisusteem_ja_uni",
+        "neurodegeneratsioon"
       ],
       "af_nfe": 0.084091,
       "af_fin": 0.038905,
@@ -4432,7 +4444,8 @@
       "desc": "Adenosine A2A receptor (caffeine-induced anxiety & sleep sensitivity)",
       "topic": "narvisusteem_ja_uni",
       "topics": [
-        "narvisusteem_ja_uni"
+        "narvisusteem_ja_uni",
+        "isiksusejooned_ocean"
       ],
       "af_nfe": 0.608588,
       "af_fin": 0.576457,
@@ -4466,7 +4479,8 @@
       "desc": "Taq1A Glu713Lys (D2 receptor density, reward learning, novelty)",
       "topic": "narvisusteem_ja_uni",
       "topics": [
-        "narvisusteem_ja_uni"
+        "narvisusteem_ja_uni",
+        "isiksusejooned_ocean"
       ],
       "af_nfe": 0.201234,
       "af_fin": 0.211118,
@@ -4509,7 +4523,8 @@
       "desc": "AD",
       "topic": "narvisusteem_ja_uni",
       "topics": [
-        "narvisusteem_ja_uni"
+        "narvisusteem_ja_uni",
+        "neurodegeneratsioon"
       ],
       "af_nfe": 0.290943,
       "af_fin": 0.227954,
@@ -4526,7 +4541,8 @@
       "desc": "L-type calcium channel (classic bipolar/MDD/emotion processing locus)",
       "topic": "narvisusteem_ja_uni",
       "topics": [
-        "narvisusteem_ja_uni"
+        "narvisusteem_ja_uni",
+        "isiksusejooned_ocean"
       ],
       "af_nfe": 0.346704,
       "af_fin": 0.345711,
@@ -4543,7 +4559,8 @@
       "desc": "Top GWAS locus for risk-taking, externalizing, processing speed & BMI",
       "topic": "narvisusteem_ja_uni",
       "topics": [
-        "narvisusteem_ja_uni"
+        "narvisusteem_ja_uni",
+        "isiksusejooned_ocean"
       ],
       "af_nfe": 0.647373,
       "af_fin": 0.730278,
@@ -4577,7 +4594,8 @@
       "desc": "AD",
       "topic": "narvisusteem_ja_uni",
       "topics": [
-        "narvisusteem_ja_uni"
+        "narvisusteem_ja_uni",
+        "neurodegeneratsioon"
       ],
       "af_nfe": 0.608518,
       "af_fin": 0.592166,
@@ -4594,7 +4612,8 @@
       "desc": "CB1 cannabinoid receptor (mood, appetite, cannabis sensitivity)",
       "topic": "narvisusteem_ja_uni",
       "topics": [
-        "narvisusteem_ja_uni"
+        "narvisusteem_ja_uni",
+        "isiksusejooned_ocean"
       ],
       "af_nfe": 0.273035,
       "af_fin": 0.311348,
@@ -4611,7 +4630,8 @@
       "desc": "AD",
       "topic": "narvisusteem_ja_uni",
       "topics": [
-        "narvisusteem_ja_uni"
+        "narvisusteem_ja_uni",
+        "neurodegeneratsioon"
       ],
       "af_nfe": 0.803451,
       "af_fin": 0.811169,
@@ -4628,7 +4648,8 @@
       "desc": "CRH receptor 1 (cortisol / early-stress buffering)",
       "topic": "narvisusteem_ja_uni",
       "topics": [
-        "narvisusteem_ja_uni"
+        "narvisusteem_ja_uni",
+        "isiksusejooned_ocean"
       ],
       "af_nfe": 0.465717,
       "af_fin": 0.614631,
@@ -4713,7 +4734,8 @@
       "desc": "D2S/D2L splicing variant (PFC/striatal gating)",
       "topic": "narvisusteem_ja_uni",
       "topics": [
-        "narvisusteem_ja_uni"
+        "narvisusteem_ja_uni",
+        "isiksusejooned_ocean"
       ],
       "af_nfe": 0.169115,
       "af_fin": null,
@@ -4730,7 +4752,8 @@
       "desc": "C957T (striatal D2 binding, working memory & reversal learning)",
       "topic": "narvisusteem_ja_uni",
       "topics": [
-        "narvisusteem_ja_uni"
+        "narvisusteem_ja_uni",
+        "isiksusejooned_ocean"
       ],
       "af_nfe": 0.533572,
       "af_fin": 0.458237,
@@ -4747,7 +4770,8 @@
       "desc": "Ser9Gly (D3 dopamine receptor affinity)",
       "topic": "narvisusteem_ja_uni",
       "topics": [
-        "narvisusteem_ja_uni"
+        "narvisusteem_ja_uni",
+        "isiksusejooned_ocean"
       ],
       "af_nfe": 0.68079,
       "af_fin": 0.668876,
@@ -4764,7 +4788,8 @@
       "desc": "-521C/T prefrontal D4 receptor promoter",
       "topic": "narvisusteem_ja_uni",
       "topics": [
-        "narvisusteem_ja_uni"
+        "narvisusteem_ja_uni",
+        "isiksusejooned_ocean"
       ],
       "af_nfe": 0.444051,
       "af_fin": null,
@@ -4798,7 +4823,8 @@
       "desc": "Pro129Thr (anandamide / 'bliss molecule' breakdown -> lower anxiety / fear extinction)",
       "topic": "narvisusteem_ja_uni",
       "topics": [
-        "narvisusteem_ja_uni"
+        "narvisusteem_ja_uni",
+        "isiksusejooned_ocean"
       ],
       "af_nfe": 0.233857,
       "af_fin": 0.28143,
@@ -4815,7 +4841,8 @@
       "desc": "Cortisol receptor co-chaperone (HPA-axis / stress & PTSD sensitivity)",
       "topic": "narvisusteem_ja_uni",
       "topics": [
-        "narvisusteem_ja_uni"
+        "narvisusteem_ja_uni",
+        "isiksusejooned_ocean"
       ],
       "af_nfe": 0.7122,
       "af_fin": 0.790155,
@@ -4832,7 +4859,8 @@
       "desc": "GABA-A receptor subunit (alcohol subjective response & impulsivity)",
       "topic": "narvisusteem_ja_uni",
       "topics": [
-        "narvisusteem_ja_uni"
+        "narvisusteem_ja_uni",
+        "isiksusejooned_ocean"
       ],
       "af_nfe": 0.438288,
       "af_fin": 0.408122,
@@ -4866,7 +4894,8 @@
       "desc": "C-1019G (5-HT1A autoreceptor, anxiety & stress response)",
       "topic": "narvisusteem_ja_uni",
       "topics": [
-        "narvisusteem_ja_uni"
+        "narvisusteem_ja_uni",
+        "isiksusejooned_ocean"
       ],
       "af_nfe": 0.494024,
       "af_fin": 0.437212,
@@ -4883,7 +4912,8 @@
       "desc": "Serotonin 1B receptor / impulsivity",
       "topic": "narvisusteem_ja_uni",
       "topics": [
-        "narvisusteem_ja_uni"
+        "narvisusteem_ja_uni",
+        "isiksusejooned_ocean"
       ],
       "af_nfe": 0.266415,
       "af_fin": null,
@@ -4900,7 +4930,8 @@
       "desc": "T102C (5-HT2A receptor expression; mood, SSRI, openness)",
       "topic": "narvisusteem_ja_uni",
       "topics": [
-        "narvisusteem_ja_uni"
+        "narvisusteem_ja_uni",
+        "isiksusejooned_ocean"
       ],
       "af_nfe": 0.390694,
       "af_fin": 0.324597,
@@ -4917,7 +4948,8 @@
       "desc": "His452Tyr (5-HT2A signaling & episodic memory recall)",
       "topic": "narvisusteem_ja_uni",
       "topics": [
-        "narvisusteem_ja_uni"
+        "narvisusteem_ja_uni",
+        "isiksusejooned_ocean"
       ],
       "af_nfe": 0.082814,
       "af_fin": 0.047262,
@@ -4934,7 +4966,8 @@
       "desc": "Q20* (Finnish/Estonian-enriched impulsivity stop-codon, Nature 2010)",
       "topic": "narvisusteem_ja_uni",
       "topics": [
-        "narvisusteem_ja_uni"
+        "narvisusteem_ja_uni",
+        "isiksusejooned_ocean"
       ],
       "af_nfe": 0.000648,
       "af_fin": 0.017261,
@@ -4951,7 +4984,8 @@
       "desc": "KL-VS Cys370Ser",
       "topic": "narvisusteem_ja_uni",
       "topics": [
-        "narvisusteem_ja_uni"
+        "narvisusteem_ja_uni",
+        "neurodegeneratsioon"
       ],
       "af_nfe": 0.156786,
       "af_fin": 0.194623,
@@ -5036,7 +5070,8 @@
       "desc": "LRRK2 G2019S — päriliku Parkinsoni tõve tuntuim geenivariant",
       "topic": "narvisusteem_ja_uni",
       "topics": [
-        "narvisusteem_ja_uni"
+        "narvisusteem_ja_uni",
+        "neurodegeneratsioon"
       ],
       "af_nfe": 0.000259,
       "af_fin": 0.0,
@@ -5063,7 +5098,8 @@
       "topic": "narvisusteem_ja_uni",
       "topics": [
         "narvisusteem_ja_uni",
-        "parilikud_kandlusvariandid"
+        "parilikud_kandlusvariandid",
+        "isiksusejooned_ocean"
       ],
       "af_nfe": 0.704137,
       "af_fin": 0.624905,
@@ -5080,7 +5116,8 @@
       "desc": "chrX proxy for MAOA uVNTR (3R low-activity vs 4R high-activity in EUR)",
       "topic": "narvisusteem_ja_uni",
       "topics": [
-        "narvisusteem_ja_uni"
+        "narvisusteem_ja_uni",
+        "isiksusejooned_ocean"
       ],
       "af_nfe": 0.668268,
       "af_fin": 0.565699,
@@ -5097,7 +5134,8 @@
       "desc": "AD",
       "topic": "narvisusteem_ja_uni",
       "topics": [
-        "narvisusteem_ja_uni"
+        "narvisusteem_ja_uni",
+        "neurodegeneratsioon"
       ],
       "af_nfe": 0.427289,
       "af_fin": 0.595046,
@@ -5131,7 +5169,8 @@
       "desc": "Asn107Ile (neuropeptide S receptor: arousal, panic sensitivity, sleep)",
       "topic": "narvisusteem_ja_uni",
       "topics": [
-        "narvisusteem_ja_uni"
+        "narvisusteem_ja_uni",
+        "isiksusejooned_ocean"
       ],
       "af_nfe": 0.463817,
       "af_fin": 0.474669,
@@ -5420,7 +5459,8 @@
       "desc": "AD",
       "topic": "narvisusteem_ja_uni",
       "topics": [
-        "narvisusteem_ja_uni"
+        "narvisusteem_ja_uni",
+        "neurodegeneratsioon"
       ],
       "af_nfe": 0.645752,
       "af_fin": 0.645413,
@@ -5522,7 +5562,8 @@
       "desc": "Dopamine transporter (methylphenidate target)",
       "topic": "narvisusteem_ja_uni",
       "topics": [
-        "narvisusteem_ja_uni"
+        "narvisusteem_ja_uni",
+        "isiksusejooned_ocean"
       ],
       "af_nfe": 0.191923,
       "af_fin": null,
@@ -5539,7 +5580,8 @@
       "desc": "Companion DAT1 intron variant",
       "topic": "narvisusteem_ja_uni",
       "topics": [
-        "narvisusteem_ja_uni"
+        "narvisusteem_ja_uni",
+        "isiksusejooned_ocean"
       ],
       "af_nfe": 0.464662,
       "af_fin": null,
@@ -5573,7 +5615,8 @@
       "desc": "SNCA (alfa-sünukleiin) — Parkinsoni tõve peamine polügeenne lookus",
       "topic": "narvisusteem_ja_uni",
       "topics": [
-        "narvisusteem_ja_uni"
+        "narvisusteem_ja_uni",
+        "neurodegeneratsioon"
       ],
       "af_nfe": 0.63546,
       "af_fin": 0.637811,
@@ -5607,7 +5650,8 @@
       "desc": "AD",
       "topic": "narvisusteem_ja_uni",
       "topics": [
-        "narvisusteem_ja_uni"
+        "narvisusteem_ja_uni",
+        "neurodegeneratsioon"
       ],
       "af_nfe": 0.038926,
       "af_fin": 0.027634,
@@ -5658,7 +5702,8 @@
       "desc": "AD/longevity",
       "topic": "narvisusteem_ja_uni",
       "topics": [
-        "narvisusteem_ja_uni"
+        "narvisusteem_ja_uni",
+        "neurodegeneratsioon"
       ],
       "af_nfe": 0.149298,
       "af_fin": 0.181452,
@@ -5675,7 +5720,8 @@
       "desc": "G-703T (brain serotonin synthesis, amygdala emotional reactivity)",
       "topic": "narvisusteem_ja_uni",
       "topics": [
-        "narvisusteem_ja_uni"
+        "narvisusteem_ja_uni",
+        "isiksusejooned_ocean"
       ],
       "af_nfe": 0.214685,
       "af_fin": 0.19038,
@@ -5692,7 +5738,8 @@
       "desc": "R62H",
       "topic": "narvisusteem_ja_uni",
       "topics": [
-        "narvisusteem_ja_uni"
+        "narvisusteem_ja_uni",
+        "neurodegeneratsioon"
       ],
       "af_nfe": 0.013675,
       "af_fin": 0.005178,
@@ -5709,7 +5756,8 @@
       "desc": "R47H",
       "topic": "narvisusteem_ja_uni",
       "topics": [
-        "narvisusteem_ja_uni"
+        "narvisusteem_ja_uni",
+        "neurodegeneratsioon"
       ],
       "af_nfe": 0.002074,
       "af_fin": 0.000288,
@@ -6423,7 +6471,8 @@
       "desc": "L444P",
       "topic": "parilikud_kandlusvariandid",
       "topics": [
-        "parilikud_kandlusvariandid"
+        "parilikud_kandlusvariandid",
+        "neurodegeneratsioon"
       ],
       "af_nfe": 0.000585,
       "af_fin": 0.001155,
@@ -6440,7 +6489,8 @@
       "desc": "N370S",
       "topic": "parilikud_kandlusvariandid",
       "topics": [
-        "parilikud_kandlusvariandid"
+        "parilikud_kandlusvariandid",
+        "neurodegeneratsioon"
       ],
       "af_nfe": 0.001819,
       "af_fin": 0.002017,
@@ -6491,7 +6541,8 @@
       "desc": "activity proxy",
       "topic": "parilikud_kandlusvariandid",
       "topics": [
-        "parilikud_kandlusvariandid"
+        "parilikud_kandlusvariandid",
+        "isiksusejooned_ocean"
       ],
       "af_nfe": 0.703211,
       "af_fin": 0.625951,
@@ -6954,7 +7005,8 @@
       "topic": "paritolu_ja_evolutsioon",
       "topics": [
         "paritolu_ja_evolutsioon",
-        "narvisusteem_ja_uni"
+        "narvisusteem_ja_uni",
+        "neurodegeneratsioon"
       ],
       "af_nfe": 0.155593,
       "af_fin": 0.19171,
@@ -8390,7 +8442,8 @@
       "topic": "suda_ja_veresoonkond",
       "topics": [
         "suda_ja_veresoonkond",
-        "narvisusteem_ja_uni"
+        "narvisusteem_ja_uni",
+        "isiksusejooned_ocean"
       ],
       "af_nfe": 0.754237,
       "af_fin": null,
@@ -8659,7 +8712,8 @@
       "topic": "suda_ja_veresoonkond",
       "topics": [
         "suda_ja_veresoonkond",
-        "narvisusteem_ja_uni"
+        "narvisusteem_ja_uni",
+        "isiksusejooned_ocean"
       ],
       "af_nfe": 0.791417,
       "af_fin": null,
@@ -11617,6 +11671,1341 @@
         "het_et": "C/T — Eesti/Soome CHEK2 PMOS-i riskivariandi kandja (Tyrmi & Laisk 2022; ka rinnavähi sõeluuringu tähelepanu)",
         "ref_et": "C/C — Põhja-Euroopa CHEK2 PMOS-i variant puudub"
       }
+    },
+    {
+      "rsid": "rs6733839",
+      "chrom": "2",
+      "pos37": 127892810,
+      "pos38": 127135234,
+      "ref": "C",
+      "alt": "T",
+      "gene": "BIN1",
+      "desc": "BIN1 (Bridging Integrator 1) — #2 common Alzheimer's & Lewy body dementia risk locus after APOE (T = risk allele, tau pathology & endocytosis; OR ~1.18–1.20)",
+      "topic": "neurodegeneratsioon",
+      "topics": [
+        "neurodegeneratsioon"
+      ],
+      "af_nfe": 0.392054,
+      "af_fin": 0.382336,
+      "af_est": 0.393435,
+      "clin_interp": {
+        "ea": "T",
+        "polarity": "risk",
+        "priority": 2,
+        "label_et": "BIN1 (Alzheimeri ja Lewy kehakeste dementsuse riskilookus)",
+        "hom_et": "Kaks BIN1 riskialleeli (T/T) — mõõdukalt tõstetud polügeenne eelsoodumus Alzheimeri/LBD suunas (tugevaim mitte-APOE üldlookus)",
+        "het_et": "Üks BIN1 riskialleel (C/T) — kerge polügeenne riskilisand (levinud ~48% eurooplastest)",
+        "ref_et": "BIN1 riskialleel puudub (C/C) — soodne mitte-APOE taust"
+      }
+    },
+    {
+      "rsid": "rs3865444",
+      "chrom": "19",
+      "pos37": 51727962,
+      "pos38": 51224706,
+      "ref": "C",
+      "alt": "A",
+      "gene": "CD33",
+      "desc": "CD33 microglial sialic acid receptor — A allele lowers CD33 exon 2, enhancing microglial amyloid-beta clearance & lowering Alzheimer's risk",
+      "topic": "neurodegeneratsioon",
+      "topics": [
+        "neurodegeneratsioon"
+      ],
+      "af_nfe": 0.321169,
+      "af_fin": 0.358213,
+      "af_est": 0.342427,
+      "clin_interp": {
+        "ea": "A",
+        "polarity": "good",
+        "priority": 2,
+        "label_et": "CD33 (mikrogliia amüloidi puhastus / Alzheimeri kaitse)",
+        "hom_et": "Kaks kaitsvat CD33 alleeli (A/A) — tõhusam mikrogliia amüloidi lagundamine, madalam Alzheimeri risk",
+        "het_et": "Üks kaitsev CD33 alleel (C/A) — mõõdukalt soodne mikrogliia kaitsefaktor",
+        "ref_et": "CD33 kaitsealleel puudub (C/C) — tavaline/baasrisk (levinud ~43% eestlastest)"
+      }
+    },
+    {
+      "rsid": "rs983392",
+      "chrom": "11",
+      "pos37": 59923508,
+      "pos38": 60156035,
+      "ref": "A",
+      "alt": "G",
+      "gene": "MS4A6A",
+      "desc": "MS4A6A microglial / soluble TREM2 modulator — G allele is protective against late-onset Alzheimer's disease",
+      "topic": "neurodegeneratsioon",
+      "topics": [
+        "neurodegeneratsioon"
+      ],
+      "af_nfe": 0.399025,
+      "af_fin": 0.30426,
+      "af_est": 0.365326
+    },
+    {
+      "rsid": "rs11771145",
+      "chrom": "7",
+      "pos37": 143110762,
+      "pos38": 143413669,
+      "ref": "G",
+      "alt": "A",
+      "gene": "EPHA1",
+      "desc": "EPHA1 ephrin receptor / synapse & neuroinflammation locus — A allele confers modest protection against Alzheimer's disease",
+      "topic": "neurodegeneratsioon",
+      "topics": [
+        "neurodegeneratsioon"
+      ],
+      "af_nfe": 0.360577,
+      "af_fin": 0.370958,
+      "af_est": 0.399825
+    },
+    {
+      "rsid": "rs7274581",
+      "chrom": "20",
+      "pos37": 55018260,
+      "pos38": 56443204,
+      "ref": "T",
+      "alt": "C",
+      "gene": "CASS4",
+      "desc": "CASS4 cytoskeletal & APP/tau metabolism locus — minor C allele is protective against late-onset Alzheimer's disease",
+      "topic": "neurodegeneratsioon",
+      "topics": [
+        "neurodegeneratsioon"
+      ],
+      "af_nfe": 0.087856,
+      "af_fin": 0.026801,
+      "af_est": 0.083993
+    },
+    {
+      "rsid": "rs1057233",
+      "chrom": "11",
+      "pos37": 47376448,
+      "pos38": 47354897,
+      "ref": "G",
+      "alt": "A",
+      "gene": "SPI1",
+      "desc": "SPI1 (PU.1 master microglial transcription factor) — minor G allele lowers PU.1 expression and delays Alzheimer's onset (Huang et al. 2017 Nat Neurosci)",
+      "topic": "neurodegeneratsioon",
+      "topics": [
+        "neurodegeneratsioon"
+      ],
+      "af_nfe": 0.662176,
+      "af_fin": 0.680771,
+      "af_est": 0.631429
+    },
+    {
+      "rsid": "rs145999145",
+      "chrom": "19",
+      "pos37": 40877595,
+      "pos38": 40371688,
+      "ref": "G",
+      "alt": "A",
+      "gene": "PLD3",
+      "desc": "PLD3 Val232Met rare lysosomal exonuclease missense variant (A = Met232; reported AD modifier with modest/debated effect size; EST ~0.9%, NFE ~0.7%)",
+      "topic": "neurodegeneratsioon",
+      "topics": [
+        "neurodegeneratsioon"
+      ],
+      "af_nfe": 0.007006,
+      "af_fin": 0.004315,
+      "af_est": 0.008952
+    },
+    {
+      "rsid": "rs769449",
+      "chrom": "19",
+      "pos37": 45410002,
+      "pos38": 44906745,
+      "ref": "G",
+      "alt": "A",
+      "gene": "APOE (intron 1)",
+      "desc": "APOE intron 1 lead GWAS variant for Lewy body dementia (Chia 2021 OR=2.32) & longevity; A allele is in strong LD with APOE ε4 (rs429358-C)",
+      "topic": "neurodegeneratsioon",
+      "topics": [
+        "neurodegeneratsioon"
+      ],
+      "af_nfe": 0.113335,
+      "af_fin": 0.167723,
+      "af_est": 0.094352
+    },
+    {
+      "rsid": "rs2230288",
+      "chrom": "1",
+      "pos37": 155206167,
+      "pos38": 155236376,
+      "ref": "C",
+      "alt": "T",
+      "gene": "GBA1 E326K",
+      "desc": "GBA1 p.Glu326Lys (E326K) coding lysosomal risk modifier — does NOT cause Gaucher disease, but raises Parkinson's (~1.7–2×) & LBD (~2×) risk (FIN 4.0%, EST 1.3%)",
+      "topic": "neurodegeneratsioon",
+      "topics": [
+        "neurodegeneratsioon"
+      ],
+      "af_nfe": 0.014138,
+      "af_fin": 0.039989,
+      "af_est": 0.013313,
+      "clin_interp": {
+        "ea": "T",
+        "polarity": "risk",
+        "priority": 2,
+        "label_et": "GBA1 E326K (Parkinsoni ja Lewy kehakeste dementsuse riskivariant)",
+        "hom_et": "GBA1 E326K homosügoot (T/T) — kõrgem Parkinsoni ja Lewy kehakeste dementsuse eelsoodumus (ei põhjusta Gaucher' tõbe)",
+        "het_et": "GBA1 E326K kandja (C/T) — mõõdukalt tõstetud (~1,7–2×) Parkinsoni/LBD risk (ei põhjusta Gaucher' tõbe; Soomes ~4%, Eestis ~1,3%)",
+        "ref_et": "GBA1 E326K riskivariant puudub (C/C)"
+      }
+    },
+    {
+      "rsid": "rs75548401",
+      "chrom": "1",
+      "pos37": 155206037,
+      "pos38": 155236246,
+      "ref": "G",
+      "alt": "A",
+      "gene": "GBA1 T369M",
+      "desc": "GBA1 p.Thr369Met (T369M) coding lysosomal PD risk modifier — does NOT cause Gaucher disease, modestly raises Parkinson's risk (OR ~1.5; EST 1.6%, NFE 1.2%)",
+      "topic": "neurodegeneratsioon",
+      "topics": [
+        "neurodegeneratsioon"
+      ],
+      "af_nfe": 0.011543,
+      "af_fin": 0.009499,
+      "af_est": 0.016368
+    },
+    {
+      "rsid": "rs356182",
+      "chrom": "4",
+      "pos37": 90626111,
+      "pos38": 89704960,
+      "ref": "G",
+      "alt": "A",
+      "gene": "SNCA",
+      "desc": "SNCA (alpha-synuclein) — strongest common genome-wide Parkinson's disease locus (Nalls 2019; G = risk allele OR ~1.33, A = protective)",
+      "topic": "neurodegeneratsioon",
+      "topics": [
+        "neurodegeneratsioon"
+      ],
+      "af_nfe": 0.650522,
+      "af_fin": 0.651498,
+      "af_est": 0.624067
+    },
+    {
+      "rsid": "rs7680557",
+      "chrom": "4",
+      "pos37": 90763360,
+      "pos38": 89842209,
+      "ref": "C",
+      "alt": "A",
+      "gene": "SNCA-AS1",
+      "desc": "SNCA-AS1 5' alpha-synuclein region — top SNCA lead locus in Lewy body dementia GWAS (Chia 2021; C = protective OR=0.76, A = risk)",
+      "topic": "neurodegeneratsioon",
+      "topics": [
+        "neurodegeneratsioon"
+      ],
+      "af_nfe": 0.504941,
+      "af_fin": 0.573445,
+      "af_est": 0.514448
+    },
+    {
+      "rsid": "rs34311866",
+      "chrom": "4",
+      "pos37": 951947,
+      "pos38": 958159,
+      "ref": "T",
+      "alt": "C",
+      "gene": "TMEM175 M393T",
+      "desc": "TMEM175 p.Met393Thr (M393T) lysosomal K+ channel missense variant — C (Thr393) impairs lysosomal pH & alpha-synuclein clearance, raising PD risk (OR ~1.20–1.26)",
+      "topic": "neurodegeneratsioon",
+      "topics": [
+        "neurodegeneratsioon"
+      ],
+      "af_nfe": 0.189702,
+      "af_fin": 0.21445,
+      "af_est": 0.197063,
+      "clin_interp": {
+        "ea": "C",
+        "polarity": "risk",
+        "priority": 2,
+        "label_et": "TMEM175 M393T (lüsosoomne K+ kanal / Parkinsoni risk)",
+        "hom_et": "TMEM175 M393T homosügoot (C/C) — vähenenud lüsosoomse K+ kanali aktiivsus ja tõstetud Parkinsoni polügeenne eelsoodumus",
+        "het_et": "TMEM175 M393T heterosügoot (T/C) — kerge polügeenne Parkinsoni riskilisand (levinud ~31% eestlastest)",
+        "ref_et": "TMEM175 M393T puudub (T/T) — normaalne lüsosoomse kanali funktsioon"
+      }
+    },
+    {
+      "rsid": "rs6599388",
+      "chrom": "4",
+      "pos37": 939087,
+      "pos38": 945299,
+      "ref": "C",
+      "alt": "T",
+      "gene": "TMEM175",
+      "desc": "TMEM175 intronic Lewy body dementia GWAS lead variant (Chia 2021; T = risk allele, OR=1.15; EST 30.1%)",
+      "topic": "neurodegeneratsioon",
+      "topics": [
+        "neurodegeneratsioon"
+      ],
+      "af_nfe": 0.291542,
+      "af_fin": 0.270145,
+      "af_est": 0.300969
+    },
+    {
+      "rsid": "rs12637471",
+      "chrom": "3",
+      "pos37": 182762437,
+      "pos38": 183044649,
+      "ref": "G",
+      "alt": "A",
+      "gene": "MCCC1",
+      "desc": "MCCC1/LAMP3 lysosomal/mitochondrial locus — minor A allele is protective against Parkinson's disease (G = risk OR ~1.18, Nalls 2019)",
+      "topic": "neurodegeneratsioon",
+      "topics": [
+        "neurodegeneratsioon"
+      ],
+      "af_nfe": 0.192813,
+      "af_fin": 0.206102,
+      "af_est": 0.205134
+    },
+    {
+      "rsid": "rs4698412",
+      "chrom": "4",
+      "pos37": 15737348,
+      "pos38": 15735725,
+      "ref": "G",
+      "alt": "A",
+      "gene": "BST1",
+      "desc": "BST1 (CD157) calcium signaling & neuroinflammation locus — A allele raises Parkinson's disease risk (Nalls 2019)",
+      "topic": "neurodegeneratsioon",
+      "topics": [
+        "neurodegeneratsioon"
+      ],
+      "af_nfe": 0.546548,
+      "af_fin": 0.567684,
+      "af_est": 0.557987
+    },
+    {
+      "rsid": "rs12456492",
+      "chrom": "18",
+      "pos37": 40673380,
+      "pos38": 43093415,
+      "ref": "A",
+      "alt": "G",
+      "gene": "RIT2",
+      "desc": "RIT2 neuronal GTPase / dopamine transporter internalization locus — G allele modestly increases Parkinson's disease risk",
+      "topic": "neurodegeneratsioon",
+      "topics": [
+        "neurodegeneratsioon"
+      ],
+      "af_nfe": 0.330131,
+      "af_fin": 0.364343,
+      "af_est": 0.371404
+    },
+    {
+      "rsid": "rs11158026",
+      "chrom": "14",
+      "pos37": 55348869,
+      "pos38": 54882151,
+      "ref": "C",
+      "alt": "T",
+      "gene": "GCH1",
+      "desc": "GCH1 (GTP cyclohydrolase 1 / BH4 & dopamine synthesis) — T allele lowers Parkinson's disease risk (Nalls 2019)",
+      "topic": "neurodegeneratsioon",
+      "topics": [
+        "neurodegeneratsioon"
+      ],
+      "af_nfe": 0.334654,
+      "af_fin": 0.393782,
+      "af_est": 0.326419
+    },
+    {
+      "rsid": "rs35303786",
+      "chrom": "12",
+      "pos37": 40713899,
+      "pos38": 40320097,
+      "ref": "T",
+      "alt": "C",
+      "gene": "LRRK2 M1646T",
+      "desc": "LRRK2 p.Met1646Thr coding risk modifier — C (Thr1646) modestly raises Parkinson's risk (OR ~1.4, much milder than G2019S; NFE 1.3%, EST 0.65%)",
+      "topic": "neurodegeneratsioon",
+      "topics": [
+        "neurodegeneratsioon"
+      ],
+      "af_nfe": 0.012712,
+      "af_fin": 0.005476,
+      "af_est": 0.006533,
+      "clin_interp": {
+        "ea": "C",
+        "polarity": "risk",
+        "priority": 2,
+        "label_et": "LRRK2 M1646T (mõõdukas Parkinsoni riskimodifikaator)",
+        "hom_et": "LRRK2 M1646T homosügoot (C/C) — mõõdukalt tõstetud Parkinsoni eelsoodumus (leebem kui G2019S)",
+        "het_et": "LRRK2 M1646T kandja (T/C) — kerge Parkinsoni riskimodifikaator (~1,4× baasriskist; enamik kandjaid ei haigestu)",
+        "ref_et": "LRRK2 M1646T variant puudub (T/T)"
+      }
+    },
+    {
+      "rsid": "rs8070723",
+      "chrom": "17",
+      "pos37": 44081064,
+      "pos38": 46003698,
+      "ref": "A",
+      "alt": "G",
+      "gene": "MAPT H1/H2",
+      "desc": "MAPT 17q21.31 inversion haplotype tag — minor G allele tags the protective H2 haplotype against PSP, CBD, FTD-tau & Parkinson's (NFE 19.7%, EST 11.9%, FIN 6.8%)",
+      "topic": "neurodegeneratsioon",
+      "topics": [
+        "neurodegeneratsioon"
+      ],
+      "af_nfe": 0.197184,
+      "af_fin": 0.067894,
+      "af_est": 0.118559,
+      "clin_interp": {
+        "ea": "G",
+        "polarity": "good",
+        "priority": 2,
+        "label_et": "MAPT H1/H2 inversioonihaplotüüp (tauopaatiad ja Parkinson)",
+        "hom_et": "MAPT H2/H2 (G/G) — tugevalt kaitsev haplotüüp tauopaatiate (PSP, CBD, FTD-tau) ja Parkinsoni tõve suhtes",
+        "het_et": "MAPT H1/H2 (A/G) — kaitsva H2 haplotüübi kandja (väiksem tauopaatiate ja Parkinsoni risk)",
+        "ref_et": "MAPT H1/H1 (A/A) — Põhja-Euroopa levinuim taust (~78% eestlastest, ~87% soomlastest); ei tähenda haigust"
+      }
+    },
+    {
+      "rsid": "rs1990622",
+      "chrom": "7",
+      "pos37": 12283787,
+      "pos38": 12244161,
+      "ref": "A",
+      "alt": "G",
+      "gene": "TMEM106B",
+      "desc": "TMEM106B lysosomal brain-aging & FTD-TDP modifier — minor G allele protects against FTLD-TDP (GRN/C9orf72 penetrance), LATE & accelerated frontal cortex aging",
+      "topic": "neurodegeneratsioon",
+      "topics": [
+        "neurodegeneratsioon"
+      ],
+      "af_nfe": 0.405532,
+      "af_fin": 0.341499,
+      "af_est": 0.36986,
+      "clin_interp": {
+        "ea": "G",
+        "polarity": "good",
+        "priority": 2,
+        "label_et": "TMEM106B (aju vananemine ja FTD-TDP / LATE kaitsefaktor)",
+        "hom_et": "TMEM106B kaitsev homosügoot (G/G) — aeglasem ajukoore bioloogiline vananemine ja tugev kaitse FTD-TDP / LATE suhtes",
+        "het_et": "TMEM106B kaitsealleeli kandja (A/G) — mõõdukas kaitse ajukoore vananemise ja TDP-43 patoloogia suhtes",
+        "ref_et": "TMEM106B tavaline taust (A/A) — levinud baasgenotüüp (~40% eestlastest); kliiniliselt oluline eeskätt haruldase GRN/C9orf72 mutatsiooni korral"
+      }
+    },
+    {
+      "rsid": "rs5848",
+      "chrom": "17",
+      "pos37": 42430244,
+      "pos38": 44352876,
+      "ref": "C",
+      "alt": "T",
+      "gene": "GRN",
+      "desc": "GRN (progranulin) 3'UTR miR-659 binding site — T allele reduces progranulin expression and modestly modifies FTD-TDP, hippocampal sclerosis & AD risk",
+      "topic": "neurodegeneratsioon",
+      "topics": [
+        "neurodegeneratsioon"
+      ],
+      "af_nfe": 0.308004,
+      "af_fin": 0.357266,
+      "af_est": 0.354213
+    },
+    {
+      "rsid": "rs80265967",
+      "chrom": "21",
+      "pos37": 33039603,
+      "pos38": 31667290,
+      "ref": "A",
+      "alt": "C",
+      "gene": "SOD1 D90A",
+      "desc": "SOD1 p.Asp90Ala (D90A) famous Nordic/Finnish/Estonian ALS founder variant — predominantly autosomal recessive in Northern Europe (FIN 1.44%, EST 0.22%, NFE 0.08%)",
+      "topic": "neurodegeneratsioon",
+      "topics": [
+        "neurodegeneratsioon",
+        "parilikud_kandlusvariandid"
+      ],
+      "af_nfe": 0.000843,
+      "af_fin": 0.014384,
+      "af_est": 0.002178,
+      "clin_interp": {
+        "ea": "C",
+        "polarity": "risk",
+        "priority": 2,
+        "label_et": "SOD1 D90A (Põhjamaade / Soome-Eesti ALS rajajavariant)",
+        "hom_et": "SOD1 D90A homosügoot (C/C) — kõrge retsessiivse ALS-i risk; soovitatav meditsiinigeneetiku konsultatsioon",
+        "het_et": "SOD1 D90A kandja (A/C) — Põhjamaade rajajahaplotüübis valdavalt retsessiivne (Soomes ~1:35, Eestis ~1:230 kandja; tähtis eeskätt pereplaneerimisel)",
+        "ref_et": "SOD1 D90A rajajavariant puudub (A/A)"
+      }
+    },
+    {
+      "rsid": "rs3849942",
+      "chrom": "9",
+      "pos37": 27543281,
+      "pos38": 27543283,
+      "ref": "T",
+      "alt": "C",
+      "gene": "C9orf72 (haplotüübi tag)",
+      "desc": "C9orf72 9p21 Northern European/Finnish founder haplotype tag (forward-strand T = literature minus-strand A; EST 18.8%, FIN 15.6%) — TAGS FOUNDER HAPLOTYPE ONLY; CANNOT measure GGGGCC repeat expansion length!",
+      "topic": "neurodegeneratsioon",
+      "topics": [
+        "neurodegeneratsioon"
+      ],
+      "af_nfe": 0.773949,
+      "af_fin": 0.844361,
+      "af_est": 0.812309,
+      "clin_interp": {
+        "ea": "T",
+        "polarity": "info",
+        "priority": 2,
+        "label_et": "C9orf72 Põhja-Euroopa rajajahaplotüübi marker (EI mõõda korduste arvu!)",
+        "hom_et": "C9orf72 rajajahaplotüübi homosügoot (T/T) — NB! SNP tähistab vaid taustahaplotüüpi ega mõõda GGGGCC kordusekspansiooni pikkust (>99% tervetest kandjatest ei oma ekspansiooni; perekondliku ALS/FTD korral vajalik RP-PCR test)",
+        "het_et": "C9orf72 rajajahaplotüübi kandja (C/T) — levinud ~30% tervetest eurooplastest; NB! SNP-kiip/VCF ei mõõda GGGGCC korduste arvu ega diagnoosi ekspansiooni",
+        "ref_et": "C9orf72 Põhja-Euroopa rajajahaplotüüp puudub (C/C — kordusekspansiooni tõenäosus väga madal)"
+      }
+    },
+    {
+      "rsid": "rs2453555",
+      "chrom": "9",
+      "pos37": 27563868,
+      "pos38": 27563870,
+      "ref": "G",
+      "alt": "A",
+      "gene": "C9orf72 (GWAS tipp)",
+      "desc": "C9orf72 intronic lead ALS GWAS SNP (van Rheenen 2021 beta=+0.174, p=1e-43; A allele tags Northern European founder haplotype, EST 18.7%) — CANNOT measure GGGGCC repeat length!",
+      "topic": "neurodegeneratsioon",
+      "topics": [
+        "neurodegeneratsioon"
+      ],
+      "af_nfe": 0.226319,
+      "af_fin": 0.155818,
+      "af_est": 0.187061
+    },
+    {
+      "rsid": "rs12608932",
+      "chrom": "19",
+      "pos37": 17752689,
+      "pos38": 17641880,
+      "ref": "A",
+      "alt": "C",
+      "gene": "UNC13A",
+      "desc": "UNC13A synaptic vesicle / TDP-43 cryptic exon splicing modifier — C allele increases ALS & FTD risk (van Rheenen 2021 beta=+0.125) and modifies ALS progression (EST 36.8%, FIN 44.0%)",
+      "topic": "neurodegeneratsioon",
+      "topics": [
+        "neurodegeneratsioon"
+      ],
+      "af_nfe": 0.34298,
+      "af_fin": 0.440311,
+      "af_est": 0.368352,
+      "clin_interp": {
+        "ea": "C",
+        "polarity": "risk",
+        "priority": 2,
+        "label_et": "UNC13A (ALS ja FTD TDP-43 splaissingu modifikaator)",
+        "hom_et": "UNC13A riskihomosügoot (C/C) — mõõdukas polügeenne ALS/FTD riskilisand ja kulumodifikaator (~14% eestlastest; absoluutne eluaegne risk jääb madalaks)",
+        "het_et": "UNC13A riskialleeli kandja (A/C) — väga levinud (~46% eestlastest), väike polügeenne efekt",
+        "ref_et": "UNC13A riskialleel puudub (A/A) — soodne taust"
+      }
+    },
+    {
+      "rsid": "rs113247976",
+      "chrom": "12",
+      "pos37": 57975700,
+      "pos38": 57581917,
+      "ref": "C",
+      "alt": "T",
+      "gene": "KIF5A P986L",
+      "desc": "KIF5A p.Pro986Leu axonal kinesin motor missense variant — T allele raises ALS risk (van Rheenen 2021 beta=+0.332, OR ~1.39; enriched in Finns 2.94%, EST 1.53%)",
+      "topic": "neurodegeneratsioon",
+      "topics": [
+        "neurodegeneratsioon"
+      ],
+      "af_nfe": 0.015333,
+      "af_fin": 0.029361,
+      "af_est": 0.015344,
+      "clin_interp": {
+        "ea": "T",
+        "polarity": "risk",
+        "priority": 2,
+        "label_et": "KIF5A P986L (aksonaalse transpordi ALS riskimodifikaator)",
+        "hom_et": "KIF5A P986L homosügoot (T/T) — tõstetud ALS eelsoodumus (haruldane genotüüp; mitte monogeenselt deterministlik)",
+        "het_et": "KIF5A P986L kandja (C/T) — mõõdukas ALS riskimodifikaator (OR ~1,39; Soomes ~5,7%, Eestis ~3% kandjaid, valdav enamus ei haigestu)",
+        "ref_et": "KIF5A P986L riskivariant puudub (C/C)"
+      }
+    },
+    {
+      "rsid": "rs75087725",
+      "chrom": "21",
+      "pos37": 45753117,
+      "pos38": 44333234,
+      "ref": "C",
+      "alt": "A",
+      "gene": "CFAP410 V58L",
+      "desc": "CFAP410 (C21orf2) p.Val58Leu missense cilia/DNA-repair variant — A allele raises ALS risk (van Rheenen 2021 beta=+0.418, OR ~1.52; FIN 2.01%, EST 1.44%)",
+      "topic": "neurodegeneratsioon",
+      "topics": [
+        "neurodegeneratsioon"
+      ],
+      "af_nfe": 0.012771,
+      "af_fin": 0.02015,
+      "af_est": 0.014373,
+      "clin_interp": {
+        "ea": "A",
+        "polarity": "risk",
+        "priority": 2,
+        "label_et": "CFAP410 / C21orf2 V58L (ALS kodeeriv riskimodifikaator)",
+        "hom_et": "CFAP410 V58L homosügoot (A/A) — tõstetud ALS eelsoodumus (haruldane; mitte monogeenselt deterministlik)",
+        "het_et": "CFAP410 V58L kandja (C/A) — mõõdukas ALS riskimodifikaator (OR ~1,52; Eestis ~2,8%, Soomes ~4% kandjaid, valdav enamus ei haigestu)",
+        "ref_et": "CFAP410 V58L riskivariant puudub (C/C)"
+      }
+    },
+    {
+      "rsid": "rs10139154",
+      "chrom": "14",
+      "pos37": 31147498,
+      "pos38": 30678292,
+      "ref": "C",
+      "alt": "T",
+      "gene": "SCFD1",
+      "desc": "SCFD1 (Sec1 family domain containing 1) — replicated sporadic ALS GWAS locus (T = risk allele, OR ~1.09; EST 28.6%)",
+      "topic": "neurodegeneratsioon",
+      "topics": [
+        "neurodegeneratsioon"
+      ],
+      "af_nfe": 0.303743,
+      "af_fin": 0.32689,
+      "af_est": 0.286433
+    },
+    {
+      "rsid": "rs616147",
+      "chrom": "3",
+      "pos37": 39534481,
+      "pos38": 39492990,
+      "ref": "A",
+      "alt": "G",
+      "gene": "MOBP",
+      "desc": "MOBP (myelin-associated oligodendrocyte basic protein) — shared ALS, PSP & FTD white-matter locus (A = risk allele, OR ~1.10; EST A-AF 26.0%)",
+      "topic": "neurodegeneratsioon",
+      "topics": [
+        "neurodegeneratsioon"
+      ],
+      "af_nfe": 0.729421,
+      "af_fin": 0.671947,
+      "af_est": 0.74049
+    },
+    {
+      "rsid": "rs6897932",
+      "chrom": "5",
+      "pos37": 35874575,
+      "pos38": 35874473,
+      "ref": "C",
+      "alt": "T",
+      "gene": "IL7R T244I",
+      "desc": "IL7R (CD127) p.Thr244Ile exon 6 splicing variant — major C (Thr244) raises soluble IL7Rα & MS risk, minor T (Ile244) is protective (EST T-AF 28.2%, FIN 33.5%)",
+      "topic": "neurodegeneratsioon",
+      "topics": [
+        "neurodegeneratsioon",
+        "immuunsus_ja_poletik"
+      ],
+      "af_nfe": 0.267226,
+      "af_fin": 0.334868,
+      "af_est": 0.282209,
+      "clin_interp": {
+        "ea": "T",
+        "polarity": "good",
+        "priority": 2,
+        "label_et": "IL7R T244I (hulgiskleroosi / MS immuunmodifikaator)",
+        "hom_et": "IL7R Ile244/Ile244 (T/T) — kaitsev variant, vähem lahustuvat IL7Rα retseptorit ja madalam hulgiskleroosi risk",
+        "het_et": "IL7R Thr244/Ile244 (C/T) — mõõdukalt kaitsev genotüüp hulgiskleroosi suhtes",
+        "ref_et": "IL7R Thr244/Thr244 (C/C) — levinuim taust (~52% eestlastest), kergelt kõrgem baasrisk MS polügeenses kontekstis"
+      }
+    },
+    {
+      "rsid": "rs2104286",
+      "chrom": "10",
+      "pos37": 6099045,
+      "pos38": 6057082,
+      "ref": "T",
+      "alt": "C",
+      "gene": "IL2RA",
+      "desc": "IL2RA (CD25) T-reg signaling locus — minor C allele is protective against multiple sclerosis (OR=0.86; EST 23.6%, FIN 19.0%)",
+      "topic": "neurodegeneratsioon",
+      "topics": [
+        "neurodegeneratsioon",
+        "immuunsus_ja_poletik"
+      ],
+      "af_nfe": 0.251266,
+      "af_fin": 0.189625,
+      "af_est": 0.236463
+    },
+    {
+      "rsid": "rs2300747",
+      "chrom": "1",
+      "pos37": 117104215,
+      "pos38": 116561593,
+      "ref": "A",
+      "alt": "G",
+      "gene": "CD58",
+      "desc": "CD58 T-cell adhesion / Treg enhancer locus — minor G allele boosts CD58 expression and protects against multiple sclerosis (EST 12.0%, FIN 20.1%)",
+      "topic": "neurodegeneratsioon",
+      "topics": [
+        "neurodegeneratsioon",
+        "immuunsus_ja_poletik"
+      ],
+      "af_nfe": 0.123687,
+      "af_fin": 0.200806,
+      "af_est": 0.119878
+    },
+    {
+      "rsid": "rs1799990",
+      "chrom": "20",
+      "pos37": 4680251,
+      "pos38": 4699605,
+      "ref": "A",
+      "alt": "G",
+      "gene": "PRNP M129V",
+      "desc": "PRNP p.Met129Val prion protein codon 129 polymorphism — A=Met129, G=Val129; heterozygotes (A/G, ~45%) show strong relative resistance to sporadic CJD (ultra-rare: ~1–2 per million/yr)",
+      "topic": "neurodegeneratsioon",
+      "topics": [
+        "neurodegeneratsioon"
+      ],
+      "af_nfe": 0.337699,
+      "af_fin": 0.298675,
+      "af_est": 0.32645,
+      "clin_interp": {
+        "ea": "G",
+        "polarity": "info",
+        "priority": 2,
+        "label_et": "PRNP M129V (prioonvalgu koodon 129 polümorfism)",
+        "hom_et": "PRNP Val129/Val129 (G/G) — tavaline homosügootne genotüüp (~11% eurooplastest); sporaadiline CJD on üliharuldane (~1–2 juhtu miljoni kohta aastas)",
+        "het_et": "PRNP Met129/Val129 (A/G) — heterosügootne genotüüp (~45% eurooplastest), suhteliselt kaitsev prioonvalgu väärvoldumise suhtes",
+        "ref_et": "PRNP Met129/Met129 (A/A) — levinuim genotüüp (~44% eurooplastest); sporaadiline CJD on üliharuldane (~1–2 juhtu miljoni kohta aastas)"
+      }
+    },
+    {
+      "rsid": "rs7570",
+      "chrom": "11",
+      "pos37": 66610645,
+      "pos38": 66843174,
+      "ref": "G",
+      "alt": "C",
+      "gene": "C11orf80 / RIN1 / LRFN4 (O)",
+      "desc": "Avatus kogemustele (O): Gupta 2024 #1 EUR GWAS tipplookus (P=2,5×10⁻¹³; C-alleel kergelt madalama avatuse suunas)",
+      "topic": "isiksusejooned_ocean",
+      "topics": [
+        "isiksusejooned_ocean"
+      ],
+      "af_nfe": 0.261598,
+      "af_fin": 0.260694,
+      "af_est": 0.275318,
+      "clin_interp": {
+        "ea": "G",
+        "polarity": "neutral",
+        "priority": 2,
+        "label_et": "C11orf80 / RIN1 / LRFN4 (Avatus kogemustele, O)",
+        "hom_et": "G/G — Gupta 2024 GWAS tipplookuses kergelt kõrgema avatuse ja uudishimu suundumusega genotüüp (väike statistiline nihe, mitte saatus)",
+        "het_et": "G/C — vahepealne / keskmine statistiline profiil avatuse peamises GWAS lookuses",
+        "ref_et": "C/C — kergelt praktilisema ja konventsionaalsema stiili suundumus (väga väike üksiku geeni mõju)"
+      }
+    },
+    {
+      "rsid": "rs117890891",
+      "chrom": "6",
+      "pos37": 135928772,
+      "pos38": 135607634,
+      "ref": "T",
+      "alt": "G",
+      "gene": "AHI1 (O)",
+      "desc": "Avatus kogemustele (O): Gupta 2024 EUR GWAS tipplookus (P=4,3×10⁻¹⁰; haruldasem G-alleel seotud kergelt kõrgema avatusega)",
+      "topic": "isiksusejooned_ocean",
+      "topics": [
+        "isiksusejooned_ocean"
+      ],
+      "af_nfe": 0.019634,
+      "af_fin": 0.022753,
+      "af_est": 0.013931
+    },
+    {
+      "rsid": "rs6996198",
+      "chrom": "8",
+      "pos37": 65463442,
+      "pos38": 64550885,
+      "ref": "C",
+      "alt": "T",
+      "gene": "BHLHE22 / CYP7B1 (O)",
+      "desc": "Avatus kogemustele (O): Gupta 2024 EUR GWAS lookus närvisüsteemi transkriptsioonifaktori lähedal (P=3,4×10⁻⁹)",
+      "topic": "isiksusejooned_ocean",
+      "topics": [
+        "isiksusejooned_ocean"
+      ],
+      "af_nfe": 0.161234,
+      "af_fin": 0.165708,
+      "af_est": 0.163537
+    },
+    {
+      "rsid": "rs6725323",
+      "chrom": "2",
+      "pos37": 29377923,
+      "pos38": 29155057,
+      "ref": "A",
+      "alt": "T",
+      "gene": "CLIP4 (O)",
+      "desc": "Avatus kogemustele (O): Gupta 2024 EUR GWAS tipplookus (P=2,0×10⁻⁸; A-alleel kergelt kõrgema avatuse suunas)",
+      "topic": "isiksusejooned_ocean",
+      "topics": [
+        "isiksusejooned_ocean"
+      ],
+      "af_nfe": 0.355482,
+      "af_fin": 0.43696,
+      "af_est": 0.347513
+    },
+    {
+      "rsid": "rs11996715",
+      "chrom": "8",
+      "pos37": 141647291,
+      "pos38": 140637192,
+      "ref": "C",
+      "alt": "A",
+      "gene": "TRAPPC9 / AGO2 (O)",
+      "desc": "Avatus kogemustele (O): Gupta 2024 EUR GWAS ja PolyFun täppiskaardistatud lookus (PIP=0,93, P=3,9×10⁻⁸)",
+      "topic": "isiksusejooned_ocean",
+      "topics": [
+        "isiksusejooned_ocean"
+      ],
+      "af_nfe": 0.511563,
+      "af_fin": 0.470843,
+      "af_est": 0.510485
+    },
+    {
+      "rsid": "rs2032794",
+      "chrom": "5",
+      "pos37": 86432617,
+      "pos38": 87136800,
+      "ref": "T",
+      "alt": "C",
+      "gene": "RASA1 / 5q14.3 (O)",
+      "desc": "Avatus kogemustele (O): klassikaline GPC-I GWAS lookus 5q14.3 regioonis (de Moor 2012 Mol Psychiatry; C-alleel kergelt kõrgema avatuse suunas)",
+      "topic": "isiksusejooned_ocean",
+      "topics": [
+        "isiksusejooned_ocean"
+      ],
+      "af_nfe": 0.216492,
+      "af_fin": 0.217542,
+      "af_est": 0.235808,
+      "clin_interp": {
+        "ea": "C",
+        "polarity": "neutral",
+        "priority": 3,
+        "label_et": "RASA1 / 5q14.3 (Avatus kogemustele, O)",
+        "hom_et": "C/C — klassikalises 5q14.3 lookuses kergelt kõrgema loova/kogemusliku avatuse statistiline suundumus",
+        "het_et": "C/T — tasakaalustatud / vahepealne profiil 5q14.3 avatuse lookuses",
+        "ref_et": "T/T — tavapärane baasvariant 5q14.3 avatuse lookuses (üksiku markeri mõju isiksusele on väga väike)"
+      }
+    },
+    {
+      "rsid": "rs936145",
+      "chrom": "7",
+      "pos37": 114297180,
+      "pos38": 114657125,
+      "ref": "G",
+      "alt": "A",
+      "gene": "FOXP2 (C)",
+      "desc": "Kohusetundlikkus (C): Gupta 2024 EUR GWAS tipplookus FOXP2 geenis (P=1,5×10⁻⁸; täidesaatvate funktsioonide ja eneseregulatsiooni transkriptsioonifaktor)",
+      "topic": "isiksusejooned_ocean",
+      "topics": [
+        "isiksusejooned_ocean"
+      ],
+      "af_nfe": 0.457563,
+      "af_fin": 0.432565,
+      "af_est": 0.492123,
+      "clin_interp": {
+        "ea": "G",
+        "polarity": "neutral",
+        "priority": 2,
+        "label_et": "FOXP2 (Kohusetundlikkus / eneseregulatsioon, C)",
+        "hom_et": "G/G — Gupta 2024 kohusetundlikkuse GWAS tipplookuses kergelt kõrgema süsteemsuse ja sihikindluse suundumus (väike statistiline nihe)",
+        "het_et": "G/A — vahepealne profiil FOXP2 kohusetundlikkuse lookuses",
+        "ref_et": "A/A — kergelt paindlikuma ja spontaansema tööstiili statistiline suundumus (harjumused ja keskkond määravad enamiku)"
+      }
+    },
+    {
+      "rsid": "rs78446248",
+      "chrom": "8",
+      "pos37": 81443461,
+      "pos38": 80531226,
+      "ref": "G",
+      "alt": "A",
+      "gene": "ZNF704 / 8q21.13 (C)",
+      "desc": "Kohusetundlikkus (C): Gupta 2024 #1 EUR GWAS ja PolyFun lookus (P=8,6×10⁻⁹, PIP=0,82; haruldasem A-alleel ~2,2% EST)",
+      "topic": "isiksusejooned_ocean",
+      "topics": [
+        "isiksusejooned_ocean"
+      ],
+      "af_nfe": 0.031457,
+      "af_fin": 0.040875,
+      "af_est": 0.021805
+    },
+    {
+      "rsid": "rs10864876",
+      "chrom": "2",
+      "pos37": 112469991,
+      "pos38": 111712414,
+      "ref": "A",
+      "alt": "G",
+      "gene": "2q13 / POLR1B (C)",
+      "desc": "Kohusetundlikkus (C): Gupta 2024 trans-etnilise meta-analüüsi GWAS tipplookus (P=8,3×10⁻⁹; A-alleel kergelt kõrgema kohusetundlikkuse suunas)",
+      "topic": "isiksusejooned_ocean",
+      "topics": [
+        "isiksusejooned_ocean"
+      ],
+      "af_nfe": 0.450714,
+      "af_fin": 0.408463,
+      "af_est": 0.443886
+    },
+    {
+      "rsid": "rs13107325",
+      "chrom": "4",
+      "pos37": 103188709,
+      "pos38": 102267552,
+      "ref": "C",
+      "alt": "T",
+      "gene": "SLC39A8 Ala391Thr (C)",
+      "desc": "Kohusetundlikkus (C): Gupta 2024 PolyFun täppiskaardistatud missens-variant (PIP=0,86; pleiotroopne Mn/Zn transporter ajus)",
+      "topic": "isiksusejooned_ocean",
+      "topics": [
+        "isiksusejooned_ocean"
+      ],
+      "af_nfe": 0.065603,
+      "af_fin": 0.011233,
+      "af_est": 0.035325,
+      "clin_interp": {
+        "ea": "T",
+        "polarity": "neutral",
+        "priority": 2,
+        "label_et": "SLC39A8 Ala391Thr (Kohusetundlikkus ja neuropleiotroopia, C)",
+        "hom_et": "T/T — haruldane Thr391 homosügoot; pleiotroopne närvisüsteemi ja ainevahetuse variant, Gupta 2024 kohusetundlikkuse PolyFun lookuses kergelt kõrgema skooriga",
+        "het_et": "C/T — Thr391 kandja (~3,5% EST); kergelt kõrgema kohusetundlikkuse suundumus (väike statistiline nihe)",
+        "ref_et": "C/C — levinud Ala391 baasvariant (~93% Euroopas)"
+      }
+    },
+    {
+      "rsid": "rs3814424",
+      "chrom": "5",
+      "pos37": 87968953,
+      "pos38": 88673135,
+      "ref": "C",
+      "alt": "T",
+      "gene": "MIR9-2HG (C)",
+      "desc": "Kohusetundlikkus (C): Lo et al. 2017 Nat Genet kohusetundlikkuse tipplookus (P=6×10⁻⁷; T-alleel kergelt madalama skoori suunas)",
+      "topic": "isiksusejooned_ocean",
+      "topics": [
+        "isiksusejooned_ocean"
+      ],
+      "af_nfe": 0.161882,
+      "af_fin": 0.115318,
+      "af_est": 0.14441
+    },
+    {
+      "rsid": "rs2576037",
+      "chrom": "18",
+      "pos37": 44585420,
+      "pos38": 47059049,
+      "ref": "C",
+      "alt": "T",
+      "gene": "KATNAL2 (C)",
+      "desc": "Kohusetundlikkus (C): klassikaline GPC-I GWAS lookus (de Moor 2012 Mol Psychiatry, P=1×10⁻⁷; mikrotuubulite regulatsioon neuronites)",
+      "topic": "isiksusejooned_ocean",
+      "topics": [
+        "isiksusejooned_ocean"
+      ],
+      "af_nfe": 0.410545,
+      "af_fin": 0.35521,
+      "af_est": 0.391276,
+      "clin_interp": {
+        "ea": "T",
+        "polarity": "neutral",
+        "priority": 3,
+        "label_et": "KATNAL2 (Kohusetundlikkus, C)",
+        "hom_et": "T/T — klassikalises GPC-I KATNAL2 lookuses kergelt paindlikuma/spontaansema suundumusega genotüüp (väga väike üksiku geeni mõju)",
+        "het_et": "C/T — vahepealne profiil KATNAL2 lookuses",
+        "ref_et": "C/C — kergelt kõrgema korrapära ja kohusetundlikkuse suundumus klassikalises GPC-I lookuses"
+      }
+    },
+    {
+      "rsid": "rs3764002",
+      "chrom": "12",
+      "pos37": 108618630,
+      "pos38": 108224853,
+      "ref": "C",
+      "alt": "T",
+      "gene": "WSCD2 (E)",
+      "desc": "Ekstravertsus (E): #1 replikeeritud ekstravertsuse GWAS tipplookus (Gupta 2024 P=3,4×10⁻¹¹, PolyFun PIP=0,999; Lo 2017)",
+      "topic": "isiksusejooned_ocean",
+      "topics": [
+        "isiksusejooned_ocean"
+      ],
+      "af_nfe": 0.285093,
+      "af_fin": 0.334868,
+      "af_est": 0.346288,
+      "clin_interp": {
+        "ea": "C",
+        "polarity": "neutral",
+        "priority": 2,
+        "label_et": "WSCD2 (Ekstravertsus — #1 GWAS lookus, E)",
+        "hom_et": "C/C — #1 replikeeritud ekstravertsuse lookuses kergelt sotsiaalsema ja väljapoole suunatud temperamendi suundumus (väike statistiline nihe)",
+        "het_et": "C/T — tasakaalustatud ambivertne profiil WSCD2 lookuses",
+        "ref_et": "T/T — kergelt rahulikuma / introvertsema energiataastumise suundumus (mitte jäik piirang)"
+      }
+    },
+    {
+      "rsid": "rs6481128",
+      "chrom": "10",
+      "pos37": 56661362,
+      "pos38": 54901602,
+      "ref": "G",
+      "alt": "A",
+      "gene": "PCDH15 (E)",
+      "desc": "Ekstravertsus (E): Lo et al. 2017 Nat Genet üle-genoomne tipplookus protokadheriin-15 geenis (P=5×10⁻¹⁰; G-alleel kõrgema ekstravertsuse suunas)",
+      "topic": "isiksusejooned_ocean",
+      "topics": [
+        "isiksusejooned_ocean"
+      ],
+      "af_nfe": 0.538912,
+      "af_fin": 0.595211,
+      "af_est": 0.521225,
+      "clin_interp": {
+        "ea": "G",
+        "polarity": "neutral",
+        "priority": 2,
+        "label_et": "PCDH15 (Ekstravertsus, E)",
+        "hom_et": "G/G — Lo 2017 ekstravertsuse tipplookuses kergelt kõrgema seltskondlikkuse ja välise stimulatsiooni otsimise suundumus",
+        "het_et": "G/A — vahepealne profiil PCDH15 lookuses",
+        "ref_et": "A/A — kergelt vaoshoituma / rahulikuma suhtlusstiili suundumus (väike statistiline mõju)"
+      }
+    },
+    {
+      "rsid": "rs17688916",
+      "chrom": "17",
+      "pos37": 43778680,
+      "pos38": 45701314,
+      "ref": "T",
+      "alt": "A",
+      "gene": "17q21.31 / CRHR1-MAPT (E/N)",
+      "desc": "Ekstravertsus vs neurootilisus (E/N): Gupta 2024 replikeeritud 17q21.31 inversioonilookus vastassuunalise mõjuga (P=2,4×10⁻⁹; A-alleel ~10,4% EST)",
+      "topic": "isiksusejooned_ocean",
+      "topics": [
+        "isiksusejooned_ocean"
+      ],
+      "af_nfe": 0.178817,
+      "af_fin": 0.053797,
+      "af_est": 0.104012,
+      "clin_interp": {
+        "ea": "A",
+        "polarity": "neutral",
+        "priority": 2,
+        "label_et": "17q21.31 / CRHR1-MAPT (Ekstravertsus vs neurootilisus, E/N)",
+        "hom_et": "A/A — 17q21.31 haruldasem haplotüüp (~1% homosügoote EST); statistiliselt seotud veidi introvertsema ja tundlikuma profiiliga",
+        "het_et": "T/A — vahepealne kandlus 17q21.31 temperamendi inversioonilookuses",
+        "ref_et": "T/T — levinud Põhja-Euroopa baasvariant 17q21.31 lookuses (kergelt ekstravertsema ja rahulikuma suunas)"
+      }
+    },
+    {
+      "rsid": "rs7947920",
+      "chrom": "11",
+      "pos37": 13230633,
+      "pos38": 13209086,
+      "ref": "T",
+      "alt": "C",
+      "gene": "BMAL1 / ARNTL (E/N)",
+      "desc": "Ekstravertsus vs neurootilisus (E/N): Gupta 2024 PolyFun täppiskaardistatud tsirkadiaankella lookus (PIP=0,93, P=1,8×10⁻⁹; vastassuunaline mõju E vs N)",
+      "topic": "isiksusejooned_ocean",
+      "topics": [
+        "isiksusejooned_ocean"
+      ],
+      "af_nfe": 0.476561,
+      "af_fin": 0.479551,
+      "af_est": 0.504361,
+      "clin_interp": {
+        "ea": "C",
+        "polarity": "neutral",
+        "priority": 2,
+        "label_et": "BMAL1 / ARNTL (Biokell ja ekstravertsus, E/N)",
+        "hom_et": "C/C — ööpäevakella BMAL1 piirkonnas kergelt kõrgema ekstravertsuse ja aktiivsuse statistiline suundumus",
+        "het_et": "T/C — tasakaalustatud profiil BMAL1 temperamendi lookuses",
+        "ref_et": "T/T — kergelt rahulikuma / sissepoole suunatud profiili suundumus (väike statistiline nihe)"
+      }
+    },
+    {
+      "rsid": "rs34322452",
+      "chrom": "5",
+      "pos37": 93347836,
+      "pos38": 94012131,
+      "ref": "A",
+      "alt": "G",
+      "gene": "FAM172A (E)",
+      "desc": "Ekstravertsus (E): Gupta 2024 EUR GWAS tipplookus (P=7,8×10⁻¹⁰; A-alleel kergelt kõrgema ekstravertsuse suunas)",
+      "topic": "isiksusejooned_ocean",
+      "topics": [
+        "isiksusejooned_ocean"
+      ],
+      "af_nfe": 0.259683,
+      "af_fin": 0.294576,
+      "af_est": 0.268405
+    },
+    {
+      "rsid": "rs4623641",
+      "chrom": "1",
+      "pos37": 53751610,
+      "pos38": 53285938,
+      "ref": "C",
+      "alt": "T",
+      "gene": "LRP8 (E)",
+      "desc": "Ekstravertsus (E): Gupta 2024 EUR GWAS lookus ApoER2/reelin signaaliraja retseptoris (P=3,2×10⁻⁹)",
+      "topic": "isiksusejooned_ocean",
+      "topics": [
+        "isiksusejooned_ocean"
+      ],
+      "af_nfe": 0.378149,
+      "af_fin": 0.419355,
+      "af_est": 0.408435
+    },
+    {
+      "rsid": "rs10411062",
+      "chrom": "19",
+      "pos37": 31830712,
+      "pos38": 31339806,
+      "ref": "A",
+      "alt": "G",
+      "gene": "TSHZ3 (E)",
+      "desc": "Ekstravertsus (E): Gupta 2024 EUR GWAS lookus ajukoore projektsioonineuronite regulaatoris (P=9,2×10⁻⁹)",
+      "topic": "isiksusejooned_ocean",
+      "topics": [
+        "isiksusejooned_ocean"
+      ],
+      "af_nfe": 0.1198,
+      "af_fin": 0.111618,
+      "af_est": 0.118628
+    },
+    {
+      "rsid": "rs17137124",
+      "chrom": "7",
+      "pos37": 114210814,
+      "pos38": 114570759,
+      "ref": "T",
+      "alt": "C",
+      "gene": "FOXP2 (A)",
+      "desc": "Sõbralikkus / koostöövalmidus (A): Gupta 2024 #1 EUR GWAS tipplookus (P=4,0×10⁻¹⁰; T-alleel kõrgema koostöövalmiduse suunas)",
+      "topic": "isiksusejooned_ocean",
+      "topics": [
+        "isiksusejooned_ocean"
+      ],
+      "af_nfe": 0.545821,
+      "af_fin": 0.537219,
+      "af_est": 0.542414,
+      "clin_interp": {
+        "ea": "T",
+        "polarity": "neutral",
+        "priority": 2,
+        "label_et": "FOXP2 (Sõbralikkus ja koostöövalmidus — #1 lookus, A)",
+        "hom_et": "T/T — Gupta 2024 sõbralikkuse #1 GWAS lookuses kergelt usaldavama ja koostööaltima suhtlusstiili suundumus (väike statistiline nihe)",
+        "het_et": "T/C — vahepealne / tasakaalustatud profiil FOXP2 sõbralikkuse lookuses",
+        "ref_et": "C/C — kergelt otsekohesema ja kriitilisema analüüsistiili suundumus (mitte iseloomuhinnang)"
+      }
+    },
+    {
+      "rsid": "rs7833945",
+      "chrom": "8",
+      "pos37": 10700266,
+      "pos38": 10842756,
+      "ref": "T",
+      "alt": "G",
+      "gene": "8p23.1 / SOX7-PINX1-MSRA-XKR6 (A/N)",
+      "desc": "Sõbralikkus (A): Gupta 2024 EUR GWAS tipplookus 8p23.1 inversioonipiirkonnas (P=4,1×10⁻⁹; tugev negatiivne korrelatsioon neurootilisusega)",
+      "topic": "isiksusejooned_ocean",
+      "topics": [
+        "isiksusejooned_ocean"
+      ],
+      "af_nfe": 0.583431,
+      "af_fin": 0.519053,
+      "af_est": 0.538731,
+      "clin_interp": {
+        "ea": "T",
+        "polarity": "neutral",
+        "priority": 2,
+        "label_et": "8p23.1 / SOX7-PINX1-MSRA (Sõbralikkus vs ärrituvus, A/N)",
+        "hom_et": "T/T — 8p23.1 temperamendilookuses kergelt kõrgema leplikkuse ja madalama ärrituvuse statistiline suundumus",
+        "het_et": "T/G — vahepealne profiil 8p23.1 inversioonilookuses",
+        "ref_et": "G/G — kergelt kriitilisema / kõrgema emotsionaalse reaktiivsuse suundumus (üksiku lookuse mõju on väike)"
+      }
+    },
+    {
+      "rsid": "rs7240986",
+      "chrom": "18",
+      "pos37": 53195249,
+      "pos38": 55528018,
+      "ref": "G",
+      "alt": "A",
+      "gene": "TCF4 (A/N)",
+      "desc": "Sõbralikkus (A): Gupta 2024 EUR GWAS tipplookus TCF4 transkriptsioonifaktoris (P=1,9×10⁻⁸; jagatud signaal meeleolu ja ärevusega)",
+      "topic": "isiksusejooned_ocean",
+      "topics": [
+        "isiksusejooned_ocean"
+      ],
+      "af_nfe": 0.368962,
+      "af_fin": 0.380416,
+      "af_est": 0.364853
+    },
+    {
+      "rsid": "rs117597765",
+      "chrom": "10",
+      "pos37": 68178053,
+      "pos38": 66418295,
+      "ref": "C",
+      "alt": "G",
+      "gene": "CTNNA3 (A)",
+      "desc": "Sõbralikkus (A): Gupta 2024 PolyFun täppiskaardistatud lookus alfa-T-kateniini geenis (PIP=0,80, P=2,4×10⁻⁷)",
+      "topic": "isiksusejooned_ocean",
+      "topics": [
+        "isiksusejooned_ocean"
+      ],
+      "af_nfe": 0.049889,
+      "af_fin": 0.041327,
+      "af_est": 0.038074
+    },
+    {
+      "rsid": "rs2254298",
+      "chrom": "3",
+      "pos37": 8802228,
+      "pos38": 8760542,
+      "ref": "G",
+      "alt": "A",
+      "gene": "OXTR (A)",
+      "desc": "Sõbralikkus ja sotsiaalne kiindumus (A): oksütotsiiniretseptori sekundaarne uuritud polümorfism (täiendab ristviidatud rs53576 markerit)",
+      "topic": "isiksusejooned_ocean",
+      "topics": [
+        "isiksusejooned_ocean"
+      ],
+      "af_nfe": 0.100804,
+      "af_fin": 0.075949,
+      "af_est": 0.071055
+    },
+    {
+      "rsid": "rs76761706",
+      "chrom": "17",
+      "pos37": 43776741,
+      "pos38": 45699375,
+      "ref": "T",
+      "alt": "C",
+      "gene": "CRHR1 / 17q21.31 (N)",
+      "desc": "Neurootilisus (N): Gupta 2024 #1 EUR meta-GWAS tipplookus (N=683k, P=2,9×10⁻⁴⁰; HPA stressitelje kortikotropiini retseptor 1)",
+      "topic": "isiksusejooned_ocean",
+      "topics": [
+        "isiksusejooned_ocean"
+      ],
+      "af_nfe": 0.1939,
+      "af_fin": 0.069164,
+      "af_est": 0.116895,
+      "clin_interp": {
+        "ea": "C",
+        "polarity": "neutral",
+        "priority": 2,
+        "label_et": "CRHR1 / 17q21.31 (Stressitundlikkus / neurootilisus — #1 lookus, N)",
+        "hom_et": "C/C — CRHR1 stressitelje #1 GWAS lookuses (~1,4% homosügoote EST) kergelt tundlikuma emotsionaalse ja stressireaktsiooni suundumus (mitte diagnoos)",
+        "het_et": "T/C — vahepealne stressireaktiivsuse profiil CRHR1 lookuses",
+        "ref_et": "T/T — levinud baasvariant (~78% EST), mis seondub keskmiselt veidi rahulikuma stressireaktsiooniga"
+      }
+    },
+    {
+      "rsid": "rs1378358",
+      "chrom": "17",
+      "pos37": 44787312,
+      "pos38": 46709946,
+      "ref": "C",
+      "alt": "T",
+      "gene": "NSF / MAP3K14 17q21.31 (N)",
+      "desc": "Neurootilisus (N): Gupta 2024 #2 EUR meta-GWAS tipplookus 17q21.31 regioonis (P=1,2×10⁻³⁴; sünaptilise vesiikuli ja MAP3K14 signaalirada)",
+      "topic": "isiksusejooned_ocean",
+      "topics": [
+        "isiksusejooned_ocean"
+      ],
+      "af_nfe": 0.185824,
+      "af_fin": 0.074309,
+      "af_est": 0.115688
+    },
+    {
+      "rsid": "rs56226325",
+      "chrom": "7",
+      "pos37": 2078981,
+      "pos38": 2039346,
+      "ref": "C",
+      "alt": "T",
+      "gene": "MAD1L1 (N)",
+      "desc": "Neurootilisus (N): replikeeritud MAD1L1 GWAS tipplookus (Gupta 2024 P=1,1×10⁻¹² + PGS002561; C-alleel kergelt kõrgema neurootilisuse suunas)",
+      "topic": "isiksusejooned_ocean",
+      "topics": [
+        "isiksusejooned_ocean"
+      ],
+      "af_nfe": 0.177352,
+      "af_fin": 0.217491,
+      "af_est": 0.210825,
+      "clin_interp": {
+        "ea": "T",
+        "polarity": "neutral",
+        "priority": 2,
+        "label_et": "MAD1L1 (Emotsionaalne stabiilsus / neurootilisus, N)",
+        "hom_et": "T/T — MAD1L1 GWAS tipplookuses kergelt madalama emotsionaalse reaktiivsuse ja rahulikuma meeleolu suundumus (väike statistiline mõju)",
+        "het_et": "C/T — vahepealne profiil MAD1L1 lookuses",
+        "ref_et": "C/C — levinud baasvariant (~62% EST), keskmisest kergelt tundlikuma emotsionaalse reaktiivsuse suundumus"
+      }
+    },
+    {
+      "rsid": "rs4129585",
+      "chrom": "8",
+      "pos37": 143312933,
+      "pos38": 142231572,
+      "ref": "A",
+      "alt": "C",
+      "gene": "TSNARE1 (N)",
+      "desc": "Neurootilisus (N): Gupta 2024 #1 MVP neurootilisuse GWAS tipplookus (P=1,8×10⁻¹⁵; sünaptilise membraanifuusiooni valk)",
+      "topic": "isiksusejooned_ocean",
+      "topics": [
+        "isiksusejooned_ocean"
+      ],
+      "af_nfe": 0.564773,
+      "af_fin": 0.565092,
+      "af_est": 0.588777
+    },
+    {
+      "rsid": "rs10283578",
+      "chrom": "9",
+      "pos37": 28583697,
+      "pos38": 28583699,
+      "ref": "A",
+      "alt": "C",
+      "gene": "LINGO2 (N)",
+      "desc": "Neurootilisus (N): replikeeritud LINGO2 GWAS lookus 9p21.1 regioonis (Gupta 2024 P=1,0×10⁻¹⁰ & Nagel 2018; närvirakkude areng)",
+      "topic": "isiksusejooned_ocean",
+      "topics": [
+        "isiksusejooned_ocean"
+      ],
+      "af_nfe": 0.639084,
+      "af_fin": 0.60634,
+      "af_est": 0.654367
+    },
+    {
+      "rsid": "rs7818437",
+      "chrom": "8",
+      "pos37": 10209623,
+      "pos38": 10352113,
+      "ref": "T",
+      "alt": "C",
+      "gene": "MSRA / 8p23.1 (N)",
+      "desc": "Neurootilisus (N): Gupta 2024 ja Nagel 2018 replikeeritud 8p23.1 meta-GWAS tipplookus (P=7,5×10⁻¹⁷; oksüdatiivse stressi ja emotsionaalsuse lookus)",
+      "topic": "isiksusejooned_ocean",
+      "topics": [
+        "isiksusejooned_ocean"
+      ],
+      "af_nfe": 0.257822,
+      "af_fin": 0.214902,
+      "af_est": 0.302488
     }
   ]
 }

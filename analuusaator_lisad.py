@@ -43,6 +43,7 @@ from analuusaator_formaadid import (
     tr_pgx_diplotype,
     tr_pgx_markers,
     tr_pgx_phenotype,
+    tr_region_split,
     tr_topic,
 )
 
@@ -1096,6 +1097,156 @@ def _svg_sparkline(points: list[tuple[str, float]], rmin: Optional[float], rmax:
     )
 
 
+def _render_ocean_profile_html(pgs_models: list[dict[str, Any]], lang: str = "et") -> str:
+    """Genereerib puhta inline-SVG Big Five (OCEAN) isiksuseprofiili (radar + spektriribad, 0 JS-teeki)."""
+    en = (lang == "en")
+    fallback_map = {
+        "OCEAN_O_GWAS": "O",
+        "OCEAN_C_GWAS": "C",
+        "OCEAN_E_GWAS": "E",
+        "OCEAN_A_GWAS": "A",
+        "PGS002561": "N",
+    }
+    by_trait: dict[str, dict[str, Any]] = {}
+    for m in pgs_models:
+        tr = m.get("ocean_trait") or fallback_map.get(m.get("pgs_id", ""))
+        if tr in ("O", "C", "E", "A", "N"):
+            by_trait[tr] = m
+    if not by_trait:
+        return ""
+
+    meta = (
+        ("O", "Openness (O)" if en else "Avatus (O)", "Openness to Experience (O)" if en else "Avatus kogemustele (O)",
+         "Practical / conventional" if en else "Praktiline / konventsionaalne",
+         "Curious / creative" if en else "Uudishimulik / loov"),
+        ("C", "Conscientiousness (C)" if en else "Kohusetundlikkus (C)", "Conscientiousness (C)" if en else "Kohusetundlikkus (C)",
+         "Flexible / spontaneous" if en else "Paindlik / spontaanne",
+         "Structured / disciplined" if en else "Süsteemne / sihikindel"),
+        ("E", "Extraversion (E)" if en else "Ekstravertsus (E)", "Extraversion (E)" if en else "Ekstravertsus (E)",
+         "Reserved / quiet" if en else "Introvertsem / rahulik",
+         "Outgoing / energetic" if en else "Ekstravertsem / seltskondlik"),
+        ("A", "Agreeableness (A)" if en else "Sõbralikkus (A)", "Agreeableness (A)" if en else "Sõbralikkus ja koostöö (A)",
+         "Direct / analytical" if en else "Otsekohene / kriitiline",
+         "Trusting / cooperative" if en else "Usaldav / koostööaldis"),
+        ("N", "Neuroticism (N)" if en else "Neurootilisus (N)", "Neuroticism / Sensitivity (N)" if en else "Neurootilisus / tundlikkus (N)",
+         "Calm / resilient" if en else "Rahulik / stabiilne",
+         "Sensitive / reactive" if en else "Tundlik / stressireaktiivne"),
+    )
+
+    # Pure SVG 5-axis pentagon radar chart (dark/light theme aware via CSS vars, padded to avoid text clipping)
+    cx, cy, r_max = 260.0, 164.0, 86.0
+    angles = [math.radians(-90.0 + 72.0 * i) for i in range(5)]
+
+    def pt(radius: float, ang: float) -> tuple[float, float]:
+        return cx + radius * math.cos(ang), cy + radius * math.sin(ang)
+
+    grid_parts = []
+    for ring_pct in (25, 50, 75, 100):
+        rr = r_max * (ring_pct / 100.0)
+        pts_s = " ".join(f"{pt(rr, a)[0]:.1f},{pt(rr, a)[1]:.1f}" for a in angles)
+        dash = ' stroke-dasharray="4,3"' if ring_pct == 50 else ""
+        sw = "1.4" if ring_pct == 50 else "1"
+        op = "0.85" if ring_pct == 50 else "0.55"
+        grid_parts.append(f'<polygon points="{pts_s}" fill="none" stroke="var(--bdr)" stroke-width="{sw}" opacity="{op}"{dash}/>')
+    grid_parts.append(f'<text x="{cx + 4:.1f}" y="{cy - r_max * 0.50 - 3:.1f}" font-size="9.5" fill="var(--muted)">50%</text>')
+
+    spoke_parts = []
+    label_parts = []
+    poly_pts = []
+    dot_parts = []
+    for idx, (code, short_lbl, _, _, _) in enumerate(meta):
+        ang = angles[idx]
+        ox, oy = pt(r_max, ang)
+        spoke_parts.append(f'<line x1="{cx:.1f}" y1="{cy:.1f}" x2="{ox:.1f}" y2="{oy:.1f}" stroke="var(--bdr)" stroke-width="1" opacity="0.65"/>')
+        m = by_trait.get(code)
+        if m is not None:
+            pct = float((m.get("stats_est") or {}).get("pct", 50.0))
+            pr = r_max * (max(8.0, min(98.0, pct)) / 100.0)
+            dx, dy = pt(pr, ang)
+            poly_pts.append(f"{dx:.1f},{dy:.1f}")
+            dot_parts.append(f'<circle cx="{dx:.1f}" cy="{dy:.1f}" r="4.5" fill="var(--pri)" stroke="var(--card)" stroke-width="1.8"/>')
+            val_txt = fmt_pct(pct, lang)
+        else:
+            dx, dy = pt(r_max * 0.50, ang)
+            poly_pts.append(f"{dx:.1f},{dy:.1f}")
+            val_txt = "—"
+
+        lx, ly = pt(r_max + 18.0, ang)
+        anchor = "middle"
+        if math.cos(ang) > 0.25:
+            anchor = "start"
+            lx -= 2.0
+        elif math.cos(ang) < -0.25:
+            anchor = "end"
+            lx += 2.0
+        if idx == 0:
+            ly -= 4.0
+        elif idx in (2, 3):
+            ly += 8.0
+        label_parts.append(
+            f'<text x="{lx:.1f}" y="{ly:.1f}" text-anchor="{anchor}" font-size="11" font-weight="700" fill="var(--fg)">{html.escape(short_lbl)}</text>'
+            f'<text x="{lx:.1f}" y="{ly + 13.0:.1f}" text-anchor="{anchor}" font-size="10.5" fill="var(--pri)" font-weight="600">{html.escape(val_txt)}</text>'
+        )
+
+    radar_aria = "Big Five OCEAN polygenic percentile radar chart" if en else "Big Five OCEAN polügeensete protsentiilide radardiagramm"
+    svg_radar = (
+        f'<svg class="ocean-svg" viewBox="0 0 520 324" role="img" aria-label="{html.escape(radar_aria)}">'
+        f'{"".join(grid_parts)}{"".join(spoke_parts)}'
+        f'<polygon points="{" ".join(poly_pts)}" fill="var(--pri)" fill-opacity="0.22" stroke="var(--pri)" stroke-width="2.4" stroke-linejoin="round"/>'
+        f'{"".join(dot_parts)}{"".join(label_parts)}'
+        f'</svg>'
+    )
+
+    # 5-axis diverging spectrum bars (centered at 50% population median)
+    bar_rows = []
+    for code, _, full_lbl, low_lbl, high_lbl in meta:
+        m = by_trait.get(code)
+        if m is None:
+            continue
+        est = m["stats_est"]
+        pct = float(est["pct"])
+        z = float(est["z"])
+        left_pos = min(pct, 50.0)
+        seg_w = max(abs(pct - 50.0), 1.5)
+        dot_left = max(2.0, min(98.0, pct))
+        bar_rows.append(
+            f'<div class="ocean-row">'
+            f'<div class="ocean-row-top">'
+            f'<span><b>{html.escape(full_lbl)}</b> <code class="muted">{html.escape(m["pgs_id"])}</code></span>'
+            f'<span><b>{fmt_pct(pct, lang)}</b> <span class="muted">(Z={z:+.2f} · {est["n"]}/{m["total_snps"]} SNP)</span></span>'
+            f'</div>'
+            f'<div class="ocean-track">'
+            f'<div class="ocean-mid"></div>'
+            f'<div class="ocean-fill" style="left:{left_pos:.1f}%;width:{seg_w:.1f}%"></div>'
+            f'<div class="ocean-dot" style="left:{dot_left:.1f}%"></div>'
+            f'</div>'
+            f'<div class="ocean-poles"><span>← {html.escape(low_lbl)}</span><span>50%</span><span>{html.escape(high_lbl)} →</span></div>'
+            f'</div>'
+        )
+
+    title_t = "Big Five (OCEAN) Polygenic Personality Profile" if en else "Big Five (OCEAN) polügeenne isiksuseprofiil"
+    sub_t = (
+        "Neutral EST-calibrated population percentiles relative to the 50% median (higher/lower is neither good nor bad)."
+        if en else
+        "Neutraalsed gnomAD EST rahvastikuprotsentiilid 50% mediaani suhtes (kõrgem või madalam ei ole parem ega halvem)."
+    )
+    disc_t = (
+        "Scientific note: Big Five (OCEAN) polygenic indices derive from large population GWAS studies (Gupta et al. 2024, Lo et al. 2017, Weissbrod et al. 2022) and reflect only modest statistical tendencies (SNP heritability h²_SNP ≈ 5–15%, out-of-sample PGS R² ≈ 1–3%). They are NOT a psychological diagnosis, personality test, or destiny — environment, upbringing, and life experiences shape the vast majority of personality."
+        if en else
+        "Teaduslik märkus: Big Five (OCEAN) polügeensed indeksid põhinevad rahvastiku-GWAS uuringutel (Gupta jt 2024, Lo jt 2017, Weissbrod jt 2022) ja peegeldavad vaid tagasihoidlikku statistilist eelsoodumust (SNP-päritavus h²_SNP ≈ 5–15%, polügeenne seletusvõime R² ≈ 1–3%). Need on neutraalsed populatsiooninihked ega ole psühholoogiline diagnoos, isiksusetest ega ettemääratus — keskkond, kasvatus ja elukogemus kujundavad lõviosa isiksusest."
+    )
+    return (
+        f'<div class="ocean-card" id="ocean-profile">'
+        f'<div class="ocean-hdr"><h3>{html.escape(title_t)}</h3><div class="s">{html.escape(sub_t)}</div></div>'
+        f'<div class="ocean-grid">'
+        f'<div class="ocean-radar-wrap">{svg_radar}</div>'
+        f'<div class="ocean-bars">{"".join(bar_rows)}</div>'
+        f'</div>'
+        f'<div class="callout-note">{html.escape(disc_t)}</div>'
+        f'</div>'
+    )
+
+
 # ---------------------------------------------------------------------------
 # 5. TÄIUSTATUD VÕRGUVABA HTML RAPORT (raport.html)
 # ---------------------------------------------------------------------------
@@ -1231,7 +1382,7 @@ def export_full_html_report(out_dir: Path, topic_labels: dict[str, str], labs_pa
             f'<tbody>{"".join(lrows)}</tbody></table></section>'
         )
 
-    # PGS sektsioon (grupeeritud 7 elundkonna järgi + sooteadlik XX/XY märgis)
+    # PGS sektsioon (grupeeritud 8 elundkonna/kategooria järgi + sooteadlik XX/XY märgis + Big Five SVG)
     pgs_html = ""
     if pgs and pgs.get("models"):
         inferred_sex = (qc or {}).get("inferred_sex")
@@ -1242,13 +1393,27 @@ def export_full_html_report(out_dir: Path, topic_labels: dict[str, str], labs_pa
             grp = tr_pgs_group(grp_raw, lang)
             if grp != last_grp:
                 rows_h.append(f'<tr class="grp-row"><td colspan="5"><b>{html.escape(grp)}</b></td></tr>')
-                if grp_raw == "Naiste tervis ja günekoloogia":
+                if grp_raw in ("Neuroloogia ja neurodegeneratsioon", "Neuroloogia ja uni"):
+                    n_note = (
+                        "Note: SNP arrays and standard short-read VCFs CANNOT measure repeat expansions (e.g., C9orf72 GGGGCC in ALS/FTD or HTT CAG in Huntington's disease); rs3849942 tags the Northern European founder haplotype only. The offline ClinVar screen checks coding variants across major monogenic genes (APP, PSEN1, PSEN2, MAPT, GRN, SOD1, LRRK2, GBA1, PRNP, TARDBP, FUS)."
+                        if en else
+                        "Märkus: SNP-kiibid ja standardsed lühilugemiga VCF-id EI SUUDA mõõta kordusekspansioone (nt C9orf72 GGGGCC ALS/FTD-s või HTT CAG Huntingtoni tõves); rs3849942 tähistab vaid Põhja-Euroopa rajajahaplotüüpi. Võrguvaba ClinVar sõel kontrollib kodeerivaid variante peamistes monogeensetes geenides (APP, PSEN1, PSEN2, MAPT, GRN, SOD1, LRRK2, GBA1, PRNP, TARDBP, FUS)."
+                    )
+                    rows_h.append(f'<tr><td colspan="5" class="s">{n_note}</td></tr>')
+                elif grp_raw == "Naiste tervis ja günekoloogia":
                     w_note = (
                         "Note: Adenomyosis shares estrogen &amp; uterine pathways with endometriosis and fibroids (WNT4/CDC42, ESR1/SYNE1, GREB1, FSHB, TP53 — see the Women's Health panel), but no standalone PGS exists yet; diagnosis is clinical (ultrasound/MRI). PCOS uses Day et al. 2018 14-SNP European GWAS weights; Estonian/Finnish CHEK2 variants are evaluated in the panel."
                         if en else
                         "Märkus: Adenomüoos jagab osaliselt östrogeeni- ja emakakoe geene endometrioosi ja emakamüoomiga (WNT4/CDC42, ESR1/SYNE1, GREB1, FSHB, TP53 — vt paneeli naiste_reproduktiivtervis), kuid eraldi PGS-mudel veel puudub; diagnoos on kliiniline (UH/MRT). PMOS-i indeks põhineb Day jt 2018 14-SNP Euroopa GWAS-il; Eesti/Soome CHEK2 variandid on eraldi paneelis."
                     )
                     rows_h.append(f'<tr><td colspan="5" class="s">{w_note}</td></tr>')
+                elif grp_raw == "Isiksusejooned (Big Five / OCEAN)":
+                    o_note = (
+                        "Note: Neutral population-level polygenic tendencies (h²_SNP ≈ 5–15%, PGS R² ≈ 1–3%). Small statistical shifts only — NOT a psychological diagnosis or destiny (see the Big Five visual profile below)."
+                        if en else
+                        "Märkus: Neutraalsed rahvastikupõhised polügeensed kalduvused (h²_SNP ≈ 5–15%, PGS R² ≈ 1–3%). Väike statistiline nihe — EI OLE psühholoogiline diagnoos ega ettemääratus (vt Big Five visuaalprofiili allpool)."
+                    )
+                    rows_h.append(f'<tr><td colspan="5" class="s">{o_note}</td></tr>')
                 last_grp = grp
             est, nfe = m["stats_est"], m["stats_nfe"]
             pct, pol = est["pct"], m.get("polarity", "neutral")
@@ -1268,8 +1433,9 @@ def export_full_html_report(out_dir: Path, topic_labels: dict[str, str], labs_pa
             ld_badge = ""
             if sp:
                 out_lbl = "Rest of genome" if en else "Muu genoom"
+                sp_name = tr_region_split(sp["name"], lang)
                 sp_line = (
-                    f'<div class="s">{html.escape(sp["name"])}: <b>{fmt_pct(sp["in_region_est"]["pct"], lang)}</b> ({sp["in_region_count"]} SNP) · '
+                    f'<div class="s">{html.escape(sp_name)}: <b>{fmt_pct(sp["in_region_est"]["pct"], lang)}</b> ({sp["in_region_count"]} SNP) · '
                     f'{out_lbl}: <b>{fmt_pct(sp["outside_region_est"]["pct"], lang)}</b> ({sp["outside_region_count"]} SNP)</div>'
                 )
                 if is_mhc_ld and abs(est["z"]) >= 2.0:
@@ -1285,10 +1451,11 @@ def export_full_html_report(out_dir: Path, topic_labels: dict[str, str], labs_pa
                 f'<b>{fmt_pct(pct, lang)}</b> <span class="muted">(Z={est["z"]:+.2f})</span></td>'
                 f'<td>{fmt_pct(nfe["pct"], lang)} <span class="muted">({nfe["z"]:+.2f})</span></td></tr>'
             )
+        ocean_html = _render_ocean_profile_html(pgs["models"], lang=lang)
         pgs_html = (
-            f'<section id="pgs"><h2>{"Polygenic Risk Scores" if en else "Polügeensed skoorid"} ({len(pgs["models"])} {"PGS Catalog models · Northern/Eastern European gnomAD EST &amp; NFE" if en else "PGS Catalogi mudelit · Põhja-/Ida-Euroopa gnomAD EST &amp; NFE"})</h2>'
+            f'<section id="pgs"><h2>{"Polygenic Risk Scores" if en else "Polügeensed skoorid"} ({len(pgs["models"])} {"PGS models · Northern/Eastern European gnomAD EST &amp; NFE" if en else "PGS mudelit · Põhja-/Ida-Euroopa gnomAD EST &amp; NFE"})</h2>'
             f'<table><thead><tr><th>{"Model" if en else "Mudel"}</th><th>{"Trait" if en else "Tunnus"}</th><th>{"SNPs (w²)" if en else "SNP-e (w²)"}</th><th>{"EST Percentile (Z)" if en else "EST protsentiil (Z)"}</th><th>{"NFE Percentile" if en else "NFE protsentiil"}</th></tr></thead>'
-            f'<tbody>{"".join(rows_h)}</tbody></table></section>'
+            f'<tbody>{"".join(rows_h)}</tbody></table>{ocean_html}</section>'
         )
 
     # ClinVar sektsioon (ACMG SF v3.2 + P/LP + Riskifaktorid)
@@ -1362,9 +1529,9 @@ qEl.addEventListener('input',render);tEl.addEventListener('change',render);rende
     page_title = f"Personal Genome Analysis Report ({sample_id})" if en else f"Genoomi analüüsi raport ({sample_id})"
     h1_txt = f"Local Personal Genome Report · {sample_id}" if en else f"Kohalik genoomi analüüsi raport · {sample_id}"
     sub_txt = (
-        f"Generated locally (<code>genoomi_analuusaator.py v3.1</code>, {gen_time}) · {html.escape(build_lbl)} · Northern/Eastern European &amp; Finno-Ugric calibration · Not a medical diagnosis."
+        f"Generated locally (<code>genoomi_analuusaator.py v3.2</code>, {gen_time}) · {html.escape(build_lbl)} · Northern/Eastern European &amp; Finno-Ugric calibration · Not a medical diagnosis."
         if en else
-        f"Genereeritud kohalikult (<code>genoomi_analuusaator.py v3.1</code>, {gen_time}) · {html.escape(build_lbl)} · Põhja-/Ida-Euroopa &amp; soome-ugri fookus · Ei ole meditsiiniline diagnoos."
+        f"Genereeritud kohalikult (<code>genoomi_analuusaator.py v3.2</code>, {gen_time}) · {html.escape(build_lbl)} · Põhja-/Ida-Euroopa &amp; soome-ugri fookus · Ei ole meditsiiniline diagnoos."
     )
     foot_txt = "Runs 100% locally offline — no DNA data leaves your computer." if en else "Töötab 100% kohalikult ilma internetiühenduseta."
 
@@ -1391,6 +1558,19 @@ code{{font-family:ui-monospace,Consolas,monospace;font-size:12px}}
 input,select{{padding:8px 10px;border:1px solid var(--bdr);border-radius:8px;background:var(--card);color:var(--fg);font:inherit}}
 input{{flex:1;min-width:260px}} .tag{{display:inline-block;padding:2px 6px;border-radius:6px;background:var(--tag);font-size:11px;font-weight:600}}
 .tbl-wrap{{overflow-x:auto}} footer{{margin-top:32px;font-size:12px;color:var(--muted)}}
+.ocean-card{{margin-top:16px;background:var(--card);border:1px solid var(--bdr);border-radius:10px;padding:16px}}
+.ocean-hdr h3{{margin:0 0 3px;font-size:16px}}
+.ocean-grid{{display:grid;grid-template-columns:minmax(310px,430px) 1fr;gap:18px;align-items:center;margin-top:12px}}
+@media(max-width:780px){{.ocean-grid{{grid-template-columns:1fr}}}}
+.ocean-radar-wrap{{display:flex;justify-content:center}} .ocean-svg{{width:100%;max-width:430px;height:auto;display:block}}
+.ocean-bars{{display:flex;flex-direction:column;gap:12px}}
+.ocean-row-top{{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:13px;margin-bottom:4px}}
+.ocean-track{{position:relative;height:10px;background:var(--tag);border-radius:99px}}
+.ocean-mid{{position:absolute;left:50%;top:-2px;bottom:-2px;width:2px;background:var(--muted);opacity:.65}}
+.ocean-fill{{position:absolute;top:0;bottom:0;background:var(--pri);opacity:.55;border-radius:99px}}
+.ocean-dot{{position:absolute;top:50%;width:12px;height:12px;border-radius:50%;background:var(--pri);border:2px solid var(--card);transform:translate(-50%,-50%)}}
+.ocean-poles{{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-top:3px}}
+.callout-note{{margin-top:14px;padding:10px 12px;border-left:3px solid var(--pri);background:var(--bg);border-radius:6px;font-size:12px;color:var(--muted)}}
 </style></head><body><div class="wrap">
   <h1>{html.escape(h1_txt)}</h1>
   <div class="muted">{sub_txt}</div>
@@ -1473,7 +1653,7 @@ iframe{{flex:1;min-height:520px;border:1px solid var(--bdr);border-radius:9px;ba
 </style></head><body>
 <div class="layout">
   <div class="side">
-    <h1>{"Genome Analyzer v3.1" if en else "Genoomi-uurija v3.1"}</h1>
+    <h1>{"Genome Analyzer v3.2" if en else "Genoomi-uurija v3.2"}</h1>
     <div style="font-size:12px;color:var(--muted)">{"100% local (127.0.0.1) · data never leaves your PC" if en else "100% kohalik (127.0.0.1) · andmed ei lahku arvutist"}</div>
     <h2>{"Files &amp; Settings" if en else "Failid ja seaded"}</h2>
     <label>{"DNA file (VCF, 23andMe, MyHeritage, AncestryDNA, .zip)" if en else "DNA fail (VCF, 23andMe, MyHeritage, AncestryDNA, .zip)"}</label>
@@ -1487,15 +1667,15 @@ iframe{{flex:1;min-height:520px;border:1px solid var(--bdr);border-radius:9px;ba
     <label>{"Lab results JSON (optional)" if en else "Laborianalüüside JSON (valikuline)"}</label>
     <input id="labs" value="{html.escape(str(default_labs) if default_labs else '')}" placeholder="vereanaluusid.naide.json">
     <label>{"Optional PGS IDs (e.g. PGS012581,PGS002274)" if en else "Valikuline PGS ID filter (nt PGS012581,PGS002274)"}</label>
-    <input id="pgs_ids" placeholder="{"Blank = all 39 models" if en else "Tühi = kõik 39 mudelit"}">
+    <input id="pgs_ids" placeholder="{"Blank = all 48 models" if en else "Tühi = kõik 48 mudelit"}">
     <label>{"Organ system or gene (for panels)" if en else "Elundkond või geen (paneelidele)"}</label>
-    <input id="filter" placeholder="{"e.g. APOE, WNT4 or CYP2C19" if en else "nt naiste_reproduktiivtervis või APOE"}">
+    <input id="filter" placeholder="{"e.g. APOE, SOD1, WSCD2 or CYP2C19" if en else "nt neurodegeneratsioon, isiksusejooned_ocean või APOE"}">
     <h2>{"Run Analysis" if en else "Käivita analüüs"}</h2>
     <div class="btns">
       <button class="pri" onclick="runCmd('all')">▶ {"Run ALL (offline)" if en else "Käivita KÕIK (offline)"}</button>
       <button onclick="runCmd('qc')">QC &amp; ROH</button>
-      <button onclick="runCmd('panels')">{"15 Systems" if en else "15 Elundkonda"}</button>
-      <button onclick="runCmd('pgs')">{"39 PGS Scores" if en else "39 PGS skoori"}</button>
+      <button onclick="runCmd('panels')">{"17 Systems" if en else "17 Elundkonda"}</button>
+      <button onclick="runCmd('pgs')">{"48 PGS Scores" if en else "48 PGS skoori"}</button>
       <button onclick="runCmd('pgx')">{"CPIC Card" if en else "CPIC Ravimikaart"}</button>
       <button onclick="runCmd('clinvar')">{"ClinVar Screen" if en else "ClinVar sõel"}</button>
       <button onclick="runCmd('ancestry')">Y-DNA / mtDNA</button>

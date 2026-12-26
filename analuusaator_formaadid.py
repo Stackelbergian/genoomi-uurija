@@ -271,9 +271,11 @@ TOPIC_LABELS = {
         "endokrinoloogia_ja_hormoonid": "Endokrinoloogia ja hormoonid",
         "farmakogeneetika": "Farmakogeneetika (CPIC ravimid)",
         "immuunsus_ja_poletik": "Immuunsus, põletik ja hingamisteed",
+        "isiksusejooned_ocean": "Isiksusejooned (Big Five / OCEAN)",
         "naiste_reproduktiivtervis": "Naiste reproduktiivtervis ja günekoloogia",
         "narvisusteem_ja_uni": "Närvisüsteem, mälu ja uni",
         "neerud_ja_uroloogia": "Neerud ja uroloogia",
+        "neurodegeneratsioon": "Neurodegeneratsioon ja aju vananemine",
         "onkoloogia_ja_vahiennetus": "Onkoloogia ja vähiennetus",
         "parilikud_kandlusvariandid": "Pärilikud kandlusvariandid (Põhja-/Ida-Euroopa)",
         "paritolu_ja_evolutsioon": "Päritolu ja evolutsioon",
@@ -288,9 +290,11 @@ TOPIC_LABELS = {
         "endokrinoloogia_ja_hormoonid": "Endocrinology & Hormones",
         "farmakogeneetika": "Pharmacogenetics (CPIC)",
         "immuunsus_ja_poletik": "Immunity, Inflammation & Respiratory",
+        "isiksusejooned_ocean": "Personality Traits (Big Five / OCEAN)",
         "naiste_reproduktiivtervis": "Women's Reproductive & Gynecological Health",
         "narvisusteem_ja_uni": "Neurology, Cognition & Sleep",
         "neerud_ja_uroloogia": "Renal & Urology",
+        "neurodegeneratsioon": "Neurodegeneration & Brain Aging",
         "onkoloogia_ja_vahiennetus": "Oncology & Cancer Prevention",
         "parilikud_kandlusvariandid": "Hereditary Carrier Screen (N/E European)",
         "paritolu_ja_evolutsioon": "Ancestry & Evolution",
@@ -332,6 +336,10 @@ PGS_LABELS_EN = {
     "PGS004247": "Cutaneous Melanoma",
     "PGS004116": "Alzheimer's Disease",
     "PGS004924": "Parkinson's Disease",
+    "PGS001827": "All-Cause Dementia",
+    "PGS001831": "Multiple Sclerosis (MS)",
+    "ALS_GWAS15": "Amyotrophic Lateral Sclerosis (ALS · 15-SNP GWAS)",
+    "LBD_GWAS5": "Lewy Body Dementia (LBD · 5-SNP GWAS)",
     "PGS003859": "Insomnia",
     "PGS000336": "Chronotype (Morningness)",
     "PGS001322": "Glaucoma",
@@ -342,6 +350,11 @@ PGS_LABELS_EN = {
     "PGS001032": "Uterine Fibroids (Leiomyoma)",
     "PCOS_GWAS14": "Polycystic Ovary Syndrome (PCOS · 14-SNP GWAS)",
     "PGS002821": "Age at Natural Menopause",
+    "OCEAN_O_GWAS": "Openness to Experience (O · 7-SNP GWAS)",
+    "OCEAN_C_GWAS": "Conscientiousness (C · 9-SNP GWAS)",
+    "OCEAN_E_GWAS": "Extraversion (E · 16-SNP GWAS)",
+    "OCEAN_A_GWAS": "Agreeableness (A · 6-SNP GWAS)",
+    "PGS002561": "Neuroticism (N · PGS002561)",
 }
 
 PGS_GROUPS_EN = {
@@ -349,9 +362,11 @@ PGS_GROUPS_EN = {
     "Ainevahetus ja toitumine": "Metabolism & Nutrition",
     "Immuunsus ja liigesed": "Immunity, Respiratory & Joints",
     "Onkoloogia (sõeluuring)": "Oncology (Screening)",
+    "Neuroloogia ja neurodegeneratsioon": "Neurology & Neurodegeneration",
     "Neuroloogia ja uni": "Neurology & Sleep",
     "Silmad, seedetrakt ja luustik": "Eyes, GI & Skeletal",
     "Naiste tervis ja günekoloogia": "Women's Health & Gynecology",
+    "Isiksusejooned (Big Five / OCEAN)": "Personality Traits (Big Five / OCEAN)",
     "Muu": "Other",
 }
 
@@ -491,6 +506,31 @@ def tr_pgs_label(model: dict, lang: str = "et") -> str:
 
 def tr_pgs_group(group_et: str, lang: str = "et") -> str:
     return PGS_GROUPS_EN.get(group_et, group_et) if lang == "en" else group_et
+
+
+REGION_SPLIT_EN = {
+    "APOE regioon (chr19)": "APOE region (chr19)",
+    "ABCG5/8 piirkond": "ABCG5/8 region",
+    "FADS1/2/3 klaster": "FADS1/2/3 cluster",
+    "MHC (HLA-DRB1 ala)": "MHC (HLA-DRB1 region)",
+    "MHC (HLA-C*06 ala)": "MHC (HLA-C*06 region)",
+    "MHC (HLA-B*27 ala)": "MHC (HLA-B*27 region)",
+    "MHC (HLA-DQ2/DQ8 ala)": "MHC (HLA-DQ2/DQ8 region)",
+    "MHC (HLA-DRB1*15:01 ala)": "MHC (HLA-DRB1*15:01 region)",
+}
+
+
+def tr_region_split(name_et: str, lang: str = "et") -> str:
+    if lang != "en":
+        return name_et
+    if name_et in REGION_SPLIT_EN:
+        return REGION_SPLIT_EN[name_et]
+    return (
+        name_et.replace(" ala)", " region)")
+        .replace(" regioon", " region")
+        .replace(" piirkond", " region")
+        .replace(" klaster", " cluster")
+    )
 
 
 def sex_context_badge(sex_specific: Optional[str], inferred_sex: Optional[str], lang: str = "et") -> tuple[str, str]:

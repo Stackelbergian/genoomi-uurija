@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """
-Ühtne kohalik genoomi analüsaator v3.0 (GRCh37 & GRCh38 · Põhja-/Ida-Euroopa & soome-ugri fookus)
+Ühtne kohalik genoomi analüsaator v3.2 (GRCh37 & GRCh38 · Põhja-/Ida-Euroopa & soome-ugri fookus)
 ==================================================================================================
 Välissõltuvusteta Python 3.9+ tööriist (ainult standardteek), mis koondab:
   - qc       : VCF kvaliteedikontroll, automaatne GRCh37/38 tuvastus, sugu, hõredad kromosoomid ja F_ROH
-  - panels   : ~590+ kureeritud markerit 14 tasakaalustatud elundkonnas + Põhja-/Ida-Euroopa rajajamutatsioonid
+  - panels   : 700 kureeritud markerit 17 tasakaalustatud elundkonnas (sh neurodegeneratsioon ja Big Five / OCEAN)
   - pgx      : CPIC farmakogeneetika mootor + prinditav 1-leheline kakskeelne ravimikaart
-  - pgs      : 32 tasakaalustatud PGS Catalogi mudelit üle kõigi elundkondade (gnomAD EST/FIN/NFE)
+  - pgs      : 48 tasakaalustatud PGS-mudelit üle 8 kategooria (gnomAD EST/FIN/NFE, GRCh37 & GRCh38)
   - clinvar  : Võrguvaba kogu genoomi ClinVar (ACMG SF v3.2 + P/LP + riskifaktorid + ravimivastus + kaitse)
   - rare     : mtDNA patogeensete kohtade, chrX ja 12 peamise ACMG/kliinilise geeni katvuse audit
   - ancestry : Y-DNA (täis-ISOGG) ja mtDNA (täis-PhyloTree 17 + rCRS) haplogrupid
@@ -44,6 +44,7 @@ from analuusaator_formaadid import (
     parse_vcf_gt,
     sex_context_badge,
     tr_pgs_label,
+    tr_region_split,
     tr_topic,
 )
 from analuusaator_lisad import (
@@ -186,23 +187,7 @@ CLINICAL_GENE_WINDOWS = [
     ("PAH", "12", 103_232_104, 103_352_186, 102_836_885, 102_958_441, "Fenüülketonuuria — Balti/Ida-Euroopa rajaja R408W"),
 ]
 
-TOPIC_LABELS_ET = {
-    "ainevahetus_ja_toitumine": "Ainevahetus ja toitumine",
-    "endokrinoloogia_ja_hormoonid": "Endokrinoloogia ja hormoonid",
-    "farmakogeneetika": "Farmakogeneetika (CPIC ravimid)",
-    "immuunsus_ja_poletik": "Immuunsus, põletik ja hingamisteed",
-    "naiste_reproduktiivtervis": "Naiste reproduktiivtervis ja günekoloogia",
-    "narvisusteem_ja_uni": "Närvisüsteem, mälu ja uni",
-    "neerud_ja_uroloogia": "Neerud ja uroloogia",
-    "onkoloogia_ja_vahiennetus": "Onkoloogia ja vähiennetus",
-    "parilikud_kandlusvariandid": "Pärilikud kandlusvariandid (Põhja-/Ida-Euroopa)",
-    "paritolu_ja_evolutsioon": "Päritolu ja evolutsioon",
-    "seedetrakt_ja_maks": "Seedetrakt, maks ja sapiteed",
-    "silmad_ja_nahk": "Silmad ja nahk",
-    "suda_ja_veresoonkond": "Süda ja veresoonkond",
-    "tugi_ja_liikumiselundkond": "Tugi- ja liikumiselundkond",
-    "veregrupid_ja_tunnused": "Veregrupid ja igapäevatunnused",
-}
+TOPIC_LABELS_ET = TOPIC_LABELS["et"]
 
 MYVARIANT_FIELDS = (
     "dbsnp.rsid,dbsnp.chrom,dbsnp.hg19,dbsnp.ref,dbsnp.alt,"
@@ -776,7 +761,7 @@ def compute_qc_and_roh(raw_data: dict[str, Any]) -> dict[str, Any]:
 
 
 # ---------------------------------------------------------------------------
-# 2. Paneelid (563 markerit, 34 puhast teemat + kliinilised tõlgendused)
+# 2. Paneelid (700 markerit, 17 puhast teemat + kliinilised tõlgendused)
 # ---------------------------------------------------------------------------
 
 
@@ -929,7 +914,7 @@ def render_panels_markdown(panel_res: dict[str, Any], lang: str = "et") -> str:
 
 
 # ---------------------------------------------------------------------------
-# 3. Polügeensed skoorid (16 sisseehitatud mudelit + GRCh37/GRCh38)
+# 3. Polügeensed skoorid (48 sisseehitatud mudelit + GRCh37/GRCh38)
 # ---------------------------------------------------------------------------
 
 
@@ -989,10 +974,15 @@ def fetch_pgs_metadata(pgs_id: str, offline: bool) -> dict[str, Any]:
 
 def parse_pgs_file(gz_path: Path, invert_sign: bool = False) -> list[dict[str, Any]]:
     variants: list[dict[str, Any]] = []
+    orig_is_37 = False
     with gzip.open(gz_path, "rt", encoding="utf-8", errors="replace") as gz:
         cols = None
         for line in gz:
             if line.startswith("#"):
+                if line.lower().startswith("#genome_build="):
+                    gb = line.split("=", 1)[1].strip().lower()
+                    if any(tok in gb for tok in ("grch37", "hg19", "b37", "ncbi37")):
+                        orig_is_37 = True
                 continue
             parts = line.rstrip("\r\n").split("\t")
             if cols is None:
@@ -1003,6 +993,9 @@ def parse_pgs_file(gz_path: Path, invert_sign: bool = False) -> list[dict[str, A
             pos_s = (r.get("hm_pos") or r.get("chr_position") or "").strip()
             if ch not in AUTO_CHROMS or not pos_s.isdigit():
                 continue
+            orig_ch = norm_chrom(r.get("chr_name") or ch)
+            orig_pos_s = (r.get("chr_position") or "").strip()
+            pos37 = int(orig_pos_s) if (orig_is_37 and orig_ch == ch and orig_pos_s.isdigit()) else None
             ea = (r.get("effect_allele") or "").strip().upper()
             oa = (r.get("other_allele") or r.get("hm_inferOtherAllele") or "").strip().upper()
             try:
@@ -1021,7 +1014,7 @@ def parse_pgs_file(gz_path: Path, invert_sign: bool = False) -> list[dict[str, A
                         pgs_af = val
                 except ValueError:
                     pass
-            variants.append({"chrom": ch, "pos": int(pos_s), "rsid": rsid, "ea": ea, "oa": oa, "w": w, "pgs_af": pgs_af})
+            variants.append({"chrom": ch, "pos": int(pos_s), "pos37": pos37, "rsid": rsid, "ea": ea, "oa": oa, "w": w, "pgs_af": pgs_af})
     return variants
 
 
@@ -1192,6 +1185,8 @@ def score_pgs_models(prepared_models: list[dict[str, Any]], raw_data: dict[str, 
             af_rec = af_by_pos.get(f"{ch}:{pos}:{ea}") if build == "GRCh37" else None
             if not af_rec and v["rsid"]:
                 af_rec = af_by_rs.get(f"{v['rsid']}:{ea}")
+            if not af_rec and v.get("pos37"):
+                af_rec = af_by_pos.get(f"{ch}:{v['pos37']}:{ea}")
             if af_rec and af_rec.get("nfe") is not None and 0.0 < af_rec["nfe"] < 1.0:
                 p_nfe = af_rec["nfe"]
                 p_fin = af_rec["fin"] if (af_rec.get("fin") is not None and 0.0 < af_rec["fin"] < 1.0) else p_nfe
@@ -1233,6 +1228,7 @@ def score_pgs_models(prepared_models: list[dict[str, Any]], raw_data: dict[str, 
             "label_et": m.get("label_et", m["pgs_id"]), "author": m.get("author", ""),
             "group": m.get("group", "Muu"), "polarity": m.get("polarity", "neutral"),
             "sex_specific": m.get("sex_specific"),
+            "ocean_trait": m.get("ocean_trait"),
             "invert_sign": bool(m.get("invert_sign", False)), "note_et": m.get("note_et", ""),
             "total_snps": len(variants), "matched_snps": len(scored), "typed_snps": n_typed,
             "imputed_snps": n_imp, "w2_coverage_pct": w2_cov, "mean_max_gp": mean_gp,
@@ -1275,10 +1271,35 @@ def render_pgs_markdown(pgs_res: dict[str, Any], lang: str = "et", inferred_sex:
             is_hla = ("MHC" in sp["name"] or "HLA" in sp["name"])
             ld_hint = (" *(HLA/LD inflation — interpret non-MHC primarily)*" if en else " *(HLA/LD võimendus — hinda eeskätt muu genoomi skoori)*") if is_hla else ""
             out_lbl = "Rest of genome" if en else "Muu genoom"
-            note = f"{sp['name']}: {fmt_pct(sp['in_region_est']['pct'], lang)} ({sp['in_region_count']} SNP) | {out_lbl}: **{fmt_pct(sp['outside_region_est']['pct'], lang)}** ({sp['outside_region_count']} SNP){ld_hint}"
+            sp_name = tr_region_split(sp["name"], lang)
+            note = f"{sp_name}: {fmt_pct(sp['in_region_est']['pct'], lang)} ({sp['in_region_count']} SNP) | {out_lbl}: **{fmt_pct(sp['outside_region_est']['pct'], lang)}** ({sp['outside_region_count']} SNP){ld_hint}"
         lines.append(
             f"| `{r['pgs_id']}` | **{tr_pgs_label(r, lang)}** | {est['n']}/{r['total_snps']} | {fmt_num(r['w2_coverage_pct'], 1, '%', lang)} | "
             f"**{fmt_pct(est['pct'], lang)}** ({est['z']:+.2f}) | {fmt_pct(nfe['pct'], lang)} ({nfe['z']:+.2f}) | {fmt_pct(np_est['pct'], lang)} | {note} |"
+        )
+    has_neuro = any(
+        r.get("group") in ("Neuroloogia ja neurodegeneratsioon", "Neuroloogia ja uni")
+        or r.get("pgs_id") in ("PGS004116", "PGS004924", "PGS001827", "PGS001831", "ALS_GWAS15", "LBD_GWAS5")
+        for r in pgs_res["models"]
+    )
+    has_ocean = any(
+        r.get("ocean_trait") in ("O", "C", "E", "A", "N")
+        or r.get("group") == "Isiksusejooned (Big Five / OCEAN)"
+        for r in pgs_res["models"]
+    )
+    if has_neuro or has_ocean:
+        lines.append("")
+    if has_neuro:
+        lines.append(
+            "> **Neurodegeneration caveat:** SNP arrays and standard short-read VCFs CANNOT measure repeat expansions (`C9orf72` GGGGCC in ALS/FTD, `HTT` CAG in Huntington's disease); `rs3849942` tags the Northern European founder haplotype only. Offline `ClinVar` screens coding variants in major monogenic genes (`APP`, `PSEN1`, `PSEN2`, `MAPT`, `GRN`, `SOD1`, `LRRK2`, `GBA1`, `PRNP`, `TARDBP`, `FUS`)."
+            if en else
+            "> **Neurodegeneratsiooni märkus:** SNP-kiibid ja standardsed lühilugemiga VCF-id EI SUUDA mõõta kordusekspansioone (`C9orf72` GGGGCC ALS/FTD-s, `HTT` CAG Huntingtoni tõves); `rs3849942` tähistab vaid Põhja-Euroopa rajajahaplotüüpi. Võrguvaba `ClinVar` sõel kontrollib kodeerivaid variante peamistes monogeensetes geenides (`APP`, `PSEN1`, `PSEN2`, `MAPT`, `GRN`, `SOD1`, `LRRK2`, `GBA1`, `PRNP`, `TARDBP`, `FUS`)."
+        )
+    if has_ocean:
+        lines.append(
+            "> **Big Five (OCEAN) scientific note:** Polygenic personality indices reflect modest statistical tendencies (`h²_SNP ≈ 5–15%`, out-of-sample `PGS R² ≈ 1–3%`). These neutral shifts are NOT a psychological diagnosis, personality test, or destiny — environment, upbringing, and life experiences account for the vast majority of personality variation."
+            if en else
+            "> **Big Five (OCEAN) teaduslik märkus:** Isiksusejoonte polügeensed indeksid peegeldavad vaid tagasihoidlikku statistilist eelsoodumust (`h²_SNP ≈ 5–15%`, polügeenne seletusvõime `R² ≈ 1–3%`). Need neutraalsed populatsiooninihked EI OLE psühholoogiline diagnoos ega ettemääratus — keskkond, kasvatus ja elukogemus kujundavad lõviosa isiksusest."
         )
     lines.append("")
     return "\n".join(lines)
@@ -1618,7 +1639,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     p = argparse.ArgumentParser(
         prog="genoomi_analuusaator.py",
-        description="Ühtne kohalik genoomi analüsaator v3.1 (VCF, 23andMe, MyHeritage, AncestryDNA; GRCh37 & GRCh38; --lang et|en): QC/ROH, 15 elundkonda (sh naiste reproduktiivtervis), CPIC ravimikaart, 39 PGS mudelit, ClinVar/ACMG SF v3.2, päritolu, 2 genoomi võrdlus, laborid ja kohalik veebiliides.",
+        description="Ühtne kohalik genoomi analüsaator v3.2 (VCF, 23andMe, MyHeritage, AncestryDNA; GRCh37 & GRCh38; --lang et|en): QC/ROH, 17 elundkonda (sh naiste reproduktiivtervis, neurodegeneratsioon ja Big Five / OCEAN), CPIC ravimikaart, 48 PGS mudelit, ClinVar/ACMG SF v3.2, päritolu, 2 genoomi võrdlus, laborid ja kohalik veebiliides.",
     )
     p.add_argument("--vcf", "--input", "-i", dest="vcf", type=str, default=None, help="Sisend DNA-fail (.vcf, .vcf.gz, 23andMe/AncestryDNA .txt, MyHeritage .csv või .zip).")
     p.add_argument("--imputed-dir", type=str, default=None, help="Valikuline Beagle imputeeritud kaust (imputed_chr1..22.vcf.gz).")
@@ -1632,15 +1653,15 @@ def build_parser() -> argparse.ArgumentParser:
     sub = p.add_subparsers(dest="cmd", required=True, help="Vali alamkäsk")
     sub.add_parser("qc", parents=[common], help="VCF kvaliteedikontroll, GRCh37/38 tuvastus, sugu ja ROH (F_ROH).")
 
-    sp_pan = sub.add_parser("panels", parents=[common], help="Kureeritud markerite analüüs 15 tasakaalustatud elundkonnas + tõlgendused.")
-    sp_pan.add_argument("--topic", type=str, default=None, help="Filtreeri elundkonna järgi (komaga eraldatud, nt farmakogeneetika,naiste_reproduktiivtervis).")
-    sp_pan.add_argument("--gene", type=str, default=None, help="Filtreeri geeni, rsID või märksõna järgi (nt APOE, CYP2C19, WNT4).")
-    sp_pan.add_argument("--list-topics", action="store_true", help="Kuva kõik 15 elundkonnakategooriat.")
+    sp_pan = sub.add_parser("panels", parents=[common], help="Kureeritud markerite analüüs 17 tasakaalustatud elundkonnas + tõlgendused.")
+    sp_pan.add_argument("--topic", type=str, default=None, help="Filtreeri elundkonna järgi (komaga eraldatud, nt neurodegeneratsioon,isiksusejooned_ocean,farmakogeneetika).")
+    sp_pan.add_argument("--gene", type=str, default=None, help="Filtreeri geeni, rsID või märksõna järgi (nt APOE, CYP2C19, SOD1, WSCD2).")
+    sp_pan.add_argument("--list-topics", action="store_true", help="Kuva kõik 17 elundkonnakategooriat.")
 
     sub.add_parser("pgx", parents=[common], help="CPIC farmakogeneetika mootor + prinditav 1-lk ravimikaart (MD + HTML).")
 
-    sp_pgs = sub.add_parser("pgs", parents=[common], help="39 tasakaalustatud (või uute) PGS Catalogi skooride arvutus (gnomAD EST/FIN/NFE).")
-    sp_pgs.add_argument("--ids", type=str, default=None, help="Komaga eraldatud PGS ID-d (vaikimisi kõik 39 mudelit).")
+    sp_pgs = sub.add_parser("pgs", parents=[common], help="48 tasakaalustatud (või uute) PGS skooride arvutus (gnomAD EST/FIN/NFE, GRCh37 & GRCh38).")
+    sp_pgs.add_argument("--ids", type=str, default=None, help="Komaga eraldatud PGS ID-d (vaikimisi kõik 48 mudelit).")
     sp_pgs.add_argument("--offline", action="store_true", help="Keela internetipäringud ja kasuta ainult kohalikku vahemälu.")
 
     sp_cv = sub.add_parser("clinvar", parents=[common], help="Võrguvaba kogu genoomi ClinVar (ACMG SF v3.2 + P/LP + riskifaktorid + ravimivastus) sõel.")
@@ -1664,9 +1685,9 @@ def build_parser() -> argparse.ArgumentParser:
     sp_ui.add_argument("--port", type=int, default=8765, help="Kohalik port (vaikimisi 8765).")
     sp_ui.add_argument("--no-browser", action="store_true", help="Ära ava brauserit automaatselt.")
 
-    sp_all = sub.add_parser("all", parents=[common], help="Käivita KÕIK analüüsid (qc + 15 elundkonda + pgx + 39 pgs + clinvar + rare + ancestry + HTML).")
-    sp_all.add_argument("--ids", type=str, default=None, help="Valikuline PGS ID-de loend (vaikimisi kõik 39 mudelit).")
-    sp_all.add_argument("--offline", action="store_true", help="Keela PGS internetipäringud (kõik 39 mudelit töötavad niikuinii võrguvabalt).")
+    sp_all = sub.add_parser("all", parents=[common], help="Käivita KÕIK analüüsid (qc + 17 elundkonda + pgx + 48 pgs + clinvar + rare + ancestry + HTML).")
+    sp_all.add_argument("--ids", type=str, default=None, help="Valikuline PGS ID-de loend (vaikimisi kõik 48 mudelit).")
+    sp_all.add_argument("--offline", action="store_true", help="Keela PGS internetipäringud (kõik 48 mudelit töötavad niikuinii võrguvabalt).")
     sp_all.add_argument("--online-rare", action="store_true", help="Käivita ka myvariant.info online-audit.")
     sp_all.add_argument("--clinvar-imputed", action="store_true", help="Kaasa ClinVar sõela ka imputeeritud kromosoomid (GP >= 0.90).")
 
@@ -1748,7 +1769,7 @@ def main(argv: Optional[list[str]] = None) -> int:
     imp_dir = resolve_imputed_dir(args.imputed_dir, args.no_imputed, build)
     t0 = time.time()
 
-    print(f"=== Genoomi-uurija v3.1 | käsk: {args.cmd} | vorming: {in_fmt} | versioon: {build} | keel: {lang} ===")
+    print(f"=== Genoomi-uurija v3.2 | käsk: {args.cmd} | vorming: {in_fmt} | versioon: {build} | keel: {lang} ===")
     print(f"  Sisendfail    : {vcf_path}")
     print(f"  Imputeering   : {imp_dir if imp_dir else 'ei kasutata (ainult sisendfail)'}")
     print(f"  Väljundkaust  : {out_dir}")

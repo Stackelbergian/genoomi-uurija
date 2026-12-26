@@ -1,4 +1,4 @@
-GENOOMI ANALÜSAATOR v3.1 — KASUTUSJUHEND (GRCh37 & GRCh38 · ET & EN)
+GENOOMI ANALÜSAATOR v3.2 — KASUTUSJUHEND (GRCh37 & GRCh38 · ET & EN)
 ====================================================================
 
 Ühtne, välissõltuvusteta Python 3.9+ genoomianalüüsi tööriist (ainult standardteek)
@@ -17,11 +17,11 @@ KAUSTA SISU
 - genoomi_analuusaator.py   : Peamine käivitatav skript (kõik 11 alamkäsku)
 - analuusaator_formaadid.py : Universaalne DNA-lugeja (VCF/23andMe/MyHeritage/Ancestry) + ET/EN lokaliseerimine
 - analuusaator_lisad.py     : CPIC ravimikaart, ClinVar sõel, võrdlus, laborid ja kohalik veebiliides
-- paneelid.json             : 636 kureeritud markerit 15 tasakaalustatud elundkonnas (sh naiste reproduktiivtervis; GRCh37 + GRCh38)
-- pgs_mudelid.json          : 39 tasakaalustatud PGS mudelit (sh endometrioos, emakamüoom, PMOS/PCOS, menopaus, munasarja-/endomeetriumivähk, hüpotüreoos)
+- paneelid.json             : 700 kureeritud markerit 17 tasakaalustatud elundkonnas (sh naiste reproduktiivtervis, neurodegeneratsioon ja Big Five / OCEAN; GRCh37 + GRCh38)
+- pgs_mudelid.json          : 48 tasakaalustatud PGS mudelit (sh dementsus, MS, ALS, LBD ja kõik 5 Big Five / OCEAN isiksusejoont)
 - vereanaluusid.naide.json  : Väljamõeldud näidisfail laboritulemuste liidestamiseks
 - .gitignore                : Välistab tulemused/, *.vcf*, *.cdoc ja isikliku vereanaluusid.json faili
-- pgs_cache/                : 39 PGS mudeli kaalud + 7 786 gnomAD EST/FIN/NFE sagedust (100% offline)
+- pgs_cache/                : 48 PGS mudeli kaalud (GRCh37 + GRCh38) + 8 812 gnomAD EST/FIN/NFE sagedust (100% offline)
 - viited/                   : ISOGG Y-DNA puu, PhyloTree 17 mtDNA puu + rCRS, ClinVar GRCh37 & GRCh38 indeksid
 - tests/test_analyzer.py    : Automaattestid (`python -m unittest discover -s tests -v`)
 
@@ -37,16 +37,16 @@ KIIRE KÄIVITUS (PowerShell / terminal)
    python .\genoomi_analuusaator.py all -i "tee\MyHeritage_raw_dna.csv" --offline --lang en
 
    Loob kausta `tulemused/`:
-   - raport.html                (täisraport: kliinilised leiud, CPIC, laborid, 39 PGS, ClinVar, 15 elundkonna otsing)
+   - raport.html                (täisraport: kliinilised leiud, CPIC, laborid, 48 PGS + Big Five SVG profiil, ClinVar, 17 elundkonna otsing)
    - pgx_ravimikaart.html       (prinditav 1-leheline kakskeelne ET/EN CPIC ravimikaart)
    - clinvar_soel.md            (kogu genoomi ClinVar: ACMG SF v3.2 + P/LP + riskifaktorid + ravimivastus + kaitse)
-   - pgs_kokkuvote.md           (39 PGS mudeli koondtabel gnomAD EST ja NFE protsentiilidega + XX/XY märgised)
-   - paneelid_kokkuvote.md      (15 elundkonna kureeritud markerid koos tõlgendustega)
+   - pgs_kokkuvote.md           (48 PGS mudeli koondtabel gnomAD EST ja NFE protsentiilidega + XX/XY märgised)
+   - paneelid_kokkuvote.md      (17 elundkonna kureeritud markerid koos tõlgendustega)
    - qc_ja_roh.json, paritolu_kokkuvote.json, haruldased_ja_mt_chrx.json
 
 3) VALIKULISED ALAMKÄSUD:
    python .\genoomi_analuusaator.py panels --list-topics
-   python .\genoomi_analuusaator.py panels -i "genoom.vcf.gz" --topic naiste_reproduktiivtervis,farmakogeneetika
+   python .\genoomi_analuusaator.py panels -i "genoom.vcf.gz" --topic neurodegeneratsioon,isiksusejooned_ocean,naiste_reproduktiivtervis
    python .\genoomi_analuusaator.py panels -i "genoom.vcf.gz" --gene APOE
    python .\genoomi_analuusaator.py pgx -i "genome_23andme.zip" --lang en
    python .\genoomi_analuusaator.py pgs -i "genoom.vcf.gz" --ids PGS012581,PGS002274,PGS000004
