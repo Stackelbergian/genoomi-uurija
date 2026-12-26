@@ -508,6 +508,44 @@ def tr_pgs_group(group_et: str, lang: str = "et") -> str:
     return PGS_GROUPS_EN.get(group_et, group_et) if lang == "en" else group_et
 
 
+PGS_DIRECTION_HINTS = {
+    "et": {
+        "PGS002821": "↑ suurem % = hilisem menopaus (~52+ a, pikem munasarjareserv) · ↓ väiksem % = varasem (<49 a; keskmine ~50–51 a)",
+        "PGS000336": "↑ suurem % = hommikuinimene · ↓ väiksem % = õhtuinimene / öökull",
+        "PGS004610": "↑ suurem % = geneetiliselt kõrgem KMI · ↓ väiksem % = madalam KMI",
+        "OCEAN_O_GWAS": "↑ uudishimulik / loov · ↓ praktiline / tavapärane",
+        "OCEAN_C_GWAS": "↑ süsteemne / distsiplineeritud · ↓ paindlik / spontaanne",
+        "OCEAN_E_GWAS": "↑ seltskondlik / energiline · ↓ rahulik / vaikne",
+        "OCEAN_A_GWAS": "↑ usaldav / koostööaldis · ↓ otsekohene / analüütiline",
+        "PGS002561": "↑ tundlikum / reaktiivsem · ↓ rahulikum / stabiilsem",
+    },
+    "en": {
+        "PGS002821": "↑ higher % = later natural menopause (~52+ yrs, longer ovarian reserve) · ↓ lower % = earlier (<49 yrs; avg ~50–51 yrs)",
+        "PGS000336": "↑ higher % = morning person · ↓ lower % = evening person / night owl",
+        "PGS004610": "↑ higher % = genetically higher BMI · ↓ lower % = lower BMI",
+        "OCEAN_O_GWAS": "↑ curious / creative · ↓ practical / conventional",
+        "OCEAN_C_GWAS": "↑ structured / disciplined · ↓ flexible / spontaneous",
+        "OCEAN_E_GWAS": "↑ outgoing / energetic · ↓ reserved / quiet",
+        "OCEAN_A_GWAS": "↑ trusting / cooperative · ↓ direct / analytical",
+        "PGS002561": "↑ sensitive / reactive · ↓ calm / resilient",
+    },
+}
+
+
+def pgs_direction_hint(pgs_id: str, polarity: str = "risk", lang: str = "et") -> str:
+    """Tagastab selge üherealise skaala suunaselgituse mitte-haiguslike / neutraalsete ja kasulike PGS-ide jaoks."""
+    tbl = PGS_DIRECTION_HINTS.get(lang, PGS_DIRECTION_HINTS["et"])
+    if pgs_id in tbl:
+        return tbl[pgs_id]
+    if polarity == "good":
+        return (
+            "↑ higher % = higher (favorable) level · ↓ lower % = genetically lower level"
+            if lang == "en"
+            else "↑ suurem % = kõrgem (soodsam) tase · ↓ väiksem % = geneetiliselt madalam tase"
+        )
+    return ""
+
+
 REGION_SPLIT_EN = {
     "APOE regioon (chr19)": "APOE region (chr19)",
     "ABCG5/8 piirkond": "ABCG5/8 region",

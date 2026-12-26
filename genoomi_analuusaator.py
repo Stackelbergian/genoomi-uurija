@@ -42,6 +42,7 @@ from analuusaator_formaadid import (
     iter_dna_variants,
     open_dna_stream,
     parse_vcf_gt,
+    pgs_direction_hint,
     sex_context_badge,
     tr_pgs_label,
     tr_region_split,
@@ -1261,7 +1262,7 @@ def render_pgs_markdown(pgs_res: dict[str, Any], lang: str = "et", inferred_sex:
     ]
     for r in pgs_res["models"]:
         est, nfe, np_est = r["stats_est"], r["stats_nfe"], r["stats_nopal_est"]
-        note = "" if en else r.get("note_et", "")
+        note = pgs_direction_hint(r["pgs_id"], r.get("polarity", "risk"), lang) if en else (pgs_direction_hint(r["pgs_id"], r.get("polarity", "risk"), lang) or r.get("note_et", ""))
         s_badge, _ = sex_context_badge(r.get("sex_specific"), inferred_sex, lang)
         if s_badge:
             s_tag = f" *({s_badge} — {'carrier/offspring' if en else 'kandlus/järglastele'})*"

@@ -37,6 +37,7 @@ from analuusaator_formaadid import (
     fmt_num,
     fmt_pct,
     iter_dna_variants,
+    pgs_direction_hint,
     sex_context_badge,
     tr_pgs_group,
     tr_pgs_label,
@@ -1419,14 +1420,13 @@ def export_full_html_report(out_dir: Path, topic_labels: dict[str, str], labs_pa
             pct, pol = est["pct"], m.get("polarity", "neutral")
             sp = m.get("region_split")
             is_mhc_ld = bool(sp and ("MHC" in sp.get("name", "") or "HLA" in sp.get("name", "")))
-            display_pct = sp["outside_region_est"]["pct"] if (is_mhc_ld and abs(est["z"]) >= 2.5) else pct
             s_badge, s_tip = sex_context_badge(m.get("sex_specific"), inferred_sex, lang)
             if s_badge:
                 bar_col = "#64748b"
             elif pol == "risk":
-                bar_col = "var(--err)" if display_pct >= 80 else ("var(--warn)" if display_pct >= 60 else "var(--ok)")
+                bar_col = "var(--err)" if pct >= 80 else ("var(--warn)" if pct >= 60 else "var(--ok)")
             elif pol == "good":
-                bar_col = "var(--err)" if display_pct <= 20 else ("var(--warn)" if display_pct <= 40 else "var(--ok)")
+                bar_col = "var(--err)" if pct <= 20 else ("var(--warn)" if pct <= 40 else "var(--ok)")
             else:
                 bar_col = "var(--pri)"
             sp_line = ""
@@ -1442,18 +1442,26 @@ def export_full_html_report(out_dir: Path, topic_labels: dict[str, str], labs_pa
                     tip = "Dense HLA/MHC linkage block (LD) inflation — interpret non-MHC score primarily" if en else "Tiheda HLA/MHC aheldusploki (LD) mõju — hinda eeskätt muu genoomi skoori"
                     ld_badge = f' <span class="badge b-neu" title="{tip}">HLA/LD</span>'
             sex_html = f' <span class="badge b-neu" title="{html.escape(s_tip)}">{html.escape(s_badge)}</span>' if s_badge else ""
+            hint_txt = pgs_direction_hint(m["pgs_id"], pol, lang)
+            hint_line = f'<div class="s">{html.escape(hint_txt)}</div>' if hint_txt else ""
             mlbl = tr_pgs_label(m, lang)
             rows_h.append(
                 f'<tr><td><code>{html.escape(m["pgs_id"])}</code></td>'
-                f'<td><b>{html.escape(mlbl)}</b>{ld_badge}{sex_html}{sp_line}</td>'
+                f'<td><b>{html.escape(mlbl)}</b>{ld_badge}{sex_html}{hint_line}{sp_line}</td>'
                 f'<td>{est["n"]}/{m["total_snps"]} <span class="muted">({fmt_num(m["w2_coverage_pct"], 1, "%", lang)})</span></td>'
-                f'<td style="min-width:175px"><div class="bar-wrap"><div class="bar" style="width:{min(max(display_pct,2),100)}%;background:{bar_col}"></div></div>'
+                f'<td style="min-width:175px"><div class="bar-wrap"><div class="bar" style="width:{min(max(pct,2),100)}%;background:{bar_col}"></div></div>'
                 f'<b>{fmt_pct(pct, lang)}</b> <span class="muted">(Z={est["z"]:+.2f})</span></td>'
                 f'<td>{fmt_pct(nfe["pct"], lang)} <span class="muted">({nfe["z"]:+.2f})</span></td></tr>'
             )
         ocean_html = _render_ocean_profile_html(pgs["models"], lang=lang)
+        pgs_legend = (
+            "How to read percentiles: for diseases, higher % = higher genetic risk (green = lower, red = higher); for protective biomarkers (HDL, omega-3, vitamin D), higher % = higher level; for neutral traits (blue bar, e.g. menopause age, chronotype, BMI, Big Five), the sub-label explains the ↑/↓ scale direction."
+            if en else
+            "Kuidas protsentiili lugeda: haigustel tähendab suurem % kõrgemat geneetilist riski (roheline = madalam, punane = kõrgem); kasulikel näitajatel (HDL, oomega-3, D-vitamiin) tähendab suurem % kõrgemat taset; neutraalsetel tunnustel (sinine riba — nt menopausi iga, ööpäevarütm, KMI, Big Five) näitab alapealkiri ↑/↓ skaala suunda."
+        )
         pgs_html = (
             f'<section id="pgs"><h2>{"Polygenic Risk Scores" if en else "Polügeensed skoorid"} ({len(pgs["models"])} {"PGS models · Northern/Eastern European gnomAD EST &amp; NFE" if en else "PGS mudelit · Põhja-/Ida-Euroopa gnomAD EST &amp; NFE"})</h2>'
+            f'<p class="s" style="margin:-6px 0 10px">{html.escape(pgs_legend)}</p>'
             f'<table><thead><tr><th>{"Model" if en else "Mudel"}</th><th>{"Trait" if en else "Tunnus"}</th><th>{"SNPs (w²)" if en else "SNP-e (w²)"}</th><th>{"EST Percentile (Z)" if en else "EST protsentiil (Z)"}</th><th>{"NFE Percentile" if en else "NFE protsentiil"}</th></tr></thead>'
             f'<tbody>{"".join(rows_h)}</tbody></table>{ocean_html}</section>'
         )
