@@ -1,4 +1,4 @@
-# Isiklikud DNA-failid, laborid ja genereeritud raportid — ÄRA KUNAGI COMMITI!
+# Isiklikud DNA-failid ja genereeritud raportid — ÄRA KUNAGI COMMITI!
 tulemused/
 tulemused_*/
 *.vcf
@@ -17,7 +17,11 @@ tulemused_*/
 vereanaluusid.json
 labs.json
 minu_*.json
+HANDOFF.md
 __pycache__/
 *.pyc
+*.egg-info/
+build/
+dist/
 .DS_Store
 Thumbs.db

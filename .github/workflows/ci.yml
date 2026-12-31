@@ -25,15 +25,70 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: Set up Python ${{ matrix.python-version }}
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: ${{ matrix.python-version }}
 
-      - name: Byte-compile Python modules
-        run: python -m py_compile genoomi_analuusaator.py analuusaator_lisad.py analuusaator_formaadid.py tests/test_analyzer.py
+      - name: Validate pyproject.toml and zero external dependencies
+        shell: bash
+        run: |
+          python - <<'PY'
+          import pathlib, sys
+          raw = pathlib.Path("pyproject.toml").read_text(encoding="utf-8")
+          if sys.version_info >= (3, 11):
+              import tomllib
+              cfg = tomllib.loads(raw)
+              assert cfg["project"]["name"] == "genoomi-uurija"
+              assert cfg["project"]["dependencies"] == [], "External dependencies are forbidden"
+              assert "genoomi-uurija" in cfg["project"]["scripts"]
+          else:
+              assert "dependencies = []" in raw
+              assert 'genoomi-uurija = "genoomi_uurija.cli:main"' in raw
+          print("pyproject.toml OK")
+          PY
+
+      - name: Byte-compile all Python modules
+        shell: bash
+        run: python -m py_compile genoomi_uurija/*.py genoomi_analuusaator.py analuusaator_formaadid.py analuusaator_lisad.py tests/test_analyzer.py
+
+      - name: Verify editable package install and CLI entry point
+        shell: bash
+        run: |
+          python -m pip install --quiet --upgrade "setuptools>=77.0"
+          python -m pip install --no-deps --no-build-isolation -e .
+          genoomi-uurija --version
+
+      - name: OPSEC / Privacy leak check
+        shell: bash
+        run: |
+          python - <<'PY'
+          import pathlib, re, subprocess, sys
+          tracked = subprocess.check_output(["git", "ls-files"], text=True).splitlines()
+          forbidden_ext = (".vcf", ".vcf.gz", ".bcf", ".cdoc", ".bam", ".cram")
+          forbidden_names = {"vereanaluusid.json", "labs.json"}
+          bad = []
+          email_re = re.compile(r"[a-zA-Z0-9._%+-]+@gmail\.com", re.I)
+          home_re = re.compile(r"(?:C:\\Users\\|/Users/|/home/)(?!path\\|example|user)[A-Za-z0-9._-]{3,}", re.I)
+          for rel in tracked:
+              p = pathlib.Path(rel)
+              low = rel.lower()
+              if low.startswith("tulemused/") or p.name.lower() in forbidden_names or any(low.endswith(e) for e in forbidden_ext):
+                  bad.append(f"Forbidden tracked data file: {rel}")
+                  continue
+              if p.suffix.lower() in (".py", ".md", ".txt", ".json", ".toml", ".yml", ".yaml", ".html"):
+                  txt = p.read_text(encoding="utf-8", errors="replace")
+                  if email_re.search(txt):
+                      bad.append(f"Email leak in {rel}")
+                  if home_re.search(txt):
+                      bad.append(f"Home path leak in {rel}")
+          if bad:
+              print("\n".join(bad), file=sys.stderr)
+              sys.exit(1)
+          print(f"OPSEC check passed ({len(tracked)} tracked files, 0 leaks)")
+          PY
 
       - name: Run stdlib unittest suite
-        run: python -m unittest discover -s tests -v
+        run: python -W default -m unittest discover -s tests -v

@@ -1,5 +1,5 @@
 {
-  "schema_version": 3,
+  "schema_version": 4,
   "genome_builds": [
     "GRCh37",
     "GRCh38"
@@ -13,7 +13,18 @@
       "polarity": "risk",
       "invert_sign": false,
       "group": "Süda ja veresoonkond",
-      "note_et": "169 üle-genoomset koronaartõve tipplookust (J Intern Med 2024)."
+      "note_et": "169 üle-genoomset koronaartõve tipplookust (Zheng J 2024, J Intern Med; sh LPA, CDKN2B-AS1, PCSK9, LDLR, SORT1).",
+      "label_en": "Coronary Artery Disease (CAD)",
+      "power_tier": "moderate",
+      "or_per_sd": 1.62,
+      "sd_shift_et": null,
+      "sd_shift_en": null,
+      "sd_shift_val": null,
+      "sd_shift_unit_et": null,
+      "sd_shift_unit_en": null,
+      "metric_et": "OR/SD ≈ 1,62 · AUC ≈ 0,69",
+      "metric_en": "OR/SD ≈ 1.62 · AUC ≈ 0.69",
+      "note_en": "169 genome-wide coronary artery disease lead loci (Zheng J 2024, J Intern Med; incl. LPA, CDKN2B-AS1, PCSK9, LDLR, SORT1)."
     },
     {
       "pgs_id": "PGS020005",
@@ -23,7 +34,18 @@
       "polarity": "risk",
       "invert_sign": false,
       "group": "Süda ja veresoonkond",
-      "note_et": "166 SNP-i kodade virvendusarütmia mudel (Nat Med 2024)."
+      "note_et": "166 SNP-i kodade virvendusarütmia polügeenne mudel (Lennon NJ 2024, Nat Med; PITX2 4q25, ZFHX3, KCNN3 jt).",
+      "label_en": "Atrial Fibrillation (AFib)",
+      "power_tier": "moderate",
+      "or_per_sd": 1.58,
+      "sd_shift_et": null,
+      "sd_shift_en": null,
+      "sd_shift_val": null,
+      "sd_shift_unit_et": null,
+      "sd_shift_unit_en": null,
+      "metric_et": "OR/SD ≈ 1,58 · AUC ≈ 0,67",
+      "metric_en": "OR/SD ≈ 1.58 · AUC ≈ 0.67",
+      "note_en": "166-SNP atrial fibrillation polygenic model (Lennon NJ 2024, Nat Med; PITX2 4q25, ZFHX3, KCNN3 & cardiac conduction loci)."
     },
     {
       "pgs_id": "PGS000665",
@@ -33,7 +55,18 @@
       "polarity": "risk",
       "invert_sign": false,
       "group": "Süda ja veresoonkond",
-      "note_et": "32 sõltumatut insuldi tippmarkerit (Circulation 2020)."
+      "note_et": "32 sõltumatut isheemilise insuldi tippmarkerit (Marston NA 2020, Circulation; PITX2, HDAC9, ABO, SH2B3 jt).",
+      "label_en": "Ischemic Stroke",
+      "power_tier": "moderate",
+      "or_per_sd": 1.32,
+      "sd_shift_et": null,
+      "sd_shift_en": null,
+      "sd_shift_val": null,
+      "sd_shift_unit_et": null,
+      "sd_shift_unit_en": null,
+      "metric_et": "HR/SD ≈ 1,32 · C-indeks ≈ 0,65",
+      "metric_en": "HR/SD ≈ 1.32 · C-index ≈ 0.65",
+      "note_en": "32 independent ischemic stroke lead variants (Marston NA 2020, Circulation; PITX2, HDAC9, ABO, SH2B3 & vascular loci)."
     },
     {
       "pgs_id": "PGS003456",
@@ -43,7 +76,18 @@
       "polarity": "risk",
       "invert_sign": false,
       "group": "Süda ja veresoonkond",
-      "note_et": "273 SNP-i venoosse tromboosi riskimudel."
+      "note_et": "273 SNP-i venoosse tromboembolismi riskimudel (Folsom AR 2023; F5 Leiden, F2, ABO, FGG, F11, PROCR jt).",
+      "label_en": "Venous Thromboembolism (VTE)",
+      "power_tier": "moderate",
+      "or_per_sd": 1.55,
+      "sd_shift_et": null,
+      "sd_shift_en": null,
+      "sd_shift_val": null,
+      "sd_shift_unit_et": null,
+      "sd_shift_unit_en": null,
+      "metric_et": "HR/SD ≈ 1,55 · AUC ≈ 0,66",
+      "metric_en": "HR/SD ≈ 1.55 · AUC ≈ 0.66",
+      "note_en": "273-SNP venous thromboembolism risk score (Folsom AR 2023; F5 Leiden, F2, ABO, FGG, F11, PROCR & coagulation loci)."
     },
     {
       "pgs_id": "PGS005321",
@@ -53,7 +97,18 @@
       "polarity": "risk",
       "invert_sign": false,
       "group": "Süda ja veresoonkond",
-      "note_et": "240 SNP-i süstoolse vererõhu mudel."
+      "note_et": "240 SNP-i süstoolse vererõhu polügeenne mudel (Türkmen D 2025; ATP2B1, NPR3, CYP17A1, MTHFR, SH2B3 jt).",
+      "label_en": "Systolic Blood Pressure (SBP)",
+      "power_tier": "moderate",
+      "or_per_sd": null,
+      "sd_shift_et": "+3,5 mmHg per +1 SD",
+      "sd_shift_en": "+3.5 mmHg per +1 SD",
+      "sd_shift_val": 3.5,
+      "sd_shift_unit_et": "mmHg",
+      "sd_shift_unit_en": "mmHg",
+      "metric_et": "R² ≈ 6%",
+      "metric_en": "R² ≈ 6%",
+      "note_en": "240-SNP systolic blood pressure polygenic model (Turkmen D 2025; ATP2B1, NPR3, CYP17A1, MTHFR, SH2B3 & vascular tone loci)."
     },
     {
       "pgs_id": "PGS005317",
@@ -63,7 +118,18 @@
       "polarity": "risk",
       "invert_sign": false,
       "group": "Süda ja veresoonkond",
-      "note_et": "297 SNP-i diastoolse vererõhu mudel."
+      "note_et": "297 SNP-i diastoolse vererõhu polügeenne mudel (Türkmen D 2025; SH2B3, ATXN2, FES, ATP2B1, ULK4 jt).",
+      "label_en": "Diastolic Blood Pressure (DBP)",
+      "power_tier": "moderate",
+      "or_per_sd": null,
+      "sd_shift_et": "+2,1 mmHg per +1 SD",
+      "sd_shift_en": "+2.1 mmHg per +1 SD",
+      "sd_shift_val": 2.1,
+      "sd_shift_unit_et": "mmHg",
+      "sd_shift_unit_en": "mmHg",
+      "metric_et": "R² ≈ 6%",
+      "metric_en": "R² ≈ 6%",
+      "note_en": "297-SNP diastolic blood pressure polygenic model (Turkmen D 2025; SH2B3, ATXN2, FES, ATP2B1, ULK4 & arteriolar resistance loci)."
     },
     {
       "pgs_id": "PGS000313",
@@ -73,7 +139,18 @@
       "polarity": "risk",
       "invert_sign": false,
       "group": "Süda ja veresoonkond",
-      "note_et": "49 tingimuslikku SNP-i LPA regioonis; kinnita korra elus vereprooviga."
+      "note_et": "49 tingimuslikku SNP-i LPA regioonis (Xie T 2020; kringle IV-2 kordusvariatsiooni ja apo(a) taseme polügeenne mudel).",
+      "label_en": "Lipoprotein(a) / Lp(a)",
+      "power_tier": "high",
+      "or_per_sd": null,
+      "sd_shift_et": "+32 nmol/L per +1 SD",
+      "sd_shift_en": "+32 nmol/L per +1 SD",
+      "sd_shift_val": 32.0,
+      "sd_shift_unit_et": "nmol/L",
+      "sd_shift_unit_en": "nmol/L",
+      "metric_et": "R² ≈ 39% (väga kõrge päritavus)",
+      "metric_en": "R² ≈ 39% (very high heritability)",
+      "note_en": "49 conditional SNPs across the LPA locus (Xie T 2020; captures kringle IV-2 repeat architecture and genetically determined Lp(a) level)."
     },
     {
       "pgs_id": "PGS002274",
@@ -83,7 +160,18 @@
       "polarity": "risk",
       "invert_sign": false,
       "group": "Ainevahetus ja toitumine",
-      "note_et": "279 SNP-i polügeenne LDL-kolesterooli mudel."
+      "note_et": "279 SNP-i polügeenne LDL-kolesterooli mudel (Groenland EH 2022; APOE, LDLR, APOB, PCSK9, SORT1, ABCG5/8).",
+      "label_en": "LDL Cholesterol",
+      "power_tier": "high",
+      "or_per_sd": null,
+      "sd_shift_et": "+0,32 mmol/L per +1 SD",
+      "sd_shift_en": "+0.32 mmol/L per +1 SD",
+      "sd_shift_val": 0.32,
+      "sd_shift_unit_et": "mmol/L",
+      "sd_shift_unit_en": "mmol/L",
+      "metric_et": "R² ≈ 12%",
+      "metric_en": "R² ≈ 12%",
+      "note_en": "279-SNP polygenic LDL cholesterol model (Groenland EH 2022; APOE, LDLR, APOB, PCSK9, SORT1, ABCG5/8)."
     },
     {
       "pgs_id": "PGS012516",
@@ -93,7 +181,18 @@
       "polarity": "good",
       "invert_sign": false,
       "group": "Ainevahetus ja toitumine",
-      "note_et": "Kõrgem protsentiil tähendab geneetiliselt kõrgemat HDL taset."
+      "note_et": "482 SNP-i HDL-kolesterooli mudel (Huang YJ 2026; CETP, LIPC, LIPG, LPL, ABCA1 — kõrgem protsentiil = geneetiliselt kõrgem HDL).",
+      "label_en": "HDL Cholesterol",
+      "power_tier": "high",
+      "or_per_sd": null,
+      "sd_shift_et": "+0,14 mmol/L per +1 SD",
+      "sd_shift_en": "+0.14 mmol/L per +1 SD",
+      "sd_shift_val": 0.14,
+      "sd_shift_unit_et": "mmol/L",
+      "sd_shift_unit_en": "mmol/L",
+      "metric_et": "R² ≈ 12%",
+      "metric_en": "R² ≈ 12%",
+      "note_en": "482-SNP HDL cholesterol model (Huang YJ 2026; CETP, LIPC, LIPG, LPL, ABCA1 — higher percentile reflects genetically higher HDL)."
     },
     {
       "pgs_id": "PGS000312",
@@ -103,7 +202,18 @@
       "polarity": "risk",
       "invert_sign": false,
       "group": "Ainevahetus ja toitumine",
-      "note_et": "190 SNP-i triglütseriidide taseme mudel."
+      "note_et": "190 SNP-i triglütseriidide taseme mudel (Xie T 2020; LPL, APOA5, TRIB1, GCKR, ANGPTL3).",
+      "label_en": "Triglycerides (TG)",
+      "power_tier": "moderate",
+      "or_per_sd": null,
+      "sd_shift_et": "+0,24 mmol/L per +1 SD",
+      "sd_shift_en": "+0.24 mmol/L per +1 SD",
+      "sd_shift_val": 0.24,
+      "sd_shift_unit_et": "mmol/L",
+      "sd_shift_unit_en": "mmol/L",
+      "metric_et": "R² ≈ 7%",
+      "metric_en": "R² ≈ 7%",
+      "note_en": "190-SNP serum triglycerides polygenic score (Xie T 2020; LPL, APOA5, TRIB1, GCKR, ANGPTL3)."
     },
     {
       "pgs_id": "PGS003729",
@@ -113,7 +223,18 @@
       "polarity": "risk",
       "invert_sign": false,
       "group": "Ainevahetus ja toitumine",
-      "note_et": "293 tippgeeni 2. tüüpi diabeedi mudel (Diabetologia 2023)."
+      "note_et": "293 tipplookuse 2. tüüpi diabeedi mudel (Wedekind LE 2023, Diabetologia; TCF7L2, SLC30A8, CDKAL1, IGF2BP2, KCNQ1, FTO).",
+      "label_en": "Type 2 Diabetes (T2D)",
+      "power_tier": "high",
+      "or_per_sd": 1.72,
+      "sd_shift_et": null,
+      "sd_shift_en": null,
+      "sd_shift_val": null,
+      "sd_shift_unit_et": null,
+      "sd_shift_unit_en": null,
+      "metric_et": "OR/SD ≈ 1,72 · AUC ≈ 0,73",
+      "metric_en": "OR/SD ≈ 1.72 · AUC ≈ 0.73",
+      "note_en": "293-locus Type 2 diabetes polygenic model (Wedekind LE 2023, Diabetologia; TCF7L2, SLC30A8, CDKAL1, IGF2BP2, KCNQ1, FTO)."
     },
     {
       "pgs_id": "PGS004610",
@@ -123,7 +244,18 @@
       "polarity": "neutral",
       "invert_sign": false,
       "group": "Ainevahetus ja toitumine",
-      "note_et": "306 SNP-i kehamassiindeksi polügeenne mudel."
+      "note_et": "306 SNP-i kehamassiindeksi polügeenne mudel (Hawkes G 2023; FTO, MC4R, TMEM18, SEC16B, BDNF, ADCY3).",
+      "label_en": "Body Mass Index (BMI)",
+      "power_tier": "moderate",
+      "or_per_sd": null,
+      "sd_shift_et": "+1,3 kg/m² per +1 SD",
+      "sd_shift_en": "+1.3 kg/m² per +1 SD",
+      "sd_shift_val": 1.3,
+      "sd_shift_unit_et": "kg/m²",
+      "sd_shift_unit_en": "kg/m²",
+      "metric_et": "R² ≈ 8%",
+      "metric_en": "R² ≈ 8%",
+      "note_en": "306-SNP body mass index polygenic model (Hawkes G 2023; FTO, MC4R, TMEM18, SEC16B, BDNF, ADCY3)."
     },
     {
       "pgs_id": "PGS012571",
@@ -141,7 +273,18 @@
         "start38": 61530000,
         "end38": 62040000
       },
-      "note_et": "Kõrgem protsentiil tähendab geneetiliselt kõrgemat oomega-3 taset."
+      "note_et": "214 SNP-i polüküllastumata oomega-3 rasvhapete mudel (Xu H 2026; FADS1/2/3 desaturaaside klaster ja ELOVL2).",
+      "label_en": "Omega-3 Fatty Acids",
+      "power_tier": "moderate",
+      "or_per_sd": null,
+      "sd_shift_et": "+0,28 SD (EPA/DHA tase) per +1 PGS-SD",
+      "sd_shift_en": "+0.28 SD (circulating EPA/DHA) per +1 PGS-SD",
+      "sd_shift_val": 0.28,
+      "sd_shift_unit_et": "SD",
+      "sd_shift_unit_en": "SD",
+      "metric_et": "R² ≈ 7%",
+      "metric_en": "R² ≈ 7%",
+      "note_en": "214-SNP circulating omega-3 fatty acid model (Xu H 2026; FADS1/2/3 desaturase cluster and ELOVL2 — higher percentile = higher level)."
     },
     {
       "pgs_id": "PGS019960",
@@ -151,7 +294,18 @@
       "polarity": "good",
       "invert_sign": false,
       "group": "Ainevahetus ja toitumine",
-      "note_et": "Kõrgem protsentiil tähendab geneetiliselt kõrgemat D-vitamiini taset."
+      "note_et": "62 SNP-i 25-OH-D-vitamiini taseme mudel (Chen X 2024; GC, DHCR7, CYP2R1, CYP24A1 — kõrgem protsentiil = geneetiliselt kõrgem baastase).",
+      "label_en": "Vitamin D (25-OH-D)",
+      "power_tier": "moderate",
+      "or_per_sd": null,
+      "sd_shift_et": "+4,5 nmol/L per +1 SD",
+      "sd_shift_en": "+4.5 nmol/L per +1 SD",
+      "sd_shift_val": 4.5,
+      "sd_shift_unit_et": "nmol/L",
+      "sd_shift_unit_en": "nmol/L",
+      "metric_et": "R² ≈ 6%",
+      "metric_en": "R² ≈ 6%",
+      "note_en": "62-SNP serum 25-OH vitamin D polygenic model (Chen X 2024; GC, DHCR7, CYP2R1, CYP24A1 — higher percentile = genetically higher baseline)."
     },
     {
       "pgs_id": "PGS004252",
@@ -161,7 +315,18 @@
       "polarity": "risk",
       "invert_sign": false,
       "group": "Immuunsus ja liigesed",
-      "note_et": "212 üle-genoomset astma riskilookust."
+      "note_et": "212 üle-genoomset astma riskilookust (Zhu Y 2024; GSDMB/ORMDL3 17q21, IL33, IL1RL1, TSLP, GATA3).",
+      "label_en": "Asthma",
+      "power_tier": "moderate",
+      "or_per_sd": 1.42,
+      "sd_shift_et": null,
+      "sd_shift_en": null,
+      "sd_shift_val": null,
+      "sd_shift_unit_et": null,
+      "sd_shift_unit_en": null,
+      "metric_et": "OR/SD ≈ 1,42 · AUC ≈ 0,63",
+      "metric_en": "OR/SD ≈ 1.42 · AUC ≈ 0.63",
+      "note_en": "212 genome-wide asthma susceptibility loci (Zhu Y 2024; GSDMB/ORMDL3 17q21, IL33, IL1RL1, TSLP, GATA3)."
     },
     {
       "pgs_id": "PGS004133",
@@ -179,7 +344,18 @@
         "start38": 25000000,
         "end38": 34000000
       },
-      "note_et": "155 SNP-i reumatoidartriidi mudel (AJHG 2024)."
+      "note_et": "155 SNP-i reumatoidartriidi mudel (Monti R 2024, AJHG; hinda HLA-DRB1 Shared Epitope ja mitte-MHC osa eraldi).",
+      "label_en": "Rheumatoid Arthritis",
+      "power_tier": "high",
+      "or_per_sd": 1.75,
+      "sd_shift_et": null,
+      "sd_shift_en": null,
+      "sd_shift_val": null,
+      "sd_shift_unit_et": null,
+      "sd_shift_unit_en": null,
+      "metric_et": "OR/SD ≈ 1,75 · AUC ≈ 0,72",
+      "metric_en": "OR/SD ≈ 1.75 · AUC ≈ 0.72",
+      "note_en": "155-SNP rheumatoid arthritis model (Monti R 2024, AJHG; evaluate HLA-DRB1 Shared Epitope and non-MHC polygenic background separately)."
     },
     {
       "pgs_id": "PGS005307",
@@ -197,7 +373,18 @@
         "start38": 25000000,
         "end38": 34000000
       },
-      "note_et": "64 üle-genoomset psoriaasi lookust (Genome Med 2025)."
+      "note_et": "65 üle-genoomset psoriaasi lookust (Saklatvala JR 2025, Genome Med; HLA-C*06:02, IL23R, TYK2, TRAF3IP2, TNFAIP3, IFIH1).",
+      "label_en": "Psoriasis",
+      "power_tier": "high",
+      "or_per_sd": 1.85,
+      "sd_shift_et": null,
+      "sd_shift_en": null,
+      "sd_shift_val": null,
+      "sd_shift_unit_et": null,
+      "sd_shift_unit_en": null,
+      "metric_et": "OR/SD ≈ 1,85 · AUC ≈ 0,74",
+      "metric_en": "OR/SD ≈ 1.85 · AUC ≈ 0.74",
+      "note_en": "65 genome-wide psoriasis susceptibility loci (Saklatvala JR 2025, Genome Med; HLA-C*06:02, IL23R, TYK2, TRAF3IP2, TNFAIP3, IFIH1)."
     },
     {
       "pgs_id": "PGS001876",
@@ -215,7 +402,18 @@
         "start38": 25000000,
         "end38": 34000000
       },
-      "note_et": "MHC-regioonis on tugev aheldus (LD); hinda mitte-MHC osa eraldi."
+      "note_et": "85 SNP-i anküloseeriva spondüliidi mudel (Privé F 2022); MHC-regioonis on tugev LD — vaata HLA-B*27 × ERAP1 × IL23R süvaanalüüsi ja mitte-MHC skoori.",
+      "label_en": "Ankylosing Spondylitis",
+      "power_tier": "high",
+      "or_per_sd": 2.5,
+      "sd_shift_et": null,
+      "sd_shift_en": null,
+      "sd_shift_val": null,
+      "sd_shift_unit_et": null,
+      "sd_shift_unit_en": null,
+      "metric_et": "OR/SD ≈ 2,50 · AUC ≈ 0,85 (koos HLA-B*27-ga)",
+      "metric_en": "OR/SD ≈ 2.50 · AUC ≈ 0.85 (incl. HLA-B*27)",
+      "note_en": "85-SNP ankylosing spondylitis model (Privé F 2022); strong MHC linkage disequilibrium — inspect HLA-B*27 × ERAP1 × IL23R epistasis and non-MHC score separately."
     },
     {
       "pgs_id": "PGS000316",
@@ -233,7 +431,47 @@
         "start38": 25000000,
         "end38": 34000000
       },
-      "note_et": "53 SNP-i tsöliaakia mudel (hinda HLA ja mitte-HLA eraldi)."
+      "note_et": "38 SNP-i tsöliaakia mudel (Sharp SA 2020); hinda HLA-DQ2.5/DQ8/DQ2.2 haplotüüpe ja mitte-MHC genoomi eraldi.",
+      "label_en": "Celiac Disease",
+      "power_tier": "high",
+      "or_per_sd": 2.35,
+      "sd_shift_et": null,
+      "sd_shift_en": null,
+      "sd_shift_val": null,
+      "sd_shift_unit_et": null,
+      "sd_shift_unit_en": null,
+      "metric_et": "OR/SD ≈ 2,35 · AUC ≈ 0,88",
+      "metric_en": "OR/SD ≈ 2.35 · AUC ≈ 0.88",
+      "note_en": "38-SNP celiac disease risk score (Sharp SA 2020); interpret HLA-DQ2.5/DQ8/DQ2.2 permissiveness alongside non-MHC loci."
+    },
+    {
+      "pgs_id": "PGS004117",
+      "key": "type1_diabetes",
+      "label_et": "1. tüüpi diabeet (T1D)",
+      "author": "Monti R (2024)",
+      "polarity": "risk",
+      "invert_sign": false,
+      "group": "Immuunsus ja liigesed",
+      "region_split": {
+        "name": "MHC (HLA-DR3/DR4-DQ2/DQ8 ala)",
+        "chrom": "6",
+        "start": 25000000,
+        "end": 34000000,
+        "start38": 25000000,
+        "end38": 34000000
+      },
+      "note_et": "131 SNP-i autoimmuunse 1. tüüpi diabeedi mudel (Monti R 2024, AJHG; hinda HLA-DR3/DR4/DR15 koostoimet, INS, PTPN22, IL2RA ja muu genoomi skoori koos).",
+      "label_en": "Type 1 Diabetes (T1D)",
+      "power_tier": "high",
+      "or_per_sd": 2.35,
+      "sd_shift_et": null,
+      "sd_shift_en": null,
+      "sd_shift_val": null,
+      "sd_shift_unit_et": null,
+      "sd_shift_unit_en": null,
+      "metric_et": "OR/SD ≈ 2,35 · AUC ≈ 0,86 (koos HLA-DR/DQ-ga)",
+      "metric_en": "OR/SD ≈ 2.35 · AUC ≈ 0.86 (incl. HLA-DR/DQ)",
+      "note_en": "131-SNP autoimmune Type 1 diabetes model (Monti R 2024, AJHG; interpret non-linear HLA-DR3/DR4/DR15 haplotype synergy, INS, PTPN22, IL2RA, and non-MHC score together)."
     },
     {
       "pgs_id": "PGS000759",
@@ -243,7 +481,18 @@
       "polarity": "risk",
       "invert_sign": false,
       "group": "Immuunsus ja liigesed",
-      "note_et": "140 SNP-i kilpnäärme alatalitluse / Hashimoto türeoidiidi mudel (kinnita TSH ja TPO-Ab vereprooviga)."
+      "note_et": "140 SNP-i autoimmuunse kilpnäärme alatalitluse / Hashimoto türeoidiidi mudel (Khan Z 2021; PTPN22, CTLA4, SH2B3, FOXE1, STAT4, HLA-DQA1).",
+      "label_en": "Hypothyroidism (Hashimoto / Thyroid)",
+      "power_tier": "moderate",
+      "or_per_sd": 1.52,
+      "sd_shift_et": null,
+      "sd_shift_en": null,
+      "sd_shift_val": null,
+      "sd_shift_unit_et": null,
+      "sd_shift_unit_en": null,
+      "metric_et": "HR/SD ≈ 1,52 · AUC ≈ 0,65",
+      "metric_en": "HR/SD ≈ 1.52 · AUC ≈ 0.65",
+      "note_en": "140-SNP autoimmune hypothyroidism / Hashimoto thyroiditis polygenic model (Khan Z 2021; PTPN22, CTLA4, SH2B3, FOXE1, STAT4, HLA-DQA1)."
     },
     {
       "pgs_id": "PGS004114",
@@ -253,7 +502,18 @@
       "polarity": "risk",
       "invert_sign": false,
       "group": "Immuunsus ja liigesed",
-      "note_et": "248 SNP-i podagra riskimudel (AJHG 2024)."
+      "note_et": "248 SNP-i podagra ja kusihappe ainevahetuse riskimudel (Monti R 2024, AJHG; SLC2A9, ABCG2 Q141K, SLC22A12, GCKR).",
+      "label_en": "Gout & Serum Urate",
+      "power_tier": "high",
+      "or_per_sd": 1.75,
+      "sd_shift_et": null,
+      "sd_shift_en": null,
+      "sd_shift_val": null,
+      "sd_shift_unit_et": null,
+      "sd_shift_unit_en": null,
+      "metric_et": "OR/SD ≈ 1,75 · AUC ≈ 0,71",
+      "metric_en": "OR/SD ≈ 1.75 · AUC ≈ 0.71",
+      "note_en": "248-SNP gout and urate transport polygenic risk model (Monti R 2024, AJHG; SLC2A9, ABCG2 Q141K, SLC22A12, GCKR)."
     },
     {
       "pgs_id": "PGS000004",
@@ -264,7 +524,18 @@
       "invert_sign": false,
       "sex_specific": "XX",
       "group": "Onkoloogia (sõeluuring)",
-      "note_et": "Klassikaline 313 SNP-i rinnavähi polügeenne mudel."
+      "note_et": "Klassikaline BCAC 313 SNP-i rinnavähi polügeenne mudel (Mavaddat N 2019, AJHG; FGFR2, TOX3, MAP3K1, CHEK2; BRCA1/2 sõelutakse eraldi ClinVar-is).",
+      "label_en": "Breast Cancer",
+      "power_tier": "moderate",
+      "or_per_sd": 1.61,
+      "sd_shift_et": null,
+      "sd_shift_en": null,
+      "sd_shift_val": null,
+      "sd_shift_unit_et": null,
+      "sd_shift_unit_en": null,
+      "metric_et": "OR/SD ≈ 1,61 · AUC ≈ 0,65",
+      "metric_en": "OR/SD ≈ 1.61 · AUC ≈ 0.65",
+      "note_en": "Landmark BCAC 313-SNP breast cancer polygenic risk model (Mavaddat N 2019, AJHG; FGFR2, TOX3, MAP3K1, CHEK2; monogenic BRCA1/2 screened separately in ClinVar)."
     },
     {
       "pgs_id": "PGS003394",
@@ -275,7 +546,18 @@
       "invert_sign": false,
       "sex_specific": "XX",
       "group": "Onkoloogia (sõeluuring)",
-      "note_et": "36 SNP-i epiteliaalse munasarjavähi mudel (OCAC 2022); BRCA1/2 ja PALB2 sõelutakse eraldi ClinVar-is."
+      "note_et": "36 SNP-i epiteliaalse munasarjavähi mudel (Dareng EO 2022, OCAC); haruldased BRCA1/2, RAD51C/D ja PALB2 variandid sõelutakse eraldi ClinVar-is.",
+      "label_en": "Ovarian Cancer (Epithelial)",
+      "power_tier": "moderate",
+      "or_per_sd": 1.4,
+      "sd_shift_et": null,
+      "sd_shift_en": null,
+      "sd_shift_val": null,
+      "sd_shift_unit_et": null,
+      "sd_shift_unit_en": null,
+      "metric_et": "OR/SD ≈ 1,40 · AUC ≈ 0,61",
+      "metric_en": "OR/SD ≈ 1.40 · AUC ≈ 0.61",
+      "note_en": "36-SNP epithelial ovarian cancer model (Dareng EO 2022, OCAC); rare monogenic BRCA1/2, RAD51C/D & PALB2 variants are screened separately in ClinVar."
     },
     {
       "pgs_id": "PGS002737",
@@ -286,7 +568,18 @@
       "invert_sign": false,
       "sex_specific": "XX",
       "group": "Onkoloogia (sõeluuring)",
-      "note_et": "72 SNP-i endomeetriumivähi riskimudel (Lynchi sündroomi geenid sõelutakse eraldi ClinVar-is)."
+      "note_et": "72 SNP-i endomeetriumivähi riskimudel (Bafligil C 2022; HNF1B, CYP19A1, EIF2AK4; Lynchi sündroomi geenid MLH1/MSH2/MSH6 sõelutakse eraldi ClinVar-is).",
+      "label_en": "Endometrial Cancer",
+      "power_tier": "moderate",
+      "or_per_sd": 1.38,
+      "sd_shift_et": null,
+      "sd_shift_en": null,
+      "sd_shift_val": null,
+      "sd_shift_unit_et": null,
+      "sd_shift_unit_en": null,
+      "metric_et": "OR/SD ≈ 1,38 · AUC ≈ 0,61",
+      "metric_en": "OR/SD ≈ 1.38 · AUC ≈ 0.61",
+      "note_en": "72-SNP endometrial cancer risk score (Bafligil C 2022; HNF1B, CYP19A1, EIF2AK4; Lynch syndrome genes MLH1/MSH2/MSH6 are screened separately in ClinVar)."
     },
     {
       "pgs_id": "PGS003460",
@@ -297,7 +590,18 @@
       "invert_sign": false,
       "sex_specific": "XY",
       "group": "Onkoloogia (sõeluuring)",
-      "note_et": "278 SNP-i eesnäärmevähi riskimudel (Eur Urol 2023)."
+      "note_et": "278 SNP-i eesnäärmevähi riskimudel (Chen F 2023, Eur Urol; 8q24 piirkond, HOXB13, KLK3, HNF1B, MSMB).",
+      "label_en": "Prostate Cancer",
+      "power_tier": "high",
+      "or_per_sd": 1.95,
+      "sd_shift_et": null,
+      "sd_shift_en": null,
+      "sd_shift_val": null,
+      "sd_shift_unit_et": null,
+      "sd_shift_unit_en": null,
+      "metric_et": "OR/SD ≈ 1,95 · AUC ≈ 0,73",
+      "metric_en": "OR/SD ≈ 1.95 · AUC ≈ 0.73",
+      "note_en": "278-SNP prostate cancer polygenic risk model (Chen F 2023, Eur Urol; 8q24 enhancer cluster, HOXB13, KLK3, HNF1B, MSMB)."
     },
     {
       "pgs_id": "PGS012583",
@@ -307,7 +611,18 @@
       "polarity": "risk",
       "invert_sign": false,
       "group": "Onkoloogia (sõeluuring)",
-      "note_et": "141 SNP-i jämesoolevähi riskimudel (Br J Cancer 2024)."
+      "note_et": "141 SNP-i jämesoolevähi polügeenne riskimudel (Tian Y 2024, Br J Cancer; SMAD7, POU5F1B/8q24, BMP4, GREM1, APC/Lynch eraldi ClinVar-is).",
+      "label_en": "Colorectal Cancer",
+      "power_tier": "moderate",
+      "or_per_sd": 1.48,
+      "sd_shift_et": null,
+      "sd_shift_en": null,
+      "sd_shift_val": null,
+      "sd_shift_unit_et": null,
+      "sd_shift_unit_en": null,
+      "metric_et": "OR/SD ≈ 1,48 · AUC ≈ 0,64",
+      "metric_en": "OR/SD ≈ 1.48 · AUC ≈ 0.64",
+      "note_en": "141-SNP colorectal cancer polygenic risk model (Tian Y 2024, Br J Cancer; SMAD7, POU5F1B/8q24, BMP4, GREM1; monogenic Lynch/APC screened in ClinVar)."
     },
     {
       "pgs_id": "PGS004247",
@@ -317,7 +632,18 @@
       "polarity": "risk",
       "invert_sign": false,
       "group": "Onkoloogia (sõeluuring)",
-      "note_et": "65 SNP-i naha melanoomi polügeenne riskimudel."
+      "note_et": "65 SNP-i naha melanoomi polügeenne riskimudel (Kim ES 2023; MC1R, TYR, ASIP, SLC45A2, CDKN2A, TERT).",
+      "label_en": "Cutaneous Melanoma",
+      "power_tier": "moderate",
+      "or_per_sd": 1.52,
+      "sd_shift_et": null,
+      "sd_shift_en": null,
+      "sd_shift_val": null,
+      "sd_shift_unit_et": null,
+      "sd_shift_unit_en": null,
+      "metric_et": "OR/SD ≈ 1,52 · AUC ≈ 0,65",
+      "metric_en": "OR/SD ≈ 1.52 · AUC ≈ 0.65",
+      "note_en": "65-SNP cutaneous melanoma polygenic risk score (Kim ES 2023; MC1R, TYR, ASIP, SLC45A2, CDKN2A, TERT pigmentation & telomere loci)."
     },
     {
       "pgs_id": "PGS004116",
@@ -335,7 +661,18 @@
         "start38": 44000000,
         "end38": 46000000
       },
-      "note_et": "58 üle-genoomset Alzheimeri riskilookust (AJHG 2024); hinda mitte-APOE osa eraldi."
+      "note_et": "58 üle-genoomset Alzheimeri riskilookust (Monti R 2024, AJHG; APOE, BIN1, CLU, ABCA7, CR1, PICALM — hinda mitte-APOE osa eraldi).",
+      "label_en": "Alzheimer's Disease",
+      "power_tier": "high",
+      "or_per_sd": 1.9,
+      "sd_shift_et": null,
+      "sd_shift_en": null,
+      "sd_shift_val": null,
+      "sd_shift_unit_et": null,
+      "sd_shift_unit_en": null,
+      "metric_et": "OR/SD ≈ 1,90 · AUC ≈ 0,75 (koos APOE-ga)",
+      "metric_en": "OR/SD ≈ 1.90 · AUC ≈ 0.75 (incl. APOE)",
+      "note_en": "58 genome-wide Alzheimer's disease loci (Monti R 2024, AJHG; APOE, BIN1, CLU, ABCA7, CR1, PICALM — interpret non-APOE polygenic tail separately)."
     },
     {
       "pgs_id": "PGS004924",
@@ -345,7 +682,18 @@
       "polarity": "risk",
       "invert_sign": false,
       "group": "Neuroloogia ja neurodegeneratsioon",
-      "note_et": "90 SNP-i Parkinsoni tõve riskimudel."
+      "note_et": "90 SNP-i Parkinsoni tõve polügeenne mudel (Cao Z 2024 / Nalls 2019; SNCA, MAPT, GBA1, LRRK2, TMEM175, MCCC1, GCH1).",
+      "label_en": "Parkinson's Disease",
+      "power_tier": "moderate",
+      "or_per_sd": 1.45,
+      "sd_shift_et": null,
+      "sd_shift_en": null,
+      "sd_shift_val": null,
+      "sd_shift_unit_et": null,
+      "sd_shift_unit_en": null,
+      "metric_et": "OR/SD ≈ 1,45 · AUC ≈ 0,64",
+      "metric_en": "OR/SD ≈ 1.45 · AUC ≈ 0.64",
+      "note_en": "90-SNP Parkinson's disease polygenic risk model (Cao Z 2024 / Nalls 2019; SNCA, MAPT, GBA1, LRRK2, TMEM175, MCCC1, GCH1)."
     },
     {
       "pgs_id": "PGS001827",
@@ -363,7 +711,18 @@
         "start38": 44000000,
         "end38": 46000000
       },
-      "note_et": "33 SNP-i dementsuse riskimudel (AJHG 2022); APOE regioon moodustab >99% kaalude dispersioonist — hinda mitte-APOE osa eraldi."
+      "note_et": "33 SNP-i dementsuse riskimudel (Privé F 2022, AJHG); APOE regioon moodustab >99% kaalude dispersioonist — hinda mitte-APOE osa eraldi.",
+      "label_en": "All-Cause Dementia",
+      "power_tier": "high",
+      "or_per_sd": 1.75,
+      "sd_shift_et": null,
+      "sd_shift_en": null,
+      "sd_shift_val": null,
+      "sd_shift_unit_et": null,
+      "sd_shift_unit_en": null,
+      "metric_et": "OR/SD ≈ 1,75 · AUC ≈ 0,73 (koos APOE-ga)",
+      "metric_en": "OR/SD ≈ 1.75 · AUC ≈ 0.73 (incl. APOE)",
+      "note_en": "33-SNP all-cause dementia model (Privé F 2022, AJHG); the APOE region accounts for >99% of weight variance — evaluate non-APOE score separately."
     },
     {
       "pgs_id": "PGS001831",
@@ -381,7 +740,18 @@
         "start38": 25000000,
         "end38": 34000000
       },
-      "note_et": "491 SNP-i hulgiskleroosi riskimudel (AJHG 2022); MHC-regioonis on tugev aheldus (89,7% w²), hinda mitte-MHC osa eraldi."
+      "note_et": "491 SNP-i hulgiskleroosi riskimudel (Privé F 2022, AJHG); MHC-regioonis on tugev LD (89,7% w²), vaata HLA-DRB1*15:01 vs HLA-A*02:01 süvaanalüüsi ja mitte-MHC skoori.",
+      "label_en": "Multiple Sclerosis (MS)",
+      "power_tier": "high",
+      "or_per_sd": 1.8,
+      "sd_shift_et": null,
+      "sd_shift_en": null,
+      "sd_shift_val": null,
+      "sd_shift_unit_et": null,
+      "sd_shift_unit_en": null,
+      "metric_et": "OR/SD ≈ 1,80 · AUC ≈ 0,73",
+      "metric_en": "OR/SD ≈ 1.80 · AUC ≈ 0.73",
+      "note_en": "491-SNP multiple sclerosis risk model (Privé F 2022, AJHG); strong MHC LD (89.7% w²) — inspect HLA-DRB1*15:01 vs protective HLA-A*02:01 dissection and non-MHC score."
     },
     {
       "pgs_id": "ALS_GWAS15",
@@ -391,7 +761,18 @@
       "polarity": "risk",
       "invert_sign": false,
       "group": "Neuroloogia ja neurodegeneratsioon",
-      "note_et": "15 üle-genoomset Euroopa ALS riskilookust (Nat Genet 2021, GCST90027164: sh SOD1 D90A, UNC13A, KIF5A, CFAP410, C9orf72 haplotüüp). NB! SNP-kiip/VCF ei mõõda C9orf72 GGGGCC kordusekspansiooni pikkust."
+      "note_et": "15 üle-genoomset Euroopa ALS riskilookust (van Rheenen W 2021, Nat Genet, GCST90027164: UNC13A, SOD1, KIF5A, CFAP410, C9orf72 haplotüüp). NB! SNP-kiip/VCF ei mõõda C9orf72 GGGGCC kordusekspansiooni pikkust.",
+      "label_en": "Amyotrophic Lateral Sclerosis (ALS · 15-SNP GWAS)",
+      "power_tier": "low",
+      "or_per_sd": 1.28,
+      "sd_shift_et": null,
+      "sd_shift_en": null,
+      "sd_shift_val": null,
+      "sd_shift_unit_et": null,
+      "sd_shift_unit_en": null,
+      "metric_et": "OR/SD ≈ 1,28 · AUC ≈ 0,58",
+      "metric_en": "OR/SD ≈ 1.28 · AUC ≈ 0.58",
+      "note_en": "15 genome-wide European ALS lead loci (van Rheenen W 2021, Nat Genet, GCST90027164: UNC13A, SOD1, KIF5A, CFAP410, C9orf72 founder tag). Note: SNP arrays/short-read VCFs cannot measure C9orf72 GGGGCC repeat expansion length."
     },
     {
       "pgs_id": "LBD_GWAS5",
@@ -409,7 +790,18 @@
         "start38": 44000000,
         "end38": 46000000
       },
-      "note_et": "5 üle-genoomset LBD riskilookust (Nat Genet 2021, GCST90001390: APOE, GBA1 E326K, SNCA, BIN1, TMEM175); hinda mitte-APOE osa eraldi."
+      "note_et": "5 üle-genoomset LBD riskilookust (Chia R 2021, Nat Genet, GCST90001390: APOE, GBA1 E326K, SNCA, BIN1, TMEM175); hinda mitte-APOE osa eraldi.",
+      "label_en": "Lewy Body Dementia (LBD · 5-SNP GWAS)",
+      "power_tier": "moderate",
+      "or_per_sd": 1.55,
+      "sd_shift_et": null,
+      "sd_shift_en": null,
+      "sd_shift_val": null,
+      "sd_shift_unit_et": null,
+      "sd_shift_unit_en": null,
+      "metric_et": "OR/SD ≈ 1,55 · AUC ≈ 0,66",
+      "metric_en": "OR/SD ≈ 1.55 · AUC ≈ 0.66",
+      "note_en": "5 genome-wide Lewy body dementia lead loci (Chia R 2021, Nat Genet, GCST90001390: APOE, GBA1 E326K, SNCA, BIN1, TMEM175); evaluate non-APOE loci separately."
     },
     {
       "pgs_id": "PGS003859",
@@ -419,7 +811,18 @@
       "polarity": "risk",
       "invert_sign": false,
       "group": "Neuroloogia ja neurodegeneratsioon",
-      "note_et": "129 sõltumatut unetuse tippgeeni."
+      "note_et": "129 sõltumatut unetuse GWAS tipplookust (Gibson MJ; MEIS1, BTBD9, PAX8 — peegeldab tagasihoidlikku polügeenset unetundlikkust).",
+      "label_en": "Insomnia",
+      "power_tier": "low",
+      "or_per_sd": 1.18,
+      "sd_shift_et": null,
+      "sd_shift_en": null,
+      "sd_shift_val": null,
+      "sd_shift_unit_et": null,
+      "sd_shift_unit_en": null,
+      "metric_et": "OR/SD ≈ 1,18 · AUC ≈ 0,56",
+      "metric_en": "OR/SD ≈ 1.18 · AUC ≈ 0.56",
+      "note_en": "129 independent insomnia GWAS lead loci (Gibson MJ; MEIS1, BTBD9, PAX8 — reflects modest polygenic sleep-arousal sensitivity)."
     },
     {
       "pgs_id": "PGS000336",
@@ -429,7 +832,18 @@
       "polarity": "neutral",
       "invert_sign": true,
       "group": "Neuroloogia ja neurodegeneratsioon",
-      "note_et": "Soome kronotüübi mudel (kõrgem protsentiil = hommikususe suunas)."
+      "note_et": "313 SNP-i Soome kronotüübi mudel (Maukonen M 2020; PER2, PER3, CRY1, RGS16 — kõrgem protsentiil = varajasema ehk hommikususe suunas).",
+      "label_en": "Chronotype (Morningness)",
+      "power_tier": "low",
+      "or_per_sd": null,
+      "sd_shift_et": "+14 min varasem unetsükkel per +1 SD",
+      "sd_shift_en": "+14 min earlier sleep midpoint per +1 SD",
+      "sd_shift_val": 14.0,
+      "sd_shift_unit_et": "min",
+      "sd_shift_unit_en": "min",
+      "metric_et": "R² ≈ 2%",
+      "metric_en": "R² ≈ 2%",
+      "note_en": "313-SNP Finnish chronotype model (Maukonen M 2020; PER2, PER3, CRY1, RGS16 — higher percentile shifts toward morningness / earlier circadian phase)."
     },
     {
       "pgs_id": "PGS001322",
@@ -439,7 +853,18 @@
       "polarity": "risk",
       "invert_sign": false,
       "group": "Silmad, seedetrakt ja luustik",
-      "note_et": "655 SNP-i glaukoomi polügeenne mudel."
+      "note_et": "655 SNP-i avatud nurga glaukoomi ja silmasisese rõhu mudel (Tanigawa Y 2022; TMCO1, CAV1/CAV2, CDKN2B-AS1, SIX6, ABCA1).",
+      "label_en": "Glaucoma",
+      "power_tier": "moderate",
+      "or_per_sd": 1.65,
+      "sd_shift_et": null,
+      "sd_shift_en": null,
+      "sd_shift_val": null,
+      "sd_shift_unit_et": null,
+      "sd_shift_unit_en": null,
+      "metric_et": "OR/SD ≈ 1,65 · AUC ≈ 0,72",
+      "metric_en": "OR/SD ≈ 1.65 · AUC ≈ 0.72",
+      "note_en": "655-SNP primary open-angle glaucoma and intraocular pressure model (Tanigawa Y 2022; TMCO1, CAV1/CAV2, CDKN2B-AS1, SIX6, ABCA1)."
     },
     {
       "pgs_id": "PGS001834",
@@ -449,7 +874,18 @@
       "polarity": "risk",
       "invert_sign": false,
       "group": "Silmad, seedetrakt ja luustik",
-      "note_et": "157 SNP-i ealise maakula degeneratsiooni mudel (AJHG 2022)."
+      "note_et": "157 SNP-i ealise maakula degeneratsiooni mudel (Privé F 2022, AJHG; CFH Y402H, ARMS2/HTRA1, C3, C2/CFB, CFI).",
+      "label_en": "Age-Related Macular Degeneration (AMD)",
+      "power_tier": "high",
+      "or_per_sd": 2.1,
+      "sd_shift_et": null,
+      "sd_shift_en": null,
+      "sd_shift_val": null,
+      "sd_shift_unit_et": null,
+      "sd_shift_unit_en": null,
+      "metric_et": "OR/SD ≈ 2,10 · AUC ≈ 0,78",
+      "metric_en": "OR/SD ≈ 2.10 · AUC ≈ 0.78",
+      "note_en": "157-SNP age-related macular degeneration model (Privé F 2022, AJHG; driven strongly by CFH Y402H, ARMS2/HTRA1, C3, C2/CFB, CFI complement loci)."
     },
     {
       "pgs_id": "PGS001256",
@@ -467,7 +903,18 @@
         "start38": 43670000,
         "end38": 44030000
       },
-      "note_et": "UK Biobank sparse snpnet sapikivide riskimudel."
+      "note_et": "876 SNP-i sapikivide riskimudel (Tanigawa Y 2022; ABCG5/ABCG8 D19H sapikolesterooli transporter, SERPINA1, ABCB4, UGT1A1).",
+      "label_en": "Gallstones (Cholelithiasis)",
+      "power_tier": "moderate",
+      "or_per_sd": 1.55,
+      "sd_shift_et": null,
+      "sd_shift_en": null,
+      "sd_shift_val": null,
+      "sd_shift_unit_et": null,
+      "sd_shift_unit_en": null,
+      "metric_et": "OR/SD ≈ 1,55 · AUC ≈ 0,67",
+      "metric_en": "OR/SD ≈ 1.55 · AUC ≈ 0.67",
+      "note_en": "876-SNP cholelithiasis / gallstone risk model (Tanigawa Y 2022; ABCG5/ABCG8 D19H biliary cholesterol transporter, SERPINA1, ABCB4, UGT1A1)."
     },
     {
       "pgs_id": "PGS001883",
@@ -477,7 +924,18 @@
       "polarity": "risk",
       "invert_sign": false,
       "group": "Silmad, seedetrakt ja luustik",
-      "note_et": "365 SNP-i osteoporoosi ja luutiheduse mudel."
+      "note_et": "365 SNP-i osteoporoosi ja luutiheduse mudel (Privé F 2022; WNT16, LRP5, SOST, TNFRSF11B/OPG, ESR1).",
+      "label_en": "Osteoporosis / Bone Density",
+      "power_tier": "moderate",
+      "or_per_sd": 1.5,
+      "sd_shift_et": null,
+      "sd_shift_en": null,
+      "sd_shift_val": null,
+      "sd_shift_unit_et": null,
+      "sd_shift_unit_en": null,
+      "metric_et": "OR/SD ≈ 1,50 · AUC ≈ 0,65",
+      "metric_en": "OR/SD ≈ 1.50 · AUC ≈ 0.65",
+      "note_en": "365-SNP osteoporosis and bone mineral density risk score (Privé F 2022; WNT16, LRP5, SOST, TNFRSF11B/OPG, ESR1)."
     },
     {
       "pgs_id": "PGS001866",
@@ -488,7 +946,18 @@
       "invert_sign": false,
       "sex_specific": "XX",
       "group": "Naiste tervis ja günekoloogia",
-      "note_et": "399 SNP-i endometrioosi mudel (AJHG 2022). NB! Jagab osaliselt östrogeeni/emakakoe radasid adenomüoosiga, kuid adenomüoosi diagnoos on kliiniline (UH/MRT)."
+      "note_et": "399 SNP-i endometrioosi mudel (Privé F 2022, AJHG; WNT4, GREB1, ESR1, FSHB, SYNE1 — jagab osaliselt östrogeeniradasid adenomüoosiga).",
+      "label_en": "Endometriosis",
+      "power_tier": "moderate",
+      "or_per_sd": 1.38,
+      "sd_shift_et": null,
+      "sd_shift_en": null,
+      "sd_shift_val": null,
+      "sd_shift_unit_et": null,
+      "sd_shift_unit_en": null,
+      "metric_et": "OR/SD ≈ 1,38 · AUC ≈ 0,61",
+      "metric_en": "OR/SD ≈ 1.38 · AUC ≈ 0.61",
+      "note_en": "399-SNP endometriosis polygenic model (Privé F 2022, AJHG; WNT4, GREB1, ESR1, FSHB, SYNE1 — partially shares estrogen-signaling loci with adenomyosis)."
     },
     {
       "pgs_id": "PGS001032",
@@ -499,7 +968,18 @@
       "invert_sign": false,
       "sex_specific": "XX",
       "group": "Naiste tervis ja günekoloogia",
-      "note_et": "158 autosoomset SNP-i emakamüoomi mudel (PLoS Genet 2022); suur östrogeeni/emakakoe kattuvus endometrioosi ja adenomüoosiga."
+      "note_et": "161 autosoomset SNP-i emakamüoomi mudel (Tanigawa Y 2022, PLoS Genet; TERT, WNT4, ESR1, ATM/CHEK2, CDC42, GREB1).",
+      "label_en": "Uterine Fibroids (Leiomyoma)",
+      "power_tier": "moderate",
+      "or_per_sd": 1.35,
+      "sd_shift_et": null,
+      "sd_shift_en": null,
+      "sd_shift_val": null,
+      "sd_shift_unit_et": null,
+      "sd_shift_unit_en": null,
+      "metric_et": "OR/SD ≈ 1,35 · AUC ≈ 0,61",
+      "metric_en": "OR/SD ≈ 1.35 · AUC ≈ 0.61",
+      "note_en": "161-SNP uterine leiomyoma (fibroids) polygenic model (Tanigawa Y 2022, PLoS Genet; TERT, WNT4, ESR1, ATM/CHEK2, CDC42, GREB1)."
     },
     {
       "pgs_id": "PCOS_GWAS14",
@@ -510,7 +990,18 @@
       "invert_sign": false,
       "sex_specific": "XX",
       "group": "Naiste tervis ja günekoloogia",
-      "note_et": "14 Euroopa GWAS tipplookusel põhinev PMOS-i polügeenne indeks (PLoS Genet 2018, PMC6300389); Põhja-Euroopa CHEK2/MYO10 variandid on eraldi paneelis."
+      "note_et": "14 Euroopa GWAS tipplookusel põhinev PMOS-i polügeenne indeks (Day FR 2018, PLoS Genet, PMC6300389; DENND1A, THADA, FSHB, ERBB4, YAP1).",
+      "label_en": "Polycystic Ovary Syndrome (PCOS · 14-SNP GWAS)",
+      "power_tier": "moderate",
+      "or_per_sd": 1.35,
+      "sd_shift_et": null,
+      "sd_shift_en": null,
+      "sd_shift_val": null,
+      "sd_shift_unit_et": null,
+      "sd_shift_unit_en": null,
+      "metric_et": "OR/SD ≈ 1,35 · AUC ≈ 0,60",
+      "metric_en": "OR/SD ≈ 1.35 · AUC ≈ 0.60",
+      "note_en": "14-SNP European GWAS polycystic ovary syndrome index (Day FR 2018, PLoS Genet, PMC6300389; DENND1A, THADA, FSHB, ERBB4, YAP1)."
     },
     {
       "pgs_id": "PGS002821",
@@ -521,7 +1012,18 @@
       "invert_sign": false,
       "sex_specific": "XX",
       "group": "Naiste tervis ja günekoloogia",
-      "note_et": "159 SNP-i menopausi ea mudel (kõrgem protsentiil = geneetiliselt hilisem, madalam = varasem menopaus)."
+      "note_et": "159 SNP-i loomuliku menopausi ea mudel (Ma Y 2022; MCM8, CHEK2, HELB, BRSK1 — kõrgem protsentiil = geneetiliselt hilisem menopaus).",
+      "label_en": "Age at Natural Menopause",
+      "power_tier": "moderate",
+      "or_per_sd": null,
+      "sd_shift_et": "+0,85 aastat per +1 SD",
+      "sd_shift_en": "+0.85 years per +1 SD",
+      "sd_shift_val": 0.85,
+      "sd_shift_unit_et": "aastat",
+      "sd_shift_unit_en": "years",
+      "metric_et": "R² ≈ 7%",
+      "metric_en": "R² ≈ 7%",
+      "note_en": "159-SNP age at natural menopause model (Ma Y 2022; MCM8, CHEK2, HELB, BRSK1 — higher percentile predicts later natural menopause / longer ovarian reserve)."
     },
     {
       "pgs_id": "OCEAN_O_GWAS",
@@ -532,7 +1034,18 @@
       "polarity": "neutral",
       "invert_sign": false,
       "group": "Isiksusejooned (Big Five / OCEAN)",
-      "note_et": "7 üle-genoomset avatuse GWAS tipplookust (Nat Hum Behav 2024, PMC11576509, N=237k; h²_SNP≈5%, PGS R²≈2% — väike statistiline nihe, mitte diagnoos)."
+      "note_et": "7 üle-genoomset avatuse GWAS tipplookust (Gupta P 2024, Nat Hum Behav, N=237k; väike statistiline nihe uudishimu/loovuse suunas, mitte diagnoos).",
+      "label_en": "Openness to Experience (O)",
+      "power_tier": "low",
+      "or_per_sd": null,
+      "sd_shift_et": "±0,14 isiksuse SD per +1 PGS-SD",
+      "sd_shift_en": "±0.14 trait SD per +1 PGS-SD",
+      "sd_shift_val": 0.14,
+      "sd_shift_unit_et": "isiksuse SD",
+      "sd_shift_unit_en": "trait SD",
+      "metric_et": "R² ≈ 2% · h²_SNP ≈ 5–8%",
+      "metric_en": "R² ≈ 2% · h²_SNP ≈ 5–8%",
+      "note_en": "7 genome-wide Openness to Experience lead loci (Gupta P 2024, Nat Hum Behav, N=237k; modest statistical shift toward curiosity/creativity, not a psychological test)."
     },
     {
       "pgs_id": "OCEAN_C_GWAS",
@@ -543,7 +1056,18 @@
       "polarity": "neutral",
       "invert_sign": false,
       "group": "Isiksusejooned (Big Five / OCEAN)",
-      "note_et": "9 sõltumatut kohusetundlikkuse lookust (3 GWS + 6 PolyFun PIP>0,80; Nat Hum Behav 2024, N=252k; h²_SNP≈5%, PGS R²≈1% — tagasihoidlik statistiline suundumus)."
+      "note_et": "9 sõltumatut kohusetundlikkuse lookust (Gupta P 2024, Nat Hum Behav, N=252k; tagasihoidlik statistiline suundumus, mitte diagnoos).",
+      "label_en": "Conscientiousness (C)",
+      "power_tier": "low",
+      "or_per_sd": null,
+      "sd_shift_et": "±0,10 isiksuse SD per +1 PGS-SD",
+      "sd_shift_en": "±0.10 trait SD per +1 PGS-SD",
+      "sd_shift_val": 0.1,
+      "sd_shift_unit_et": "isiksuse SD",
+      "sd_shift_unit_en": "trait SD",
+      "metric_et": "R² ≈ 1% · h²_SNP ≈ 5–8%",
+      "metric_en": "R² ≈ 1% · h²_SNP ≈ 5–8%",
+      "note_en": "9 independent Conscientiousness loci (Gupta P 2024, Nat Hum Behav, N=252k; 3 GWS + 6 PolyFun PIP>0.80 — modest statistical tendency, not a diagnosis)."
     },
     {
       "pgs_id": "OCEAN_E_GWAS",
@@ -554,7 +1078,18 @@
       "polarity": "neutral",
       "invert_sign": false,
       "group": "Isiksusejooned (Big Five / OCEAN)",
-      "note_et": "16 sõltumatut ekstravertsuse GWAS lookust (Nat Hum Behav 2024 + Nat Genet 2017, N≈299k; h²_SNP≈5–7%, PGS R²≈2%; kõrgem protsentiil = seltskondlikuma/ekstravertsema suunas)."
+      "note_et": "16 sõltumatut ekstravertsuse GWAS lookust (Gupta P 2024 + Lo MT 2017, N≈299k; kõrgem protsentiil = seltskondlikuma suunas, mitte diagnoos).",
+      "label_en": "Extraversion (E)",
+      "power_tier": "low",
+      "or_per_sd": null,
+      "sd_shift_et": "±0,14 isiksuse SD per +1 PGS-SD",
+      "sd_shift_en": "±0.14 trait SD per +1 PGS-SD",
+      "sd_shift_val": 0.14,
+      "sd_shift_unit_et": "isiksuse SD",
+      "sd_shift_unit_en": "trait SD",
+      "metric_et": "R² ≈ 2% · h²_SNP ≈ 6–9%",
+      "metric_en": "R² ≈ 2% · h²_SNP ≈ 6–9%",
+      "note_en": "16 independent Extraversion GWAS loci (Gupta P 2024 + Lo MT 2017, N≈299k; higher percentile leans slightly more outgoing/sociable, not a diagnosis)."
     },
     {
       "pgs_id": "OCEAN_A_GWAS",
@@ -565,7 +1100,18 @@
       "polarity": "neutral",
       "invert_sign": false,
       "group": "Isiksusejooned (Big Five / OCEAN)",
-      "note_et": "6 sõltumatut sõbralikkuse lookust (3 GWS + 3 PolyFun PIP>0,80; Nat Hum Behav 2024, N=235k; h²_SNP≈4%, PGS R²≈3% — väike statistiline nihe, mitte diagnoos)."
+      "note_et": "6 sõltumatut sõbralikkuse ja koostöövalmiduse lookust (Gupta P 2024, Nat Hum Behav, N=235k; väike statistiline nihe, mitte diagnoos).",
+      "label_en": "Agreeableness (A)",
+      "power_tier": "low",
+      "or_per_sd": null,
+      "sd_shift_et": "±0,15 isiksuse SD per +1 PGS-SD",
+      "sd_shift_en": "±0.15 trait SD per +1 PGS-SD",
+      "sd_shift_val": 0.15,
+      "sd_shift_unit_et": "isiksuse SD",
+      "sd_shift_unit_en": "trait SD",
+      "metric_et": "R² ≈ 2% · h²_SNP ≈ 4–7%",
+      "metric_en": "R² ≈ 2% · h²_SNP ≈ 4–7%",
+      "note_en": "6 independent Agreeableness loci (Gupta P 2024, Nat Hum Behav, N=235k; 3 GWS + 3 PolyFun PIP>0.80 — small population tendency, not a diagnosis)."
     },
     {
       "pgs_id": "PGS002561",
@@ -576,7 +1122,18 @@
       "polarity": "neutral",
       "invert_sign": false,
       "group": "Isiksusejooned (Big Five / OCEAN)",
-      "note_et": "469 variandi PGS Catalog neurootilisuse mudel (Nat Genet 2022, UKB EUR N=274k; h²_SNP≈7–11% — kõrgem protsentiil viitab keskmisest veidi tundlikumale stressireaktsioonile, mitte diagnoosile)."
+      "note_et": "469 variandi PGS Catalog neurootilisuse mudel (Weissbrod O 2022, Nat Genet, UKB EUR N=274k; viitab keskmisest veidi tundlikumale stressireaktsioonile, mitte diagnoosile).",
+      "label_en": "Neuroticism / Emotional Sensitivity (N)",
+      "power_tier": "low",
+      "or_per_sd": null,
+      "sd_shift_et": "±0,17 isiksuse SD per +1 PGS-SD",
+      "sd_shift_en": "±0.17 trait SD per +1 PGS-SD",
+      "sd_shift_val": 0.17,
+      "sd_shift_unit_et": "isiksuse SD",
+      "sd_shift_unit_en": "trait SD",
+      "metric_et": "R² ≈ 3% · h²_SNP ≈ 8–12%",
+      "metric_en": "R² ≈ 3% · h²_SNP ≈ 8–12%",
+      "note_en": "469-variant PGS Catalog Neuroticism score (Weissbrod O 2022, Nat Genet, UKB EUR N=274k; reflects slightly higher baseline stress reactivity, not a clinical diagnosis)."
     }
   ]
 }
